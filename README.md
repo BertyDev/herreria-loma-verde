@@ -10,6 +10,6 @@ node --test tests/page.test.mjs
 
 ## Notas
 
-- Las fotos actuales son **stand-ins temporales** de stock licenciado. Se reemplazan por las fotos reales del cliente antes de publicar.
-- La muestra tiene `noindex` activo (`robots.txt`) mientras usa material provisorio.
+- Las ocho fotos actuales son **stand-ins temporales** de stock licenciado (fuente, licencia y fotógrafo en `assets/img/standins.json`). Se reemplazan por las ocho fotos propias del cliente antes de publicar.
+- El sitio **no se indexa** hasta entonces: `robots.txt` mantiene `Disallow: /` mientras use material provisorio.
 - Publicación prevista en GitHub Pages.

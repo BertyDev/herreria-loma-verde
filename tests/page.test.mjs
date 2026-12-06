@@ -58,3 +58,27 @@ test('working files stay out of git', () => {
 test('GitHub Pages and handoff files exist', () => {
   for (const p of ['.nojekyll', 'README.md']) assert.ok(exists(p), p);
 });
+
+test('the logo keeps its approved sizes', () => {
+  assert.deepEqual(pngSize('assets/img/logo-monograma.png'), [512, 512]);
+  assert.deepEqual(pngSize('assets/img/favicon-32.png'), [32, 32]);
+  assert.deepEqual(pngSize('assets/img/favicon-192.png'), [192, 192]);
+  assert.deepEqual(pngSize('assets/img/apple-touch-icon-180.png'), [180, 180]);
+  assert.ok(exists('assets/img/logo-completo.png'));
+  assert.ok(exists('assets/img/favicon.ico'));
+});
+
+test('eight stand-ins are recorded with a source and licence', () => {
+  const data = JSON.parse(read('assets/img/standins.json'));
+  const slots = [
+    'hero', 'servicios', 'nav-trabajos', 'trabajo-portones',
+    'trabajo-escaleras', 'trabajo-techos', 'trabajo-parrillas', 'taller',
+  ];
+  assert.equal(data.length, 8);
+  assert.deepEqual(new Set(data.map((x) => x.slot)), new Set(slots));
+  assert.equal(new Set(data.map((x) => x.file)).size, 8);
+  for (const x of data) {
+    assert.ok(x.source && x.licence && x.url && x.photographer, x.slot);
+    assert.ok(exists(x.file), x.file);
+  }
+});
