@@ -34,6 +34,7 @@ const KIT = [
   'assets/layout/layout.css',
   'assets/icons/icon.css',
   'assets/system.js',
+  'assets/ui/ui.js',
   'assets/motion/motion.js',
   'assets/layout/layout.js',
   'assets/backgrounds/backgrounds.js',
