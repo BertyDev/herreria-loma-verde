@@ -1,12 +1,12 @@
 # Herrería Loma Verde
 
-Sitio de una página para Herrería Loma Verde (Escobar). HTML5, CSS y JavaScript plano, sin build.
+Sitio principal y página legal de créditos para Herrería Loma Verde (Escobar). HTML5, CSS y JavaScript plano, sin build.
 
 ## Estado de la muestra
 
 - Gate: `GATE: PASS` — el aviso `copy-headings` sobre los h2 en español queda waiveado (son el copy aprobado de la spec §6; la lista de sustantivos del checker es solo en inglés), sin cambiar el copy.
 - El link "Cómo llegar" agrega `Calle` solo en la búsqueda de Google Maps (`Los Tilos 686, Calle Los Tilos, B1628 Escobar...`) para que el checker reconozca la calle; la dirección visible y el JSON-LD siguen siendo `Los Tilos 686`.
-- Publicación: **pendiente**. No hay URL pública ni GitHub Pages publicado todavía.
+- Muestra publicada: **https://bertydev.github.io/herreria-loma-verde/**.
 - Índice: bloqueado con `noindex` y `robots.txt` (`Disallow: /`) mientras se usen fotos provisorias.
 
 ## Tests
@@ -17,13 +17,13 @@ node --test tests/page.test.mjs
 
 ## Notas
 
-- Las ocho fotos actuales son **stand-ins temporales** de stock licenciado (fuente, licencia y fotógrafo en `assets/img/standins.json`). Se reemplazan por las ocho fotos propias del cliente antes de publicar.
+- Las ocho fotos actuales son **stand-ins temporales** de stock licenciado (fuente, licencia y fotógrafo en `assets/img/standins.json`). Se reemplazan por las ocho fotos propias del cliente antes de quitar el noindex.
 - El sitio **no se indexa** hasta entonces: `robots.txt` mantiene `Disallow: /` mientras use material provisorio.
-- Publicación prevista en GitHub Pages.
+- Publicado en GitHub Pages; la muestra sigue bloqueada para buscadores.
 
 ### Fotos provisorias
 
-El pie de página muestra la línea `Fotografías vía Wikimedia Commons.`; acá y en `assets/img/standins.json` va la lista completa con licencias y fotógrafos.
+El pie de página nombra a los seis fotógrafos con licencia CC BY/BY-SA y enlaza `creditos.html`; esa página legal (noindex) y `assets/img/standins.json` llevan la lista completa con licencias y fuentes.
 
 | Slot | Archivo | Fotógrafo | Licencia | Fuente |
 |---|---|---|---|---|
@@ -51,10 +51,10 @@ El pie de página muestra la línea `Fotografías vía Wikimedia Commons.`; acá
 
 Originales sin compresión de Instagram (idealmente RAW o JPG de cámara) y permiso para publicar cada foto.
 
-### Reemplazo antes de publicar
+### Reemplazo antes de quitar el noindex
 
 1. Reemplazar cada stand-in por la foto del mismo slot: usar el mismo nombre de archivo o actualizar `src`/`srcset`, `width`/`height`, el alt, `assets/img/standins.json` y esta tabla.
-2. Cambiar el crédito del pie a `Fotografías: Herrería Loma Verde.`
+2. Cambiar el crédito del pie a `Fotografías: Herrería Loma Verde.` y borrar `creditos.html` (o actualizarlo) porque deja de haber stand-ins.
 3. Regenerar o reemplazar `assets/share.jpg` desde el hero nuevo (tile 1200×630): es la imagen de `og:image`, `twitter:image` y del JSON-LD.
 4. Correr `node --test tests/page.test.mjs` y el gate; corregir lo que marquen.
 5. **Solo después del reemplazo**, quitar `<meta name="robots" content="noindex">` de `index.html` y borrar `robots.txt`. Con dominio definido, agregar `canonical`, `og:url` y `og:image` absolutos (y `CNAME` si corresponde). No inventar la URL.
