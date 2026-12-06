@@ -11,5 +11,5 @@
 /* con JS, bajo 640 el CTA del nav vive dentro del menú (spec §5): la barra queda con logo y menú */
 @media (scripting: enabled) and (max-width: 639px) {
   .nav:not(.is-open) .nav__actions { display: none; }
-  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
 }
