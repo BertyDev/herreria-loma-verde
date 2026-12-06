@@ -63,7 +63,7 @@ test('the sample is blocked from indexing', () => {
 
 test('working files stay out of git', () => {
   const g = read('.gitignore');
-  for (const p of ['.agents/', '.taste-skill/', 'shots/', 'node_modules/']) {
+  for (const p of ['.agents/', '.taste-skill/', '.superpowers/', 'shots/', 'node_modules/']) {
     assert.ok(g.includes(p), p);
   }
 });
@@ -123,6 +123,7 @@ test('the head carries the approved title, description and share tags', () => {
   assert.match(html, /<meta name="description" content="Herrería de obra en Escobar: portones, rejas, escaleras, techos y estructuras metálicas a medida\. Pedí presupuesto por WhatsApp\.">/);
   assert.match(html, /<meta property="og:image" content="assets\/share\.jpg">/);
   assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<meta name="twitter:image" content="assets\/share\.jpg">/);
   assert.match(html, /<meta name="theme-color" content="#0f1115">/i);
   assert.match(html, /assets\/img\/favicon-32\.png/);
   assert.doesNotMatch(html, /<link rel="canonical"/);
@@ -150,6 +151,7 @@ test('the nav has the four words, the mega menu and the WhatsApp action', () => 
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.match(html, /<button[^>]*class="nav__toggle"[^>]*aria-expanded="false"[^>]*aria-label="Menú"/);
+  assert.match(html, /Mostrar enlaces de/);
   assert.match(html, /href="https:\/\/wa\.me\/5493484398634\?text=/);
 });
 
@@ -229,6 +231,8 @@ test('the work chapters use four distinct stand-in photographs', () => {
   assert.doesNotMatch(html, /<figcaption/);
   assert.match(html, /assets\/moments\/photo-chapters\/moment\.js/);
   assert.match(html, /mo-js/);
+  assert.ok(!exists('assets/moments/photo-chapters/demo.html'));
+  assert.ok(!exists('assets/moments/word-highlight/demo.html'));
 });
 
 test('the process is three typographic steps with no invented process photos', () => {
@@ -303,7 +307,20 @@ test('the close and footer carry the real contact data', () => {
   assert.match(html, /https:\/\/www\.google\.com\/maps\/dir\/\?api=1&amp;destination=Los\+Tilos\+686/);
   assert.match(html, /class="actionbar"/);
   assert.ok(text(html).includes('© 2026 Herrería Loma Verde.'));
-  assert.match(text(html), /Fotografías vía /);
+  assert.match(text(html), /Fotografías vía Wikimedia Commons/);
+  for (const credit of [
+    'Mengqi Huang', 'Biswarup Ganguly', 'Ildar Sagdejev', 'Counselman Collection',
+    'Jinilmarkose', 'Wasapl',
+  ]) assert.ok(text(html).includes(credit), credit);
+  assert.match(html, /href="creditos\.html">licencias<\/a>/);
+  const credits = read('creditos.html');
+  for (const credit of [
+    'Mengqi Huang', 'Biswarup Ganguly', 'Ildar Sagdejev', 'Counselman Collection',
+    'Jinilmarkose', 'Wikideas1', "Mary O'Neill", 'Wasapl',
+  ]) assert.ok(text(credits).includes(credit), credit);
+  for (const licence of ['CC BY-SA 4.0', 'CC BY 3.0', 'CC BY-SA 3.0', 'CC BY-SA 2.0', 'CC0', 'Public domain']) {
+    assert.ok(text(credits).includes(licence), licence);
+  }
   assert.doesNotMatch(html, /privacy\.html|terms\.html|mailto:/);
   assert.doesNotMatch(html, /Av\. Gral\. San Martín 57/);
 });

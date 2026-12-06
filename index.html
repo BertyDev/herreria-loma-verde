@@ -13,6 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Herrería Loma Verde | Herrería de obra en Zona Norte">
 <meta name="twitter:description" content="Herrería de obra en Escobar: portones, rejas, escaleras, techos y estructuras metálicas a medida. Pedí presupuesto por WhatsApp.">
+<meta name="twitter:image" content="assets/share.jpg">
 <meta name="theme-color" content="#0F1115">
 <meta name="site-kind" content="other">
 <meta name="page-type" content="service">
@@ -406,7 +407,7 @@
       </div>
       <div class="footer__legal">
         <span>© 2026 Herrería Loma Verde.</span>
-        <p class="credits">Fotografías vía Wikimedia Commons.</p>
+        <p class="credits">Fotografías vía <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>: Mengqi Huang, Biswarup Ganguly, Ildar Sagdejev, Counselman Collection, Jinilmarkose, Wasapl — <a href="creditos.html">licencias</a>.</p>
       </div>
     </div>
   </div>
@@ -419,5 +420,12 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script type="module">
+  // system.js labels the generated expander in English; keep the Spanish page's parts in Spanish
+  for (const btn of document.querySelectorAll('.nav__expand')) {
+    const label = btn.closest('.nav__item')?.querySelector('.nav__link')?.textContent.trim();
+    if (label) btn.setAttribute('aria-label', `Mostrar enlaces de ${label}`);
+  }
+</script>
 </body>
 </html>

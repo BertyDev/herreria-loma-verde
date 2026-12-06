@@ -55,5 +55,6 @@ Originales sin compresión de Instagram (idealmente RAW o JPG de cámara) y perm
 
 1. Reemplazar cada stand-in por la foto del mismo slot: usar el mismo nombre de archivo o actualizar `src`/`srcset`, `width`/`height`, el alt, `assets/img/standins.json` y esta tabla.
 2. Cambiar el crédito del pie a `Fotografías: Herrería Loma Verde.`
-3. Correr `node --test tests/page.test.mjs` y el gate; corregir lo que marquen.
-4. **Solo después del reemplazo**, quitar `<meta name="robots" content="noindex">` de `index.html` y borrar `robots.txt`. Con dominio definido, agregar `canonical`, `og:url` y `og:image` absolutos (y `CNAME` si corresponde). No inventar la URL.
+3. Regenerar o reemplazar `assets/share.jpg` desde el hero nuevo (tile 1200×630): es la imagen de `og:image`, `twitter:image` y del JSON-LD.
+4. Correr `node --test tests/page.test.mjs` y el gate; corregir lo que marquen.
+5. **Solo después del reemplazo**, quitar `<meta name="robots" content="noindex">` de `index.html` y borrar `robots.txt`. Con dominio definido, agregar `canonical`, `og:url` y `og:image` absolutos (y `CNAME` si corresponde). No inventar la URL.

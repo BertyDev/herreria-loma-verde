@@ -23,6 +23,12 @@
 /* la stock tiene al herrero en el borde inferior: en el teléfono la banda se ancla abajo, no al centro */
 .hero--photo > picture.hero__bg { --ly-pos-phone: 50% 100%; }
 
+/* 320x568: la banda corta del kit deja el CTA primario 3px bajo el pliegue; 16px de aire bajo la
+   foto lo suben entero sin achicar la foto ni el copy */
+@media (max-width: 359px) and (max-height: 700px) {
+  .hero--photo { --hgap: 16px; }
+}
+
 /* siete filas con línea no entran en una pantalla con el paso de 16px del kit: 8px deja cerrar la
    lista y el link en el pie; el mega menú deja la fila bajo el nav fijo (72px de nav + aire) */
 #servicios .rows > li { padding-block: var(--s-2); scroll-margin-top: 96px; }
@@ -90,13 +96,40 @@
 
 /* la línea de horarios del close es chica y gris (receta close-type), no un lead */
 #contacto .closing__cta .section-head p { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+/* el CTA del cierre no es una entrada: sin transición de color al llegar a pantalla */
+#contacto .closing__cta .btn { transition: none; }
 
 /* el pie parte las líneas sin dejar una palabra sola al final (SR-6) */
 .footer__col li, .footer__legal .credits { text-wrap: pretty; }
 
+/* la línea de créditos va entera en su renglón (una línea a 1024/1440) y enlaza la lista completa */
+.footer__legal .credits { flex: 1 1 100%; margin: 0; }
+.footer__legal .credits a:not(.btn) { display: inline; min-height: 0; min-width: 0; }
+/* 1280+: copyright y créditos comparten la fila legal, así el footer sigue entrando en una pantalla */
+@media (min-width: 1280px) {
+  .footer__legal .credits { flex: 1 1 auto; }
+}
+
+/* en el teléfono la fila de links está anclada al pie: un padding arriba lo absorbe la fila, así
+   que el bloque de marca cierra el footer y queda entero bajo el nav en el scroll máximo */
+@media (max-width: 639px) {
+  .closing__links { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); }
+  .closing__links > .grid { display: contents; }
+  .closing__links .footer__col { grid-column: span 6; order: 1; }
+  .closing__links > .footer__legal { grid-column: 1 / -1; order: 2; }
+  .closing__links > .grid > .span-4.stack-4 { grid-column: 1 / -1; order: 3; }
+}
+
 /* 640–1023: la sección del momento no deja el aire de las demás; 180px al pie devuelven el ritmo */
 @media (min-width: 640px) and (max-width: 1023px) {
   #trabajos.is-live { padding-bottom: 180px; }
+}
+
+/* la línea legal nueva deja el footer 18px pasado de una pantalla a 768: 12px de aire entre filas
+   lo devuelven a una pantalla sin tocar el contenido */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .closing__links { gap: var(--s-3); }
+  .closing__links > .grid { row-gap: var(--s-3); }
 }
 
 /* phone bar (spec §7.10): el kit reserva --bar en cada sección y en el footer con :has(); sin
