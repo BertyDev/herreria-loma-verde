@@ -152,3 +152,28 @@ test('the nav has the four words, the mega menu and the WhatsApp action', () => 
   assert.match(html, /<button[^>]*class="nav__toggle"[^>]*aria-expanded="false"[^>]*aria-label="Menú"/);
   assert.match(html, /href="https:\/\/wa\.me\/5493484398634\?text=/);
 });
+
+test('the hero names the trade and the place with one hard fact', () => {
+  const html = page();
+  const hero = section('inicio', html);
+  assert.match(hero, /class="hero[^"]*"/);
+  assert.match(hero, /data-enter/);
+  assert.match(hero, /<h1[^>]*>Herrería de obra en Zona Norte<\/h1>/);
+  assert.equal('Herrería de obra en Zona Norte'.length, 30);
+  assert.match(text(hero), /Diseñamos, fabricamos y montamos estructuras metálicas para viviendas, comercios e industrias\. Estamos en Escobar\./);
+  assert.match(text(hero), /Escobar · Lunes a viernes de 7 a 19/);
+  assert.match(hero, /href="https:\/\/wa\.me\/5493484398634\?text=/);
+  assert.match(hero, /href="#trabajos">Ver trabajos</);
+});
+
+test('the hero photograph is eager, responsive and a stand-in', () => {
+  const html = page();
+  const img = imgs(html).find((i) => i.includes('data-slot="hero"'));
+  assert.ok(img, 'hero image with data-slot');
+  assert.match(img, /alt="[^"]+"/);
+  assert.match(img, /width="\d+"/);
+  assert.match(img, /height="\d+"/);
+  assert.match(img, /data-source="stand-in"/);
+  assert.match(html, /srcset="/);
+  assert.match(html, /fetchpriority="high"/);
+});

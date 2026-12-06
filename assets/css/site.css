@@ -13,3 +13,12 @@
   .nav:not(.is-open) .nav__actions { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
 }
+
+/* el dato duro no se muestra bajo 1024 (spec §7.2): en el teléfono quedan H1, lead y CTAs */
+@media (max-width: 1023px) {
+  .hero--photo .hero-notice { display: none; }
+  .hero--photo .hero-notice + h1 { margin-top: 0; }
+}
+
+/* la stock tiene al herrero en el borde inferior: en el teléfono la banda se ancla abajo, no al centro */
+.hero--photo > picture.hero__bg { --ly-pos-phone: 50% 100%; }
