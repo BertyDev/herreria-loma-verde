@@ -58,7 +58,7 @@ test('the design kit is copied at the paths the starter loads', () => {
 });
 
 test('the sample is blocked from indexing', () => {
-  assert.equal(read('robots.txt').trim(), 'User-agent: *\nDisallow: /');
+  assert.equal(read('robots.txt').replace(/\r\n/g, '\n').trim(), 'User-agent: *\nDisallow: /');
 });
 
 test('working files stay out of git', () => {
