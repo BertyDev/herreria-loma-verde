@@ -182,3 +182,120 @@ test('all 5 stylesheets exist and enforce WCAG AA, safe no-JS visibility and red
     assert.ok(allowed, `unsafe opacity: 0 on content selector without html.js-gsap guard: ${sel}`);
   }
 });
+
+const html = () => read('index.html');
+const plainText = (s) => s
+  .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ')
+  .replace(/&amp;/g, '&')
+  .replace(/&nbsp;/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+test('head carries approved metadata, fonts, noindex and valid JSON-LD', () => {
+  const doc = html();
+  assert.match(doc, /<html lang="es">/);
+  assert.match(doc, /<title>Herrería Loma Verde \| Herrería de Obra y Diseño en Escobar<\/title>/);
+  assert.match(doc, /<meta name="theme-color" content="#0D0F12">/i);
+  assert.match(doc, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(doc, /<link rel="canonical"/);
+  assert.match(doc, /<meta property="og:image" content="assets\/share\.jpg">/);
+  assert.match(doc, /Barlow\+Condensed:wght@700;800/);
+  assert.match(doc, /Inter:wght@400;500;600/);
+  assert.match(doc, /JetBrains\+Mono:wght@500/);
+  for (const f of CSS_FILES) assert.ok(doc.includes(f), `missing stylesheet link ${f}`);
+  assert.match(doc, /assets\/vendor\/gsap\.min\.js/);
+  assert.match(doc, /assets\/vendor\/ScrollTrigger\.min\.js/);
+  assert.match(doc, /assets\/js\/main\.js/);
+
+  const ldBlocks = [...doc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(ldBlocks.length, 1);
+  const graph = JSON.parse(ldBlocks[0][1])['@graph'];
+  const biz = graph.find((x) => x['@type'] === 'HomeAndConstructionBusiness');
+  assert.equal(biz.address.streetAddress, 'Los Tilos 686');
+  assert.equal(biz.telephone, '+54 3484 398634');
+  assert.equal(biz.openingHoursSpecification[0].opens, '07:00');
+  assert.equal(biz.openingHoursSpecification[0].closes, '19:00');
+  assert.ok(biz.sameAs.includes('https://www.instagram.com/herrerialomaverde/'));
+  assert.ok(biz.sameAs.includes('https://maps.app.goo.gl/9cy97r3jextHqtVn6'));
+  const faq = graph.find((x) => x['@type'] === 'FAQPage');
+  assert.equal(faq.mainEntity.length, 5);
+  assert.doesNotMatch(doc, /aggregateRating|"Review"/);
+});
+
+test('verified Julio facts are present and forbidden claims or stock are completely absent', () => {
+  const doc = html();
+  const txt = plainText(doc);
+  const required = [
+    'HIERRO A MEDIDA. ESTRUCTURAS QUE DURAN.',
+    'VISITA SIN CARGO (HASTA 20 KM)',
+    'SOLDADURA MIG / ELECTRODO',
+    'PRESUPUESTO EN 24 HS',
+    '+15 AÑOS',
+    '24 HS',
+    '20 KM',
+    '5.0',
+    'Valentin Nosiglia',
+    'Excelentes trabajos el que hace Julio. Persona responsable, me entregó en tiempo y forma. Gracias.',
+    'Carolina Rolon',
+    'Excelente Julio. Muy responsable y súper prolijo.',
+    'Pablo',
+    'Muy buena herrería en Escobar. La mejor de la zona.',
+    'Los Tilos 686',
+    '03484-398634',
+    'Parrillas a Medida',
+    'Soldaduras y Reparaciones',
+    'Portones y Automatización',
+  ];
+  for (const s of required) assert.ok(txt.includes(s), `missing required copy: ${s}`);
+
+  // Forbidden terms & legacy stock guard
+  assert.doesNotMatch(doc, /epoxi/i, 'must never mention epoxi');
+  assert.doesNotMatch(txt, /\+300\s*obras/i, 'must not invent +300 obras');
+  assert.doesNotMatch(doc, /wikimedia/i, 'must not mention Wikimedia');
+  assert.doesNotMatch(doc, /viviendas\s+modulares/i, 'discontinued service must not appear');
+  assert.doesNotMatch(doc, /photo-f\d/i, 'legacy stock filename found');
+  assert.doesNotMatch(doc, /creditos\.html/i, 'legacy credits page link found');
+});
+
+test('nine real works, bespoke comparator blueprint SVG and four non-epoxy finishes exist', () => {
+  const doc = html();
+  assert.match(doc, /id="comparator"/);
+  assert.match(doc, /id="comparator-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
+  assert.match(doc, /<svg[^>]*class="comparator__svg"[^>]*viewBox="0 0 1000 1000"/);
+  assert.match(doc, /src="assets\/img\/obras\/obra-01-techo-loma-verde\.webp"[^>]*loading="eager"/);
+  assert.doesNotMatch(doc, /obra-01-techo-loma-verde\.webp[^>]*fetchpriority="high"/);
+
+  const cards = [...doc.matchAll(/<button[^>]*class="work-card[^"]*"[^>]*>/g)];
+  assert.equal(cards.length, 9, `expected 9 work cards, got ${cards.length}`);
+  for (const [slug] of OBRAS) {
+    assert.ok(doc.includes(`assets/img/obras/${slug}.webp`), `missing full webp ${slug}`);
+    assert.ok(doc.includes(`assets/img/obras/${slug}-480.webp`), `missing 480w webp ${slug}`);
+  }
+  const lazyGalleryImgs = [...doc.matchAll(/class="work-card__media"[\s\S]*?<img[^>]+loading="lazy"/g)];
+  assert.equal(lazyGalleryImgs.length, 9);
+
+  for (const finish of ['Negro Mate', 'Poliuretano Satinado', 'Gris Grafito Forja', 'Sintético Semimate']) {
+    assert.ok(plainText(doc).includes(finish), `missing finish swatch ${finish}`);
+  }
+});
+
+test('navigation, landmarks, internal anchors, overlays and WhatsApp links are valid', () => {
+  const doc = html();
+  assert.match(doc, /<a class="skip-link" href="#contenido">Saltar al contenido<\/a>/);
+  assert.match(doc, /<main id="contenido">/);
+  assert.equal((doc.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(doc, /id="mobile-gate"[^>]*role="dialog"[^>]*aria-modal="true"/);
+  assert.match(doc, /id="work-lightbox"[^>]*role="dialog"[^>]*aria-modal="true"/);
+  assert.match(doc, /id="scroll-ruler"[^>]*aria-hidden="true"/);
+
+  const ids = new Set([...doc.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of doc.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ids.has(m[1]), `broken internal anchor #${m[1]}`);
+  }
+  const waLinks = [...doc.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(waLinks.length >= 4, 'expected at least 4 WhatsApp links');
+  for (const link of waLinks) {
+    assert.match(link, /^https:\/\/wa\.me\/5493484398634\?text=/, `wrong WhatsApp number in ${link}`);
+  }
+});
