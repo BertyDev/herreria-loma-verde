@@ -1,0 +1,59 @@
+/* Herrería Loma Verde — Design Tokens ("Precisión Industrial") */
+:root {
+  /* Superficies */
+  --bg-canvas: #0D0F12;
+  --bg-surface: #151920;
+  --bg-surface-elevated: #1D222B;
+  --bg-blueprint-grid: rgba(148, 163, 184, 0.06);
+
+  /* Bordes y líneas técnicas */
+  --border-subtle: #262C36;
+  --border-strong: #3B4454;
+  --border-blueprint: rgba(56, 189, 248, 0.22);
+
+  /* Texto */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  /* Acentos (< 10% del viewport) */
+  --accent-forge: #FF5A1F;
+  --accent-forge-hot: #FFF1E6;
+  --accent-forge-hover: #FF7440;
+  --accent-forge-cool: #7F1D1D;
+  --accent-forge-glow: rgba(255, 90, 31, 0.35);
+  --accent-arc: #38BDF8;
+  --accent-arc-glow: rgba(56, 189, 248, 0.45);
+  --accent-whatsapp: #25D366;
+
+  /* Tipografía */
+  --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometría */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --stroke-hairline: 1px;
+  --stroke-beam: 2px;
+
+  /* Escala de layout */
+  --container-max: 1280px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --nav-h: 68px;
+  --section-pad: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Motion */
+  --dur-snap: 0.35s;
+  --dur-weld: 1.2s;
+  --dur-cut: 0.9s;
+  --dur-heat: 0.1s;
+  --dur-cool: 1.6s;
+  --dur-impact: 0.08s;
+
+  /* Capas */
+  --z-ruler: 30;
+  --z-nav: 40;
+  --z-fab: 50;
+  --z-overlay: 60;
+}

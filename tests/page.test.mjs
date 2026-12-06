@@ -116,3 +116,69 @@ test('nine real WebP works exist with 480w variants, porton privacy crop and 120
   }
   assert.deepEqual(jpegSize('assets/share.jpg'), [1200, 630]);
 });
+
+const CSS_FILES = [
+  'assets/css/tokens.css',
+  'assets/css/base.css',
+  'assets/css/layout.css',
+  'assets/css/sections.css',
+  'assets/css/effects.css',
+];
+
+test('design tokens match Spec §3 verbatim', () => {
+  const css = read('assets/css/tokens.css');
+  const required = [
+    '--bg-canvas: #0D0F12',
+    '--bg-surface: #151920',
+    '--bg-surface-elevated: #1D222B',
+    '--bg-blueprint-grid: rgba(148, 163, 184, 0.06)',
+    '--border-subtle: #262C36',
+    '--border-strong: #3B4454',
+    '--border-blueprint: rgba(56, 189, 248, 0.22)',
+    '--text-primary: #F1F5F9',
+    '--text-secondary: #94A3B8',
+    '--text-muted: #64748B',
+    '--accent-forge: #FF5A1F',
+    '--accent-forge-hot: #FFF1E6',
+    '--accent-forge-hover: #FF7440',
+    '--accent-forge-cool: #7F1D1D',
+    '--accent-arc: #38BDF8',
+    '--accent-whatsapp: #25D366',
+    "'Barlow Condensed'",
+    "'Inter'",
+    "'JetBrains Mono'",
+  ];
+  for (const token of required) assert.ok(css.includes(token), `missing token ${token}`);
+});
+
+test('all 5 stylesheets exist and enforce WCAG AA, safe no-JS visibility and reduced-motion', () => {
+  for (const f of CSS_FILES) assert.ok(exists(f), `${f} missing`);
+  const base = read('assets/css/base.css');
+  const layout = read('assets/css/layout.css');
+  const sections = read('assets/css/sections.css');
+  const effects = read('assets/css/effects.css');
+
+  // Metal physics keyframes and reduced-motion override
+  assert.match(effects, /@keyframes\s+forge-heat/);
+  assert.match(effects, /@keyframes\s+forge-cool/);
+  assert.match(effects, /@keyframes\s+mech-impact/);
+  assert.match(effects, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(effects, /\.is-stamped/);
+  assert.match(effects, /--mouse-x/);
+
+  // WCAG AA contrast: dark text (#0D0F12 / var(--bg-canvas)) on forge accent buttons
+  assert.match(base, /\.btn--forge[\s\S]*?color:\s*var\(--bg-canvas\)/);
+  assert.doesNotMatch(base, /\.btn--forge\s*\{[^}]*color:\s*(#fff|#ffffff|white|var\(--text-primary\))/i);
+  assert.match(effects, /\.btn--seal[\s\S]*?color:\s*var\(--bg-canvas\)/);
+
+  // Scroll ruler hidden below 1280px
+  assert.match(layout, /@media\s*\(min-width:\s*1280px\)[\s\S]*?\.scroll-ruler/);
+
+  // Safe no-JS visibility: content sections/cards must not use opacity: 0 outside html.js-gsap
+  const contentCss = `${base}\n${sections}`;
+  for (const m of contentCss.matchAll(/([^{}]+)\{[^}]*opacity\s*:\s*0\b[^}]*\}/g)) {
+    const sel = m[1].trim();
+    const allowed = /js-gsap|rivet|wa-fab|tooltip|gate-|backdrop|hero__arc|canvas|::before|::after/i.test(sel);
+    assert.ok(allowed, `unsafe opacity: 0 on content selector without html.js-gsap guard: ${sel}`);
+  }
+});
