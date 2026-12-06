@@ -2,6 +2,12 @@
 
 Sitio de una página para Herrería Loma Verde (Escobar). HTML5, CSS y JavaScript plano, sin build.
 
+## Estado de la muestra
+
+- Gate: `GATE: FAIL 1 (round 1 3)` — queda abierto un `copy-headings` sobre los h2 en español (la lista de sustantivos del checker es solo en inglés). No se reescribió el copy aprobado; los cinco waivers ya están usados y el gate no acepta más.
+- Publicación: **pendiente**. No hay URL pública ni GitHub Pages publicado todavía.
+- Índice: bloqueado con `noindex` y `robots.txt` (`Disallow: /`) mientras se usen fotos provisorias.
+
 ## Tests
 
 ```
@@ -28,3 +34,25 @@ El pie de página muestra la línea `Fotografías vía Wikimedia Commons.`; acá
 | trabajo-techos | `assets/img/photo-f137674686-1920.webp` | Wikideas1 | CC0 | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Standing_seam_metal_roof_aerial.jpg>) |
 | trabajo-parrillas | `assets/img/photo-f133509383-1920.webp` | Mary O'Neill | Public domain | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:Barbeque_at_Eisenhower_Home_(b6fd151e-543b-4dc3-bbc3-5380e0fdc825).jpg>) |
 | taller | `assets/img/photo-f16376272.webp` | Wasapl | CC BY-SA 3.0 | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:0_typical_smithy_in_finland.JPG>) |
+
+### Fotos que debe entregar el cliente
+
+| Slot | Foto |
+|---|---|
+| hero | Horizontal, ≥1920 px, obra terminada, con una zona tranquila/oscura para la caja de texto |
+| servicios | Vertical 4:5 o 4:3 de un trabajo distinto |
+| nav-trabajos | Horizontal 3:2 de un trabajo distinto |
+| trabajo-portones | Portón, horizontal 16:9 |
+| trabajo-escaleras | Escalera o baranda, horizontal 16:9 |
+| trabajo-techos | Techo o tinglado, horizontal 16:9 |
+| trabajo-parrillas | Parrilla, horizontal 16:9 |
+| taller | Taller, horizontal 4:3, sin caras identificables o con permiso |
+
+Originales sin compresión de Instagram (idealmente RAW o JPG de cámara) y permiso para publicar cada foto.
+
+### Reemplazo antes de publicar
+
+1. Reemplazar cada stand-in por la foto del mismo slot: usar el mismo nombre de archivo o actualizar `src`/`srcset`, `width`/`height`, el alt, `assets/img/standins.json` y esta tabla.
+2. Cambiar el crédito del pie a `Fotografías: Herrería Loma Verde.`
+3. Correr `node --test tests/page.test.mjs` y el gate; corregir lo que marquen.
+4. **Solo después del reemplazo**, quitar `<meta name="robots" content="noindex">` de `index.html` y borrar `robots.txt`. Con dominio definido, agregar `canonical`, `og:url` y `og:image` absolutos (y `CNAME` si corresponde). No inventar la URL.
