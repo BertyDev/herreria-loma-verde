@@ -1,0 +1,15 @@
+/*
+  Herrería Loma Verde — page CSS.
+  Los tokens del cliente viven en assets/css/brand.css; el sistema (grid, tipos, botones, cards y
+  nav) en el kit. Acá va solo lo que un visual de sección necesita y el kit no trae, sin una escala
+  paralela.
+*/
+
+/* el monograma del cliente se dibuja a los 32px del shell, no al tope de 24px del kit */
+.nav__logo img { width: 32px; height: 32px; }
+
+/* con JS, bajo 640 el CTA del nav vive dentro del menú (spec §5): la barra queda con logo y menú */
+@media (scripting: enabled) and (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions { display: none; }
+  .nav:not(.is-open) .nav__toggle { margin-left: auto; }
+}

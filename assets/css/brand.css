@@ -1,0 +1,16 @@
+/*
+  Herrería Loma Verde — tokens de marca (spec §4).
+  Solo el bloque del cliente; el sistema de la página vive en assets/system.css.
+*/
+:root {
+  --p-bg: #0f1115; --p-surface: #1a1d24; --p-ink: #f3f4f6; --p-muted: #9ca3af;
+  --p-accent: #f59e0b; --p-accent-ink: #0f1115; --p-action: #f59e0b; --p-action-ink: #0f1115;
+  --p-inv-bg: #f3f4f6; --p-inv-surface: #e1e2e4; --p-inv-ink: #0f1115; --p-inv-muted: #5b5d61;
+  --p-inv-accent: #0f1115; --p-inv-accent-ink: #f3f4f6; --p-inv-action: #0f1115; --p-inv-action-ink: #f3f4f6;
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.018em;
+  --display-tracking-xl: -0.024em;
+  --ly-scale: 1.02;
+}

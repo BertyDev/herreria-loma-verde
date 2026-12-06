@@ -107,3 +107,48 @@ test('eight stand-ins are recorded with a source and licence', () => {
     `servicios is 4:5 or 4:3 (${sw}x${sh})`,
   );
 });
+
+test('the page declares service, Spanish and the approved palette', () => {
+  const html = page();
+  assert.match(html, /<html lang="es" data-type="service" data-radius="soft" data-buttons="block" data-motion>/);
+  assert.match(html, /<meta name="page-type" content="service">/);
+  assert.match(html, /<meta name="site-kind" content="other">/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /data-ground=/);
+});
+
+test('the head carries the approved title, description and share tags', () => {
+  const html = page();
+  assert.match(html, /<title>Herrería Loma Verde \| Herrería de obra en Zona Norte<\/title>/);
+  assert.match(html, /<meta name="description" content="Herrería de obra en Escobar: portones, rejas, escaleras, techos y estructuras metálicas a medida\. Pedí presupuesto por WhatsApp\.">/);
+  assert.match(html, /<meta property="og:image" content="assets\/share\.jpg">/);
+  assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(html, /<meta name="theme-color" content="#0f1115">/i);
+  assert.match(html, /assets\/img\/favicon-32\.png/);
+  assert.doesNotMatch(html, /<link rel="canonical"/);
+});
+
+test('the brand tokens are loaded from their own file', () => {
+  const css = read('assets/css/brand.css');
+  assert.match(css, /--p-bg:\s*#0f1115/);
+  assert.match(css, /--font-display:\s*"Zilla Slab"/);
+  assert.match(css, /--font-text:\s*"Rethink Sans"/);
+  assert.match(page(), /assets\/css\/brand\.css/);
+});
+
+test('the nav has the four words, the mega menu and the WhatsApp action', () => {
+  const html = page();
+  assert.match(html, /<header class="nav"/);
+  assert.match(html, /<a class="skip-link" href="#top">Saltar al contenido<\/a>/);
+  assert.match(html, /<main id="top">/);
+  for (const id of ['servicios', 'trabajos', 'proceso', 'preguntas']) {
+    assert.match(html, new RegExp(`href="#${id}"`));
+  }
+  assert.equal((html.match(/class="menu-col span-3"/g) ?? []).length, 3);
+  assert.match(html, /class="menu-card span-3 start-10"/);
+  for (const id of ['servicio-portones', 'servicio-escaleras', 'servicio-cerramientos', 'servicio-techos', 'servicio-entrepisos', 'servicio-parrillas', 'servicio-soldaduras']) {
+    assert.match(html, new RegExp(`href="#${id}"`));
+  }
+  assert.match(html, /<button[^>]*class="nav__toggle"[^>]*aria-expanded="false"[^>]*aria-label="Menú"/);
+  assert.match(html, /href="https:\/\/wa\.me\/5493484398634\?text=/);
+});
