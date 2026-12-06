@@ -230,3 +230,25 @@ test('the work chapters use four distinct stand-in photographs', () => {
   assert.match(html, /assets\/moments\/photo-chapters\/moment\.js/);
   assert.match(html, /mo-js/);
 });
+
+test('the process is three typographic steps with no invented process photos', () => {
+  const html = page();
+  const sec = section('proceso', html);
+  assert.ok(text(sec).includes('Tres pasos'));
+  for (const s of ['01', 'Diseño', 'Definimos el proyecto con vos.', '02', 'Fabricación', 'La fabricamos en el taller.', '03', 'Montaje', 'La instalamos en tu obra.']) {
+    assert.ok(text(sec).includes(s), s);
+  }
+  assert.doesNotMatch(sec, /<img/);
+});
+
+test('the workshop split uses the real copy and one photograph', () => {
+  const html = page();
+  const sec = section('taller', html);
+  assert.ok(text(sec).includes('El taller'));
+  assert.ok(text(sec).includes('Hierro que se nota.'));
+  assert.ok(text(sec).includes('Somos una herrería de obra y artística. Diseñamos, fabricamos y montamos estructuras metálicas con materiales de primera calidad, asesoramiento personalizado y cumplimiento de plazos.'));
+  assert.match(sec, /data-slot="taller"/);
+  assert.match(sec, /loading="lazy"/);
+  assert.doesNotMatch(sec, /<figcaption/);
+  assert.equal((text(html).match(/Hierro que se nota\./g) ?? []).length, 1);
+});

@@ -28,3 +28,23 @@
 #servicios .rows > li { padding-block: var(--s-2); scroll-margin-top: 96px; }
 /* el .fill no baja de su contenido: en el teléfono la lista no se mete debajo del link */
 #servicios .grid.fill { min-height: max-content; }
+
+/* Proceso es tipográfico (spec §7.5): la card conserva el alto que dejaba el panel de foto quitado */
+#proceso .step-num { margin-bottom: var(--s-5); color: var(--accent); }
+@media (min-width: 1024px) {
+  #proceso .card { min-height: clamp(440px, 34vw, 500px); justify-content: center; }
+}
+/* 1024–1279: dos cards y la tercera abajo (spec §7.5); sin panel, la regla del kit no se activa y
+   las dos filas tienen que seguir entrando en la pantalla de la sección */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #proceso .card { min-height: 210px; }
+  #proceso .card.span-4 { grid-column: auto / span 6; }
+  #proceso .card.span-4:nth-child(3) { grid-column: 1 / -1; }
+}
+
+/* la única brand line del sitio abre el split del taller (spec §7.6) */
+#taller .brand-line {
+  font-family: var(--font-display); font-weight: 500;
+  font-size: clamp(24px, 1.2vw + 17px, 34px); line-height: 1.15; letter-spacing: var(--display-tracking);
+  color: var(--accent);
+}
