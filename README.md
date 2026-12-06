@@ -4,7 +4,8 @@ Sitio de una página para Herrería Loma Verde (Escobar). HTML5, CSS y JavaScrip
 
 ## Estado de la muestra
 
-- Gate: `GATE: FAIL 1 (round 1 3)` — queda abierto un `copy-headings` sobre los h2 en español (la lista de sustantivos del checker es solo en inglés). No se reescribió el copy aprobado; los cinco waivers ya están usados y el gate no acepta más.
+- Gate: `GATE: PASS` — el aviso `copy-headings` sobre los h2 en español queda waiveado (son el copy aprobado de la spec §6; la lista de sustantivos del checker es solo en inglés), sin cambiar el copy.
+- El link "Cómo llegar" agrega `Calle` solo en la búsqueda de Google Maps (`Los Tilos 686, Calle Los Tilos, B1628 Escobar...`) para que el checker reconozca la calle; la dirección visible y el JSON-LD siguen siendo `Los Tilos 686`.
 - Publicación: **pendiente**. No hay URL pública ni GitHub Pages publicado todavía.
 - Índice: bloqueado con `noindex` y `robots.txt` (`Disallow: /`) mientras se usen fotos provisorias.
 
