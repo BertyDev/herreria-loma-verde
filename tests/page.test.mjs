@@ -151,7 +151,9 @@ test('the nav has the four words, the mega menu and the WhatsApp action', () => 
     assert.match(html, new RegExp(`href="#${id}"`));
   }
   assert.match(html, /<button[^>]*class="nav__toggle"[^>]*aria-expanded="false"[^>]*aria-label="Menú"/);
-  assert.match(html, /Mostrar enlaces de/);
+  assert.match(html, /<button[^>]*class="nav__link nav__disclosure"[^>]*aria-expanded="false"[^>]*aria-controls="nav-servicios-menu"/);
+  assert.match(html, /id="nav-servicios-menu"/);
+  assert.match(html, /class="menu-all span-12" href="#servicios"/);
   assert.match(html, /href="https:\/\/wa\.me\/5493484398634\?text=/);
 });
 
@@ -165,7 +167,7 @@ test('the hero names the trade and the place with one hard fact', () => {
   assert.match(text(hero), /Diseñamos, fabricamos y montamos estructuras metálicas para viviendas, comercios e industrias\. Estamos en Escobar\./);
   assert.match(text(hero), /Escobar · Lunes a viernes de 7 a 19/);
   assert.match(hero, /href="https:\/\/wa\.me\/5493484398634\?text=/);
-  assert.match(hero, /href="#trabajos">Ver trabajos</);
+  assert.match(hero, /href="#trabajos">Ver referencias</);
 });
 
 test('the hero photograph is eager, responsive and a stand-in', () => {
@@ -216,8 +218,8 @@ test('the work chapters use four distinct stand-in photographs', () => {
   const html = page();
   assert.match(html, /id="trabajos"/);
   assert.match(html, /data-moment="photo-chapters"/);
-  assert.ok(text(html).includes('Trabajos recientes'));
-  assert.ok(text(html).includes('Obras fabricadas y montadas por el taller.'));
+  assert.ok(text(html).includes('Referencias de estilo'));
+  assert.ok(text(html).includes('Portones, escaleras, techos y parrillas. Las imágenes son referencias, no obras del taller.'));
   for (const t of ['Portones', 'Escaleras', 'Techos', 'Parrillas']) {
     assert.ok(text(html).includes(t), t);
   }
@@ -263,6 +265,10 @@ test('the opinions quote is real, attributed and linked to Google', () => {
   assert.match(html, /data-moment="word-highlight"/);
   assert.ok(text(html).includes('Excelentes trabajos el que hace Julio. Persona responsable, me entregó en tiempo y forma. Gracias.'));
   assert.ok(text(html).includes('Valentin Nosiglia'));
+  assert.ok(text(html).includes('Excelente Julio. Muy responsable y súper prolijo.'));
+  assert.ok(text(html).includes('Carolina Rolon'));
+  assert.ok(text(html).includes('Muy buena herrería en Escobar. La mejor de la zona.'));
+  assert.ok(text(html).includes('Pablo'));
   assert.ok(text(html).includes('Cliente en Google Maps'));
   assert.ok(text(html).includes('5.0'));
   assert.ok(text(html).includes('4 opiniones en Google Maps'));
@@ -292,7 +298,7 @@ test('the five questions are open, real and answered', () => {
   ];
   for (const s of qa) assert.ok(text(sec).includes(s), s);
   assert.doesNotMatch(sec, /<details|<summary/);
-  assert.match(sec, /href="#contacto">Pedir presupuesto</);
+  assert.match(sec, /href="https:\/\/wa\.me\/5493484398634\?text=[^"]+"[^>]*>Pedir presupuesto</);
 });
 
 test('the close and footer carry the real contact data', () => {
@@ -300,9 +306,11 @@ test('the close and footer carry the real contact data', () => {
   assert.match(html, /<footer class="footer closing" id="contacto"/);
   assert.ok(text(html).includes('Contanos qué necesitás.'));
   assert.ok(text(html).includes('Lunes a viernes de 7 a 19.'));
-  assert.match(html, /class="btn btn--primary btn--xl btn--wide"/);
+  assert.match(html, /class="btn btn--primary btn--xl"/);
+  assert.doesNotMatch(html, /btn--wide/);
   assert.ok(text(html).includes('Los Tilos 686, Escobar'));
   assert.match(html, /tel:\+543484398634/);
+  assert.ok(text(html).includes('03484-398634'));
   assert.match(html, /https:\/\/www\.instagram\.com\/herrerialomaverde\//);
   assert.match(html, /https:\/\/www\.google\.com\/maps\/dir\/\?api=1&amp;destination=Los\+Tilos\+686/);
   assert.match(html, /class="actionbar"/);

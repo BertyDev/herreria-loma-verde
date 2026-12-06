@@ -14,10 +14,14 @@
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
 }
 
-/* el dato duro no se muestra bajo 1024 (spec §7.2): en el teléfono quedan H1, lead y CTAs */
+/* el dato duro se queda en el hero a todo ancho; bajo 1024 la línea entra en el copy */
 @media (max-width: 1023px) {
-  .hero--photo .hero-notice { display: none; }
+  .hero--photo .hero-notice { font-size: var(--t-small); }
   .hero--photo .hero-notice + h1 { margin-top: 0; }
+}
+/* 640–1023: el hero apilado crece con su copy en vez de recortar el CTA en una pantalla fija */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--photo { height: auto; min-height: 100svh; }
 }
 
 /* la stock tiene al herrero en el borde inferior: en el teléfono la banda se ancla abajo, no al centro */
@@ -32,24 +36,33 @@
 /* siete filas con línea no entran en una pantalla con el paso de 16px del kit: 8px deja cerrar la
    lista y el link en el pie; el mega menú deja la fila bajo el nav fijo (72px de nav + aire) */
 #servicios .rows > li { padding-block: var(--s-2); scroll-margin-top: 96px; }
+#servicios .rows__link { display: block; color: inherit; text-decoration: none; }
+#servicios .rows__link:is(:hover, :focus-visible) .rows__name { text-decoration: underline; text-underline-offset: .2em; }
 /* 768: a 8px la lista no cierra la pantalla; 4px deja la sección en una pantalla (SR-2) */
 @media (min-width: 640px) and (max-width: 1023px) {
   #servicios .rows > li { padding-block: 4px; }
 }
 /* el .fill no baja de su contenido: en el teléfono la lista no se mete debajo del link */
 #servicios .grid.fill { min-height: max-content; }
-/* 390: siete filas y su foto no entran en una pantalla; dos pantallas dejan el corte en el grid */
+/* mobile: las secciones se dimensionan por su contenido; la foto de Servicios es una banda 4:3
+   y la FAQ usa el ritmo normal de sus filas, sin repartir el sobrante entre preguntas */
 @media (max-width: 639px) {
-  #servicios, #preguntas, footer.closing { --hm: 2; }
-  /* la FAQ ocupa las dos pantallas: el espacio va entre las preguntas, no al pie (SR-2/SR-3) */
-  #preguntas .wrap > .grid { flex: 1 1 auto; grid-template-rows: auto 1fr; }
-  #preguntas .faq { display: flex; flex-direction: column; justify-content: space-between; }
+  /* la sección crece con sus filas y su foto; la fila 1fr + wrap 100% recortaban el contenido */
+  #servicios { display: block; }
+  #servicios > .wrap { height: auto; }
+  #servicios .grid.fill { flex: 0 0 auto; height: auto; min-height: max-content; }
+  #servicios .frame--photo {
+    flex: 0 0 auto; width: 100%; height: auto; min-height: 0;
+    aspect-ratio: 4 / 3; max-height: 42svh;
+  }
+  #preguntas .faq > .faq__item { padding-block: var(--s-3); }
 }
 
 /* Proceso es tipográfico (spec §7.5): la card conserva el alto que dejaba el panel de foto quitado */
 #proceso .step-num { margin-bottom: var(--s-5); color: var(--accent); }
 @media (min-width: 1024px) {
-  #proceso .card { min-height: clamp(440px, 34vw, 500px); justify-content: center; }
+  #proceso .card { min-height: 280px; justify-content: center; }
+  #proceso .wrap > .grid { flex: 1 1 auto; align-content: center; }
 }
 /* 1024–1279: dos cards y la tercera abajo (spec §7.5); sin panel, la regla del kit no se activa y
    las dos filas tienen que seguir entrando en la pantalla de la sección */
@@ -70,12 +83,17 @@
 /* Opiniones (spec §7.7): la inicial en el círculo del avatar, como Google, y las estrellas en el acento */
 #opiniones .avatar { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 #opiniones .stars { display: block; margin-top: var(--s-1); color: var(--accent); font-size: var(--t-small); line-height: 1; letter-spacing: 0.14em; }
+/* una sola unidad de prueba: el rating a la derecha del título, y las tres citas reales en una fila */
+#opiniones .opinions__head { align-items: flex-start; max-width: none; }
+#opiniones .opinions__rating { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
+#opiniones .opinions__grid { align-content: center; align-items: start; }
+#opiniones .quote--lead { font-size: var(--t-h2); }
+#opiniones .quote--short { font-size: var(--t-body); line-height: 1.45; letter-spacing: 0; }
+#opiniones .quote--short .person { margin-top: var(--s-3); }
+#opiniones .quote--short .avatar { width: 32px; height: 32px; }
 
-/* mobile: cita, persona, hairline y stat; el link cierra el bloque (spec §7.7). La hairline es corta:
-   una regla a todo el ancho parte la sección en dos (SR-3) */
 @media (max-width: 1023px) {
-  #opiniones .stat-aside { padding-top: var(--s-5); }
-  #opiniones .stat-aside::before { content: ""; display: block; width: 48px; height: 1px; margin-bottom: var(--s-5); background: var(--line); }
+  #opiniones .opinions__grid { align-content: start; }
 }
 
 /* el link del split de Preguntas no se estira al ancho de la columna, que subrayaría todo el aire */
@@ -87,17 +105,15 @@
    animación al entrar en pantalla */
 #preguntas .split-col > .link { transition: none; }
 
-/* 1024–1279: la columna del stat es angosta; el link de Maps envuelve y la flecha queda en el
-   aire, así que vuelve a inline y la flecha cierra la última línea */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #opiniones .stat-aside .link { display: inline; text-wrap: balance; }
-  #opiniones .stat-aside .link::after { margin-left: var(--s-2); }
-}
-
 /* la línea de horarios del close es chica y gris (receta close-type), no un lead */
 #contacto .closing__cta .section-head p { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
 /* el CTA del cierre no es una entrada: sin transición de color al llegar a pantalla */
 #contacto .closing__cta .btn { transition: none; }
+/* el cierre usa el botón XL del sistema, no la variante wide: 18px de texto y 640px de tope */
+#contacto .closing__cta .btn--xl { width: min(100%, 640px); font: 500 18px/1 var(--font-text); letter-spacing: 0; }
+@media (min-width: 640px) {
+  #contacto .closing__cta .btn--xl { height: 72px; }
+}
 
 /* el pie parte las líneas sin dejar una palabra sola al final (SR-6) */
 .footer__col li, .footer__legal .credits { text-wrap: pretty; }

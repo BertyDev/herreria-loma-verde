@@ -72,45 +72,125 @@ const kindOther = () => {
 function nav() {
   const nav = document.querySelector('.nav');
   if (!nav) return;
+  const menu = document.querySelector('#nav-menu');
   const toggle = nav.querySelector('.nav__toggle');
+  const disclosures = [...nav.querySelectorAll('.nav__disclosure')];
+  const inertTargets = [document.querySelector('main'), document.querySelector('footer.closing'), document.querySelector('nav.actionbar'), nav.querySelector('.nav__logo'), document.querySelector('.skip-link')].filter(Boolean);
   const bars = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
   const cross = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  const setOpen = open => {
+  const closeMenus = () => {
+    nav.querySelectorAll('.nav__item.is-expanded').forEach(item => item.classList.remove('is-expanded'));
+    disclosures.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+  };
+  const focusables = () => [
+    ...(menu ? menu.querySelectorAll('a[href], button:not([disabled])') : []),
+    ...nav.querySelectorAll('.nav__actions a[href], .nav__toggle')
+  ].filter(el => el.getClientRects().length > 0);
+  const setInert = on => inertTargets.forEach(el => { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+  const setOpen = (open, returnTo = toggle) => {
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('nav-locked', open);
-    if (toggle) { toggle.setAttribute('aria-expanded', String(open)); toggle.innerHTML = open ? cross : bars; }
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Menú');
+      toggle.innerHTML = open ? cross : bars;
+    }
+    setInert(open);
+    if (!open) closeMenus();
+    if (open) {
+      (menu?.querySelector('.nav__disclosure') || focusables()[0])?.focus({ preventScroll: true });
+    } else if (returnTo) {
+      returnTo.focus({ preventScroll: true });
+    }
   };
   toggle?.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('.nav__item').forEach(item => {
-    if (!item.querySelector('.nav__menu')) return;
-    let btn = item.querySelector('.nav__expand');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.className = 'nav__expand';
-      btn.type = 'button';
-      btn.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-      item.querySelector('.nav__link').after(btn);
-    }
-    const label = item.querySelector('.nav__link')?.textContent.trim() || 'section';
-    btn.setAttribute('aria-label', `Show ${label} links`);
-    btn.setAttribute('aria-expanded', 'false');
+  disclosures.forEach(btn => {
     btn.addEventListener('click', () => {
+      const item = btn.closest('.nav__item');
       const open = !item.classList.contains('is-expanded');
-      item.classList.toggle('is-expanded', open);
-      btn.setAttribute('aria-expanded', String(open));
+      closeMenus();
+      if (open) {
+        item.classList.add('is-expanded');
+        btn.setAttribute('aria-expanded', 'true');
+      }
     });
   });
   document.addEventListener('keydown', e => {
-    if (e.key !== 'Escape') return;
-    if (nav.classList.contains('is-open')) { setOpen(false); toggle?.focus(); return; }
-    if (nav.contains(document.activeElement)) document.activeElement.blur();
+    if (e.key === 'Escape') {
+      if (nav.classList.contains('is-open')) { setOpen(false); return; }
+      if (nav.querySelector('.nav__item.is-expanded')) {
+        closeMenus();
+        nav.querySelector('.nav__disclosure')?.focus({ preventScroll: true });
+        return;
+      }
+      if (nav.contains(document.activeElement)) document.activeElement.blur();
+      return;
+    }
+    if (e.key !== 'Tab' || !nav.classList.contains('is-open')) return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey) {
+      if (document.activeElement === first || !items.includes(document.activeElement)) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else if (document.activeElement === last || !items.includes(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
   });
-  // a tap on any link in the open sheet closes it (a top-level word, a menu link, an action, an
-  // in-page #anchor alike), so the page it leads to is never left under the sheet
+  // a tap on any link in the open sheet closes it; in-page links focus the section itself
   nav.addEventListener('click', e => {
-    if (nav.classList.contains('is-open') && e.target.closest?.('a[href]')) setOpen(false);
+    const a = e.target.closest?.('a[href]');
+    if (!a) return;
+    if (!nav.classList.contains('is-open')) {
+      if (a.closest('.nav__menu')) closeMenus();
+      return;
+    }
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('#') && href.length > 1) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        setOpen(false, null);
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({ block: 'start' });
+        target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+        return;
+      }
+    }
+    setOpen(false, toggle);
   });
   window.matchMedia('(min-width: 1024px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  scrollspy();
+}
+
+function scrollspy() {
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const links = [...document.querySelectorAll('.nav__links > .nav__item > a.nav__link[href^="#"]')]
+      .map(a => ({ a, target: document.querySelector(a.getAttribute('href')) }))
+      .filter(x => x.target);
+    if (!links.length) return;
+    const line = window.innerHeight * 0.35;
+    let current = null;
+    for (const { a, target } of links) {
+      const r = target.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { current = a; break; }
+    }
+    links.forEach(({ a }) => {
+      if (a === current) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  update();
 }
 
 function tabs() {
@@ -534,10 +614,6 @@ function pictures() {
     if (img.complete && img.getAttribute('src') && !img.naturalWidth) img.decode().catch(() => fail(img));
     else img.addEventListener('error', () => fail(img), { once: true });
   });
-  const eager = () => document.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
-  if (document.readyState === 'complete') idle(eager);
-  else window.addEventListener('load', () => idle(eager), { once: true });
 }
 
 /* ------------------------------------------------------------------ guards

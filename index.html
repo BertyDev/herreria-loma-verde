@@ -135,8 +135,8 @@
     <a class="nav__logo" href="#inicio"><img src="assets/img/logo-monograma.png" alt="" width="32" height="32">Herrería Loma Verde</a>
     <nav class="nav__links" id="nav-menu" aria-label="Principal">
       <div class="nav__item">
-        <a class="nav__link" href="#servicios">Servicios <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="nav__menu">
+        <button class="nav__link nav__disclosure" type="button" aria-expanded="false" aria-controls="nav-servicios-menu">Servicios <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav__menu" id="nav-servicios-menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Aberturas</p>
@@ -155,15 +155,16 @@
               <a href="#servicio-soldaduras">Soldaduras<span>Soldaduras y reparaciones.</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="#trabajos">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f4283094.webp" alt="Detalle de una baranda de hierro con volutas." width="1280" height="853" loading="lazy" decoding="async" data-slot="nav-trabajos" data-source="stand-in"></div>
-              <span class="t-card">Trabajos recientes</span>
-              <span class="t-small muted">Ver trabajos</span>
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f4283094.webp" alt="Referencia de estilo: detalle de una baranda de hierro con volutas." width="1280" height="853" loading="lazy" decoding="async" data-slot="nav-trabajos" data-source="stand-in"></div>
+              <span class="t-card">Referencias de estilo</span>
+              <span class="t-small muted">Ver referencias</span>
             </a>
+            <a class="menu-all span-12" href="#servicios">Ver todos los servicios</a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#trabajos">Trabajos</a></div>
-      <div class="nav__item"><a class="nav__link" href="#proceso">Proceso</a></div>
+      <div class="nav__item"><a class="nav__link" href="#trabajos">Referencias</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proceso">Tres pasos</a></div>
       <div class="nav__item"><a class="nav__link" href="#preguntas">Preguntas</a></div>
     </nav>
     <div class="nav__actions">
@@ -188,7 +189,7 @@
         <p class="hero__lead">Diseñamos, fabricamos y montamos estructuras metálicas para viviendas, comercios e industrias. Estamos en Escobar.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Pedir presupuesto</a>
-          <a class="btn btn--secondary" href="#trabajos">Ver trabajos</a>
+          <a class="btn btn--secondary" href="#trabajos">Ver referencias</a>
         </div>
       </div>
     </div></div>
@@ -202,13 +203,13 @@
       </div>
       <div class="grid grid--top fill">
         <ul class="rows span-5">
-          <li id="servicio-portones"><span class="rows__name">Portones y rejas</span><p>Aberturas de hierro para casas y comercios.</p></li>
-          <li id="servicio-escaleras"><span class="rows__name">Escaleras y barandas</span><p>Escaleras, barandas y pasamanos de hierro.</p></li>
-          <li id="servicio-cerramientos"><span class="rows__name">Cerramientos metálicos</span><p>Cerramientos y estructuras para patios y frentes.</p></li>
-          <li id="servicio-techos"><span class="rows__name">Techos y tinglados</span><p>Techos y tinglados metálicos para obras.</p></li>
-          <li id="servicio-entrepisos"><span class="rows__name">Entrepisos y estructuras</span><p>Entrepisos y estructuras de hierro.</p></li>
-          <li id="servicio-parrillas"><span class="rows__name">Parrillas y trabajos a medida</span><p>Parrillas y piezas a medida para el hogar.</p></li>
-          <li id="servicio-soldaduras"><span class="rows__name">Soldaduras y reparaciones</span><p>Soldaduras y reparaciones de estructuras metálicas.</p></li>
+          <li id="servicio-portones"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20portones%20y%20rejas." target="_blank" rel="noopener"><span class="rows__name">Portones y rejas</span><p>Aberturas de hierro para casas y comercios.</p></a></li>
+          <li id="servicio-escaleras"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20escaleras%20y%20barandas." target="_blank" rel="noopener"><span class="rows__name">Escaleras y barandas</span><p>Escaleras, barandas y pasamanos de hierro.</p></a></li>
+          <li id="servicio-cerramientos"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20cerramientos%20met%C3%A1licos." target="_blank" rel="noopener"><span class="rows__name">Cerramientos metálicos</span><p>Cerramientos y estructuras para patios y frentes.</p></a></li>
+          <li id="servicio-techos"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20techos%20y%20tinglados." target="_blank" rel="noopener"><span class="rows__name">Techos y tinglados</span><p>Techos y tinglados metálicos para obras.</p></a></li>
+          <li id="servicio-entrepisos"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20entrepisos%20y%20estructuras." target="_blank" rel="noopener"><span class="rows__name">Entrepisos y estructuras</span><p>Entrepisos y estructuras de hierro.</p></a></li>
+          <li id="servicio-parrillas"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20parrillas%20y%20trabajos%20a%20medida." target="_blank" rel="noopener"><span class="rows__name">Parrillas y trabajos a medida</span><p>Parrillas y piezas a medida para el hogar.</p></a></li>
+          <li id="servicio-soldaduras"><a class="rows__link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20soldaduras%20y%20reparaciones." target="_blank" rel="noopener"><span class="rows__name">Soldaduras y reparaciones</span><p>Soldaduras y reparaciones de estructuras metálicas.</p></a></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" src="assets/img/photo-f64100240.webp" srcset="assets/img/photo-f64100240-500.webp 500w, assets/img/photo-f64100240-960.webp 960w, assets/img/photo-f64100240.webp 1280w" sizes="(max-width: 1439px) 720px, 50vw" width="1280" height="960" alt="Primer plano de una reja de hierro fundido negra con dos rosetas decorativas en relieve; detrás se ven hojas y una pared desenfocadas." loading="lazy" decoding="async" data-slot="servicios" data-source="stand-in">
@@ -223,31 +224,31 @@
        al panel; en reposo quedan lado a lado. -->
   <section class="section" id="trabajos" data-moment="photo-chapters" data-moment-opts='{"zoom":1}' aria-labelledby="trabajos-h">
     <div class="wrap mo-ph">
-      <div class="mo-ph__head"><h2 id="trabajos-h">Trabajos recientes</h2><p>Obras fabricadas y montadas por el taller.</p></div>
+      <div class="mo-ph__head"><h2 id="trabajos-h">Referencias de estilo</h2><p>Portones, escaleras, techos y parrillas. Las imágenes son referencias, no obras del taller.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f90435529-1280.webp" srcset="assets/img/photo-f90435529-500.webp 500w, assets/img/photo-f90435529-960.webp 960w, assets/img/photo-f90435529-1280.webp 1280w, assets/img/photo-f90435529-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Portón doble de hierro forjado negro con roleos, abierto hacia un jardín con árboles y césped." loading="lazy" decoding="async" data-slot="trabajo-portones" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f90435529-1280.webp" srcset="assets/img/photo-f90435529-500.webp 500w, assets/img/photo-f90435529-960.webp 960w, assets/img/photo-f90435529-1280.webp 1280w, assets/img/photo-f90435529-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Referencia de estilo: portón doble de hierro forjado negro con roleos, abierto hacia un jardín con árboles y césped." loading="lazy" decoding="async" data-slot="trabajo-portones" data-source="stand-in"></figure>
           <h3>Portones</h3>
           <p>Portones de hierro a medida.</p>
-          <p>Fabricados y montados por el taller.</p>
+          <p>Para casas y comercios.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f59730741-1280.webp" srcset="assets/img/photo-f59730741-500.webp 500w, assets/img/photo-f59730741-960.webp 960w, assets/img/photo-f59730741-1280.webp 1280w, assets/img/photo-f59730741-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Escalera metálica con barandas de acero inoxidable que baja en zigzag entre árboles." loading="lazy" decoding="async" data-slot="trabajo-escaleras" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f59730741-1280.webp" srcset="assets/img/photo-f59730741-500.webp 500w, assets/img/photo-f59730741-960.webp 960w, assets/img/photo-f59730741-1280.webp 1280w, assets/img/photo-f59730741-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Referencia de estilo: escalera metálica con barandas de acero inoxidable que baja en zigzag entre árboles." loading="lazy" decoding="async" data-slot="trabajo-escaleras" data-source="stand-in"></figure>
           <h3>Escaleras</h3>
           <p>Escaleras y barandas de hierro.</p>
-          <p>Terminaciones para interiores y exteriores.</p>
+          <p>Para interiores y exteriores.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f137674686-1280.webp" srcset="assets/img/photo-f137674686-500.webp 500w, assets/img/photo-f137674686-960.webp 960w, assets/img/photo-f137674686-1280.webp 1280w, assets/img/photo-f137674686-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Vista aérea de los techos de chapa metálica oscura con junta alzada de una vivienda blanca." loading="lazy" decoding="async" data-slot="trabajo-techos" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f137674686-1280.webp" srcset="assets/img/photo-f137674686-500.webp 500w, assets/img/photo-f137674686-960.webp 960w, assets/img/photo-f137674686-1280.webp 1280w, assets/img/photo-f137674686-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Referencia de estilo: vista aérea de los techos de chapa metálica oscura con junta alzada de una vivienda blanca." loading="lazy" decoding="async" data-slot="trabajo-techos" data-source="stand-in"></figure>
           <h3>Techos</h3>
           <p>Techos y tinglados metálicos.</p>
-          <p>Estructuras para viviendas y galpones.</p>
+          <p>Para viviendas y galpones.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f133509383-1280.webp" srcset="assets/img/photo-f133509383-500.webp 500w, assets/img/photo-f133509383-960.webp 960w, assets/img/photo-f133509383-1280.webp 1280w, assets/img/photo-f133509383-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Parrilla de hierro con dos niveles empotrada en una estructura de ladrillo, rodeada de césped y árboles." loading="lazy" decoding="async" data-slot="trabajo-parrillas" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f133509383-1280.webp" srcset="assets/img/photo-f133509383-500.webp 500w, assets/img/photo-f133509383-960.webp 960w, assets/img/photo-f133509383-1280.webp 1280w, assets/img/photo-f133509383-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Referencia de estilo: parrilla de hierro con dos niveles empotrada en una estructura de ladrillo, rodeada de césped y árboles." loading="lazy" decoding="async" data-slot="trabajo-parrillas" data-source="stand-in"></figure>
           <h3>Parrillas</h3>
           <p>Parrillas y trabajos a medida.</p>
-          <p>Hechos en el taller.</p>
+          <p>Piezas para el hogar.</p>
         </li>
       </ol>
     </div>
@@ -297,9 +298,16 @@
        pantalla; con movimiento reducido queda entera. El stat 5.0 / 4 opiniones linkea a Maps. -->
   <section class="section" id="opiniones" data-moment="word-highlight" aria-labelledby="opiniones-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="opiniones-h">Opiniones</h2></div>
-      <div class="grid fill">
-        <figure class="quote span-8">
+      <div class="section-head section-head--split opinions__head">
+        <h2 id="opiniones-h">Opiniones</h2>
+        <div class="opinions__rating">
+          <p class="t-stat">5.0</p>
+          <p class="t-small muted">4 opiniones en Google Maps</p>
+          <a class="link" href="https://maps.app.goo.gl/9cy97r3jextHqtVn6" target="_blank" rel="noopener">Ver las 4 opiniones en Google Maps</a>
+        </div>
+      </div>
+      <div class="grid fill opinions__grid">
+        <figure class="quote quote--lead span-4">
           <blockquote class="mo-wh__text">Excelentes trabajos el que hace <strong>Julio.</strong> Persona responsable, me entregó en tiempo y forma. Gracias.</blockquote>
           <div class="person">
             <span class="avatar" aria-hidden="true">V</span>
@@ -310,11 +318,28 @@
             </span>
           </div>
         </figure>
-        <div class="stat-aside span-3 start-10">
-          <p class="t-stat">5.0</p>
-          <p class="t-small muted">4 opiniones en Google Maps</p>
-          <a class="link" href="https://maps.app.goo.gl/9cy97r3jextHqtVn6" target="_blank" rel="noopener">Ver las 4 opiniones en Google Maps</a>
-        </div>
+        <figure class="quote quote--short span-4">
+          <blockquote>“Excelente Julio. Muy responsable y súper prolijo.”</blockquote>
+          <div class="person">
+            <span class="avatar" aria-hidden="true">C</span>
+            <span>
+              <span class="person__name">Carolina Rolon</span>
+              <span class="person__role">Cliente en Google Maps</span>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+            </span>
+          </div>
+        </figure>
+        <figure class="quote quote--short span-4">
+          <blockquote>“Muy buena herrería en Escobar. La mejor de la zona.”</blockquote>
+          <div class="person">
+            <span class="avatar" aria-hidden="true">P</span>
+            <span>
+              <span class="person__name">Pablo</span>
+              <span class="person__role">Cliente en Google Maps</span>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+            </span>
+          </div>
+        </figure>
       </div>
     </div>
   </section>
@@ -325,7 +350,7 @@
         <div class="split-col span-5">
           <h2 id="preguntas-h">Preguntas<img class="faq-mark" src="assets/img/logo-monograma.png" alt="" width="32" height="32" loading="lazy" decoding="async"></h2>
           <p class="t-lead">Si no encontrás la tuya, escribinos.</p>
-          <a class="link" href="#contacto">Pedir presupuesto</a>
+          <a class="link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Pedir presupuesto</a>
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item">
@@ -361,7 +386,7 @@
         <h2 id="close-h">Contanos qué necesitás.</h2>
         <p class="t-small muted">Lunes a viernes de 7 a 19.</p>
       </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -379,10 +404,10 @@
           </ul>
         </div>
         <div class="span-2 footer__col">
-          <h3>Trabajos</h3>
+          <h3>Referencias</h3>
           <ul>
-            <li><a href="#trabajos">Trabajos</a></li>
-            <li><a href="#proceso">Proceso</a></li>
+            <li><a href="#trabajos">Referencias de estilo</a></li>
+            <li><a href="#proceso">Tres pasos</a></li>
             <li><a href="#taller">El taller</a></li>
             <li><a href="#preguntas">Preguntas</a></li>
           </ul>
@@ -399,7 +424,7 @@
           <h3>Contacto</h3>
           <ul>
             <li><a href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="tel:+543484398634">Teléfono</a></li>
+            <li><a href="tel:+543484398634">03484-398634</a></li>
             <li><a href="https://www.instagram.com/herrerialomaverde/" target="_blank" rel="noopener">Instagram</a></li>
             <li><a href="#opiniones">Opiniones</a></li>
           </ul>
@@ -421,10 +446,13 @@
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script type="module">
-  // system.js labels the generated expander in English; keep the Spanish page's parts in Spanish
-  for (const btn of document.querySelectorAll('.nav__expand')) {
-    const label = btn.closest('.nav__item')?.querySelector('.nav__link')?.textContent.trim();
-    if (label) btn.setAttribute('aria-label', `Mostrar enlaces de ${label}`);
+  // external links open a new tab; announce it without changing the visible label
+  for (const a of document.querySelectorAll('a[target="_blank"]')) {
+    if (a.querySelector('.sr-only')) continue;
+    const hint = document.createElement('span');
+    hint.className = 'sr-only';
+    hint.textContent = ' (abre en una pestaña nueva)';
+    a.append(hint);
   }
 </script>
 </body>
