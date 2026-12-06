@@ -106,6 +106,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600&family=Rethink+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" media="(max-width: 639px)" href="assets/img/photo-f100586987-780x975.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 640px)" href="assets/img/photo-f100586987-1920.webp" imagesrcset="assets/img/photo-f100586987-500.webp 500w, assets/img/photo-f100586987-960.webp 960w, assets/img/photo-f100586987-1280.webp 1280w, assets/img/photo-f100586987-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -208,7 +210,7 @@
           <li id="servicio-soldaduras"><span class="rows__name">Soldaduras y reparaciones</span><p>Soldaduras y reparaciones de estructuras metálicas.</p></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-f64100240.webp" srcset="assets/img/photo-f64100240-500.webp 500w, assets/img/photo-f64100240-960.webp 960w, assets/img/photo-f64100240.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="960" alt="Primer plano de una reja de hierro fundido negra con dos rosetas decorativas en relieve; detrás se ven hojas y una pared desenfocadas." loading="lazy" decoding="async" data-slot="servicios" data-source="stand-in">
+          <img class="frame__img" src="assets/img/photo-f64100240.webp" srcset="assets/img/photo-f64100240-500.webp 500w, assets/img/photo-f64100240-960.webp 960w, assets/img/photo-f64100240.webp 1280w" sizes="(max-width: 1439px) 720px, 50vw" width="1280" height="960" alt="Primer plano de una reja de hierro fundido negra con dos rosetas decorativas en relieve; detrás se ven hojas y una pared desenfocadas." loading="lazy" decoding="async" data-slot="servicios" data-source="stand-in">
         </div>
       </div>
       <a class="link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Consultar por WhatsApp</a>
@@ -218,30 +220,30 @@
   <!-- photo-chapters: la sección es el host; h2 y lead arriba, y cuatro capítulos con una foto y
        dos líneas cada uno. El momento apila las fotos y lleva el número, el título y las líneas
        al panel; en reposo quedan lado a lado. -->
-  <section class="section" id="trabajos" data-moment="photo-chapters" aria-labelledby="trabajos-h">
+  <section class="section" id="trabajos" data-moment="photo-chapters" data-moment-opts='{"zoom":1}' aria-labelledby="trabajos-h">
     <div class="wrap mo-ph">
       <div class="mo-ph__head"><h2 id="trabajos-h">Trabajos recientes</h2><p>Obras fabricadas y montadas por el taller.</p></div>
       <ol class="mo-ph__list">
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f90435529-1280.webp" srcset="assets/img/photo-f90435529-500.webp 500w, assets/img/photo-f90435529-960.webp 960w, assets/img/photo-f90435529-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Portón doble de hierro forjado negro con roleos, abierto hacia un jardín con árboles y césped." loading="lazy" decoding="async" data-slot="trabajo-portones" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f90435529-1280.webp" srcset="assets/img/photo-f90435529-500.webp 500w, assets/img/photo-f90435529-960.webp 960w, assets/img/photo-f90435529-1280.webp 1280w, assets/img/photo-f90435529-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Portón doble de hierro forjado negro con roleos, abierto hacia un jardín con árboles y césped." loading="lazy" decoding="async" data-slot="trabajo-portones" data-source="stand-in"></figure>
           <h3>Portones</h3>
           <p>Portones de hierro a medida.</p>
           <p>Fabricados y montados por el taller.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f59730741-1280.webp" srcset="assets/img/photo-f59730741-500.webp 500w, assets/img/photo-f59730741-960.webp 960w, assets/img/photo-f59730741-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Escalera metálica con barandas de acero inoxidable que baja en zigzag entre árboles." loading="lazy" decoding="async" data-slot="trabajo-escaleras" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f59730741-1280.webp" srcset="assets/img/photo-f59730741-500.webp 500w, assets/img/photo-f59730741-960.webp 960w, assets/img/photo-f59730741-1280.webp 1280w, assets/img/photo-f59730741-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Escalera metálica con barandas de acero inoxidable que baja en zigzag entre árboles." loading="lazy" decoding="async" data-slot="trabajo-escaleras" data-source="stand-in"></figure>
           <h3>Escaleras</h3>
           <p>Escaleras y barandas de hierro.</p>
           <p>Terminaciones para interiores y exteriores.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f137674686-1280.webp" srcset="assets/img/photo-f137674686-500.webp 500w, assets/img/photo-f137674686-960.webp 960w, assets/img/photo-f137674686-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Vista aérea de los techos de chapa metálica oscura con junta alzada de una vivienda blanca." loading="lazy" decoding="async" data-slot="trabajo-techos" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f137674686-1280.webp" srcset="assets/img/photo-f137674686-500.webp 500w, assets/img/photo-f137674686-960.webp 960w, assets/img/photo-f137674686-1280.webp 1280w, assets/img/photo-f137674686-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Vista aérea de los techos de chapa metálica oscura con junta alzada de una vivienda blanca." loading="lazy" decoding="async" data-slot="trabajo-techos" data-source="stand-in"></figure>
           <h3>Techos</h3>
           <p>Techos y tinglados metálicos.</p>
           <p>Estructuras para viviendas y galpones.</p>
         </li>
         <li class="mo-ph__ch">
-          <figure class="mo-ph__pic"><img src="assets/img/photo-f133509383-1280.webp" srcset="assets/img/photo-f133509383-500.webp 500w, assets/img/photo-f133509383-960.webp 960w, assets/img/photo-f133509383-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Parrilla de hierro con dos niveles empotrada en una estructura de ladrillo, rodeada de césped y árboles." loading="lazy" decoding="async" data-slot="trabajo-parrillas" data-source="stand-in"></figure>
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f133509383-1280.webp" srcset="assets/img/photo-f133509383-500.webp 500w, assets/img/photo-f133509383-960.webp 960w, assets/img/photo-f133509383-1280.webp 1280w, assets/img/photo-f133509383-1920.webp 1920w" sizes="(max-width: 639px) 750px, (max-width: 1023px) 1400px, 1280px" width="1920" height="1080" alt="Parrilla de hierro con dos niveles empotrada en una estructura de ladrillo, rodeada de césped y árboles." loading="lazy" decoding="async" data-slot="trabajo-parrillas" data-source="stand-in"></figure>
           <h3>Parrillas</h3>
           <p>Parrillas y trabajos a medida.</p>
           <p>Hechos en el taller.</p>
@@ -281,10 +283,10 @@
         <div class="split-col span-5">
           <h2 id="taller-h">El taller</h2>
           <p class="brand-line">Hierro que se nota.</p>
-          <p class="t-lead">Somos una herrería de obra y artística. Diseñamos, fabricamos y montamos estructuras metálicas con materiales de primera calidad, asesoramiento personalizado y cumplimiento de plazos.</p>
+          <p class="t-lead measure">Somos una herrería de obra y artística. Diseñamos, fabricamos y montamos estructuras metálicas con materiales de primera calidad, asesoramiento personalizado y cumplimiento de plazos.</p>
         </div>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-f16376272.webp" srcset="assets/img/photo-f16376272-500.webp 500w, assets/img/photo-f16376272-960.webp 960w, assets/img/photo-f16376272.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="960" alt="Interior de un taller de herrería con yunques, herramientas colgadas en las paredes y una fragua al fondo." loading="lazy" decoding="async" data-slot="taller" data-source="stand-in">
+          <img class="frame__img" src="assets/img/photo-f16376272.webp" srcset="assets/img/photo-f16376272-500.webp 500w, assets/img/photo-f16376272-960.webp 960w, assets/img/photo-f16376272.webp 1280w" sizes="(max-width: 639px) 720px, (max-width: 1439px) 900px, 50vw" width="1280" height="960" alt="Interior de un taller de herrería con yunques, herramientas colgadas en las paredes y una fragua al fondo." loading="lazy" decoding="async" data-slot="taller" data-source="stand-in">
         </div>
       </div>
     </div>
@@ -316,15 +318,15 @@
     </div>
   </section>
 
-  <section class="section" id="preguntas" aria-labelledby="preguntas-h">
+  <section class="section faq" id="preguntas" aria-labelledby="preguntas-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <div class="split-col span-4">
-          <h2 id="preguntas-h">Preguntas</h2>
+        <div class="split-col span-5">
+          <h2 id="preguntas-h">Preguntas<img class="faq-mark" src="assets/img/logo-monograma.png" alt="" width="32" height="32" loading="lazy" decoding="async"></h2>
           <p class="t-lead">Si no encontrás la tuya, escribinos.</p>
           <a class="link" href="#contacto">Pedir presupuesto</a>
         </div>
-        <div class="faq span-7 start-6">
+        <div class="faq span-6 start-7">
           <div class="faq__item">
             <h3>¿Cómo pido un presupuesto?</h3>
             <p>Escribinos por WhatsApp con lo que necesitás. Si tenés medidas o fotos, mandalas; coordinamos una visita si hace falta.</p>
@@ -356,7 +358,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Contanos qué necesitás.</h2>
-        <p>Lunes a viernes de 7 a 19.</p>
+        <p class="t-small muted">Lunes a viernes de 7 a 19.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>

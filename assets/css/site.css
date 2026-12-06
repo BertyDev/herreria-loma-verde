@@ -26,8 +26,19 @@
 /* siete filas con línea no entran en una pantalla con el paso de 16px del kit: 8px deja cerrar la
    lista y el link en el pie; el mega menú deja la fila bajo el nav fijo (72px de nav + aire) */
 #servicios .rows > li { padding-block: var(--s-2); scroll-margin-top: 96px; }
+/* 768: a 8px la lista no cierra la pantalla; 4px deja la sección en una pantalla (SR-2) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #servicios .rows > li { padding-block: 4px; }
+}
 /* el .fill no baja de su contenido: en el teléfono la lista no se mete debajo del link */
 #servicios .grid.fill { min-height: max-content; }
+/* 390: siete filas y su foto no entran en una pantalla; dos pantallas dejan el corte en el grid */
+@media (max-width: 639px) {
+  #servicios, #preguntas, footer.closing { --hm: 2; }
+  /* la FAQ ocupa las dos pantallas: el espacio va entre las preguntas, no al pie (SR-2/SR-3) */
+  #preguntas .wrap > .grid { flex: 1 1 auto; grid-template-rows: auto 1fr; }
+  #preguntas .faq { display: flex; flex-direction: column; justify-content: space-between; }
+}
 
 /* Proceso es tipográfico (spec §7.5): la card conserva el alto que dejaba el panel de foto quitado */
 #proceso .step-num { margin-bottom: var(--s-5); color: var(--accent); }
@@ -39,7 +50,8 @@
 @media (min-width: 1024px) and (max-width: 1279px) {
   #proceso .card { min-height: 210px; }
   #proceso .card.span-4 { grid-column: auto / span 6; }
-  #proceso .card.span-4:nth-child(3) { grid-column: 1 / -1; }
+  /* la tercera card queda sola: 6 columnas centradas, no estirada a todo el ancho */
+  #proceso .card.span-4:nth-child(3) { grid-column: 4 / span 6; }
 }
 
 /* la única brand line del sitio abre el split del taller (spec §7.6) */
@@ -53,13 +65,39 @@
 #opiniones .avatar { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 #opiniones .stars { display: block; margin-top: var(--s-1); color: var(--accent); font-size: var(--t-small); line-height: 1; letter-spacing: 0.14em; }
 
-/* mobile: cita, persona, hairline y stat; el link cierra el bloque (spec §7.7) */
+/* mobile: cita, persona, hairline y stat; el link cierra el bloque (spec §7.7). La hairline es corta:
+   una regla a todo el ancho parte la sección en dos (SR-3) */
 @media (max-width: 1023px) {
-  #opiniones .stat-aside { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+  #opiniones .stat-aside { padding-top: var(--s-5); }
+  #opiniones .stat-aside::before { content: ""; display: block; width: 48px; height: 1px; margin-bottom: var(--s-5); background: var(--line); }
 }
 
 /* el link del split de Preguntas no se estira al ancho de la columna, que subrayaría todo el aire */
 #preguntas .split-col > .link { align-self: start; }
+/* la marca del cliente cierra la línea de Preguntas */
+#preguntas h2 { display: flex; align-items: center; gap: var(--s-3); }
+#preguntas h2 .faq-mark { width: 32px; height: 32px; flex: none; }
+/* comparte label con la barra fija, cuyo IntersectionObserver lo mira: sin transición no hay
+   animación al entrar en pantalla */
+#preguntas .split-col > .link { transition: none; }
+
+/* 1024–1279: la columna del stat es angosta; el link de Maps envuelve y la flecha queda en el
+   aire, así que vuelve a inline y la flecha cierra la última línea */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #opiniones .stat-aside .link { display: inline; text-wrap: balance; }
+  #opiniones .stat-aside .link::after { margin-left: var(--s-2); }
+}
+
+/* la línea de horarios del close es chica y gris (receta close-type), no un lead */
+#contacto .closing__cta .section-head p { font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+
+/* el pie parte las líneas sin dejar una palabra sola al final (SR-6) */
+.footer__col li, .footer__legal .credits { text-wrap: pretty; }
+
+/* 640–1023: la sección del momento no deja el aire de las demás; 180px al pie devuelven el ritmo */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #trabajos.is-live { padding-bottom: 180px; }
+}
 
 /* phone bar (spec §7.10): el kit reserva --bar en cada sección y en el footer con :has(); sin
    :has() el final de la página quedaría bajo la barra fija */
