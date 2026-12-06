@@ -5,6 +5,7 @@ import { shouldCloseDrawerOnWidth } from '../assets/js/nav-drawer.js';
 import { createSparkParticles } from '../assets/js/hero-sparks.js';
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
+import { buildWhatsAppUrl } from '../assets/js/finishes-quote.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
   assert.equal(shouldCloseDrawerOnWidth(390), false);
@@ -81,4 +82,33 @@ test('nextIndex wraps cleanly forward and backward across filtered works', () =>
   assert.equal(nextIndex(0, -1, 9), 8);
   assert.equal(nextIndex(0, 1, 1), 0);
   assert.equal(nextIndex(2, -1, 5), 1);
+});
+
+test('buildWhatsAppUrl encodes full payload cleanly on Julio verified WhatsApp number', () => {
+  const url = buildWhatsAppUrl({
+    type: 'Portón / Automatización',
+    measures: '3.2m x 2.1m',
+    finish: 'Poliuretano Satinado (Alta Resistencia)',
+    zone: 'Loma Verde, Escobar',
+    notes: 'Tengo plano & fotos #1? Con urgencia\nSegunda línea',
+  });
+  assert.ok(url.startsWith('https://wa.me/5493484398634?text='));
+  const rawQuery = url.slice('https://wa.me/5493484398634?text='.length);
+  assert.doesNotMatch(rawQuery, /[&#?]/, 'special query chars must be encoded');
+  const decoded = decodeURIComponent(rawQuery);
+  assert.ok(decoded.includes('Portón / Automatización'));
+  assert.ok(decoded.includes('3.2m x 2.1m'));
+  assert.ok(decoded.includes('Poliuretano Satinado (Alta Resistencia)'));
+  assert.ok(decoded.includes('Loma Verde, Escobar'));
+  assert.ok(decoded.includes('Tengo plano & fotos #1? Con urgencia'));
+});
+
+test('buildWhatsAppUrl applies clean defaults for empty inputs and never emits undefined', () => {
+  const url = buildWhatsAppUrl({ type: '', measures: '   ', finish: '', zone: '', notes: '   ' });
+  const decoded = decodeURIComponent(url.split('?text=')[1]);
+  assert.ok(decoded.includes('Herrería a medida'));
+  assert.ok(decoded.includes('Necesito que midan'));
+  assert.ok(decoded.includes('A definir con Julio'));
+  assert.ok(decoded.includes('Escobar / Zona Norte'));
+  assert.doesNotMatch(decoded, /undefined|null|Comentarios:/i);
 });

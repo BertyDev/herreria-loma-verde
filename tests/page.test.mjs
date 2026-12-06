@@ -299,3 +299,21 @@ test('navigation, landmarks, internal anchors, overlays and WhatsApp links are v
     assert.match(link, /^https:\/\/wa\.me\/5493484398634\?text=/, `wrong WhatsApp number in ${link}`);
   }
 });
+
+test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () => {
+  const modules = [
+    'assets/js/main.js',
+    'assets/js/nav-drawer.js',
+    'assets/js/hero-sparks.js',
+    'assets/js/services-fx.js',
+    'assets/js/gallery-comparator.js',
+    'assets/js/process-weld.js',
+    'assets/js/scroll-ruler.js',
+    'assets/js/finishes-quote.js',
+  ];
+  const allJs = ['assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js', ...modules];
+  for (const p of allJs) assert.ok(exists(p), `${p} missing`);
+  const combined = Buffer.concat(allJs.map((p) => readFileSync(at(p))));
+  const gzBytes = gzipSync(combined, { level: 9 }).length;
+  assert.ok(gzBytes < 80 * 1024, `total JS gzipped ${gzBytes} bytes exceeds 80 KB budget`);
+});
