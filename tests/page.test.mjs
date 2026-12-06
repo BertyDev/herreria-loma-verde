@@ -25,6 +25,19 @@ const pngSize = (p) => {
   assert.equal(b.toString('ascii', 1, 4), 'PNG');
   return [b.readUInt32BE(16), b.readUInt32BE(20)];
 };
+const webpSize = (p) => {
+  const b = readFileSync(at(p));
+  assert.equal(b.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(b.toString('ascii', 8, 12), 'WEBP');
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+  }
+  if (chunk === 'VP8X') return [b.readUIntLE(24, 3) + 1, b.readUIntLE(27, 3) + 1];
+  return assert.fail(`unknown WebP chunk ${chunk}`);
+};
 
 const KIT = [
   'assets/system.css',
@@ -81,4 +94,16 @@ test('eight stand-ins are recorded with a source and licence', () => {
     assert.ok(x.source && x.licence && x.url && x.photographer, x.slot);
     assert.ok(exists(x.file), x.file);
   }
+  const size = (slot) => webpSize(data.find((x) => x.slot === slot).file);
+  assert.equal(size('hero')[0], 1920, 'hero is 1920 wide');
+  for (const slot of ['trabajo-portones', 'trabajo-escaleras', 'trabajo-techos', 'trabajo-parrillas']) {
+    const [w, h] = size(slot);
+    assert.ok(Math.abs(w / h - 16 / 9) < 0.01, `${slot} is 16:9 (${w}x${h})`);
+    assert.ok(w >= 1280, `${slot} keeps a 1280-wide source (${w})`);
+  }
+  const [sw, sh] = size('servicios');
+  assert.ok(
+    Math.abs(sw / sh - 4 / 3) < 0.01 || Math.abs(sw / sh - 4 / 5) < 0.01,
+    `servicios is 4:5 or 4:3 (${sw}x${sh})`,
+  );
 });
