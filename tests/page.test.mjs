@@ -323,3 +323,36 @@ test('the WhatsApp action is one confirmed number', () => {
     assert.match(h, /^https:\/\/wa\.me\/5493484398634\?text=/);
   }
 });
+
+test('the business JSON-LD uses the real address and hours', () => {
+  const html = page();
+  const data = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const graph = data.flatMap((x) => x['@graph'] ?? [x]);
+  const business = graph.find((x) => [].concat(x['@type']).includes('HomeAndConstructionBusiness'));
+  assert.ok(business);
+  assert.equal(business.address.streetAddress, 'Los Tilos 686');
+  assert.equal(business.address.postalCode, 'B1628');
+  assert.equal(business.address.addressLocality, 'Escobar');
+  assert.equal(business.address.addressRegion, 'Provincia de Buenos Aires');
+  assert.equal(business.address.addressCountry, 'AR');
+  assert.equal(business.telephone, '+54 3484 398634');
+  assert.equal(business.openingHoursSpecification[0].opens, '07:00');
+  assert.equal(business.openingHoursSpecification[0].closes, '19:00');
+  assert.ok(business.sameAs.includes('https://www.instagram.com/herrerialomaverde/'));
+  assert.ok(business.sameAs.includes('https://maps.app.goo.gl/9cy97r3jextHqtVn6'));
+  assert.equal(business.hasMap, 'https://maps.app.goo.gl/9cy97r3jextHqtVn6');
+  const faq = graph.find((x) => x['@type'] === 'FAQPage');
+  assert.ok(faq);
+  assert.equal(faq.mainEntity.length, 5);
+  assert.doesNotMatch(html, /aggregateRating|"Review"/);
+});
+
+test('the sample carries share, icon and noindex metadata', () => {
+  const html = page();
+  assert.ok(exists('assets/share.jpg'));
+  assert.match(html, /<meta property="og:image" content="assets\/share\.jpg">/);
+  assert.match(html, /<link rel="icon"[^>]*assets\/img\/favicon-32\.png/);
+  assert.match(html, /<link rel="apple-touch-icon"[^>]*assets\/img\/apple-touch-icon-180\.png/);
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.doesNotMatch(html, /<link rel="canonical"/);
+});
