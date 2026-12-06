@@ -252,3 +252,20 @@ test('the workshop split uses the real copy and one photograph', () => {
   assert.doesNotMatch(sec, /<figcaption/);
   assert.equal((text(html).match(/Hierro que se nota\./g) ?? []).length, 1);
 });
+
+test('the opinions quote is real, attributed and linked to Google', () => {
+  const html = page();
+  assert.match(html, /id="opiniones"/);
+  assert.match(html, /data-moment="word-highlight"/);
+  assert.ok(text(html).includes('Excelentes trabajos el que hace Julio. Persona responsable, me entregó en tiempo y forma. Gracias.'));
+  assert.ok(text(html).includes('Valentin Nosiglia'));
+  assert.ok(text(html).includes('Cliente en Google Maps'));
+  assert.ok(text(html).includes('5.0'));
+  assert.ok(text(html).includes('4 opiniones en Google Maps'));
+  assert.match(html, /href="https:\/\/maps\.app\.goo\.gl\/9cy97r3jextHqtVn6"/);
+  assert.match(html, /class="avatar"[^>]*>V</);
+  assert.match(html, /aria-label="5 de 5 estrellas"/);
+  assert.doesNotMatch(html, /aggregateRating|"Review"/);
+  assert.doesNotMatch(html, /<img[^>]*(avatar|valentin)/i);
+  assert.match(html, /assets\/moments\/word-highlight\/moment\.js/);
+});

@@ -40,6 +40,7 @@
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 </head>
 <body>
 <!-- service · hero photo · nav-mega · footer-columns · close-type · space · block · stack (logo del cliente, PNG) · moments photo-chapters (Trabajos) + word-highlight (Opiniones) · Zilla Slab/Rethink Sans · paleta de marca #0F1115/#1A1D24/#F59E0B · radius soft · stand-ins de stock temporales -->
@@ -203,6 +204,32 @@
         </div>
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" src="assets/img/photo-f16376272.webp" srcset="assets/img/photo-f16376272-500.webp 500w, assets/img/photo-f16376272-960.webp 960w, assets/img/photo-f16376272.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="960" alt="Interior de un taller de herrería con yunques, herramientas colgadas en las paredes y una fragua al fondo." loading="lazy" decoding="async" data-slot="taller" data-source="stand-in">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- word-highlight: la cita real de Google se enciende palabra por palabra al cruzar el centro de la
+       pantalla; con movimiento reducido queda entera. El stat 5.0 / 4 opiniones linkea a Maps. -->
+  <section class="section" id="opiniones" data-moment="word-highlight" aria-labelledby="opiniones-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="opiniones-h">Opiniones</h2></div>
+      <div class="grid fill">
+        <figure class="quote span-8">
+          <blockquote class="mo-wh__text">Excelentes trabajos el que hace <strong>Julio.</strong> Persona responsable, me entregó en tiempo y forma. Gracias.</blockquote>
+          <div class="person">
+            <span class="avatar" aria-hidden="true">V</span>
+            <span>
+              <span class="person__name">Valentin Nosiglia</span>
+              <span class="person__role">Cliente en Google Maps</span>
+              <span class="stars" role="img" aria-label="5 de 5 estrellas">★★★★★</span>
+            </span>
+          </div>
+        </figure>
+        <div class="stat-aside span-3 start-10">
+          <p class="t-stat">5.0</p>
+          <p class="t-small muted">4 opiniones en Google Maps</p>
+          <a class="link" href="https://maps.app.goo.gl/9cy97r3jextHqtVn6" target="_blank" rel="noopener">Ver las 4 opiniones en Google Maps</a>
         </div>
       </div>
     </div>

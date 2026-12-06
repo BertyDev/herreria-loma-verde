@@ -48,3 +48,12 @@
   font-size: clamp(24px, 1.2vw + 17px, 34px); line-height: 1.15; letter-spacing: var(--display-tracking);
   color: var(--accent);
 }
+
+/* Opiniones (spec §7.7): la inicial en el círculo del avatar, como Google, y las estrellas en el acento */
+#opiniones .avatar { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+#opiniones .stars { display: block; margin-top: var(--s-1); color: var(--accent); font-size: var(--t-small); line-height: 1; letter-spacing: 0.14em; }
+
+/* mobile: cita, persona, hairline y stat; el link cierra el bloque (spec §7.7) */
+@media (max-width: 1023px) {
+  #opiniones .stat-aside { padding-top: var(--s-5); border-top: 1px solid var(--line); }
+}
