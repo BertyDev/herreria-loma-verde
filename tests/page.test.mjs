@@ -209,3 +209,24 @@ test('the services section has one photo and no prices', () => {
   assert.doesNotMatch(sec, /<figcaption/);
   assert.match(read('assets/css/site.css'), /#servicios[\s\S]*scroll-margin-top/);
 });
+
+test('the work chapters use four distinct stand-in photographs', () => {
+  const html = page();
+  assert.match(html, /id="trabajos"/);
+  assert.match(html, /data-moment="photo-chapters"/);
+  assert.ok(text(html).includes('Trabajos recientes'));
+  assert.ok(text(html).includes('Obras fabricadas y montadas por el taller.'));
+  for (const t of ['Portones', 'Escaleras', 'Techos', 'Parrillas']) {
+    assert.ok(text(html).includes(t), t);
+  }
+  const workImgs = imgs(html).filter((i) => /data-slot="trabajo-/.test(i));
+  assert.equal(workImgs.length, 4);
+  assert.equal(new Set(workImgs.map((i) => attr(i, 'src'))).size, 4);
+  for (const i of workImgs) {
+    assert.match(i, /data-source="stand-in"/);
+    assert.match(i, /loading="lazy"/);
+  }
+  assert.doesNotMatch(html, /<figcaption/);
+  assert.match(html, /assets\/moments\/photo-chapters\/moment\.js/);
+  assert.match(html, /mo-js/);
+});

@@ -35,6 +35,11 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
+<!-- moments: photo-chapters de Trabajos; el guard deja el estado quieto si el módulo tarda o falla -->
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/photo-chapters/moment.js">
 </head>
 <body>
 <!-- service · hero photo · nav-mega · footer-columns · close-type · space · block · stack (logo del cliente, PNG) · moments photo-chapters (Trabajos) + word-highlight (Opiniones) · Zilla Slab/Rethink Sans · paleta de marca #0F1115/#1A1D24/#F59E0B · radius soft · stand-ins de stock temporales -->
@@ -125,6 +130,41 @@
         </div>
       </div>
       <a class="link" href="https://wa.me/5493484398634?text=Hola%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa." target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- photo-chapters: la sección es el host; h2 y lead arriba, y cuatro capítulos con una foto y
+       dos líneas cada uno. El momento apila las fotos y lleva el número, el título y las líneas
+       al panel; en reposo quedan lado a lado. -->
+  <section class="section" id="trabajos" data-moment="photo-chapters" aria-labelledby="trabajos-h">
+    <div class="wrap mo-ph">
+      <div class="mo-ph__head"><h2 id="trabajos-h">Trabajos recientes</h2><p>Obras fabricadas y montadas por el taller.</p></div>
+      <ol class="mo-ph__list">
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f90435529-1280.webp" srcset="assets/img/photo-f90435529-500.webp 500w, assets/img/photo-f90435529-960.webp 960w, assets/img/photo-f90435529-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Portón doble de hierro forjado negro con roleos, abierto hacia un jardín con árboles y césped." loading="lazy" decoding="async" data-slot="trabajo-portones" data-source="stand-in"></figure>
+          <h3>Portones</h3>
+          <p>Portones de hierro a medida.</p>
+          <p>Fabricados y montados por el taller.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f59730741-1280.webp" srcset="assets/img/photo-f59730741-500.webp 500w, assets/img/photo-f59730741-960.webp 960w, assets/img/photo-f59730741-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Escalera metálica con barandas de acero inoxidable que baja en zigzag entre árboles." loading="lazy" decoding="async" data-slot="trabajo-escaleras" data-source="stand-in"></figure>
+          <h3>Escaleras</h3>
+          <p>Escaleras y barandas de hierro.</p>
+          <p>Terminaciones para interiores y exteriores.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f137674686-1280.webp" srcset="assets/img/photo-f137674686-500.webp 500w, assets/img/photo-f137674686-960.webp 960w, assets/img/photo-f137674686-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Vista aérea de los techos de chapa metálica oscura con junta alzada de una vivienda blanca." loading="lazy" decoding="async" data-slot="trabajo-techos" data-source="stand-in"></figure>
+          <h3>Techos</h3>
+          <p>Techos y tinglados metálicos.</p>
+          <p>Estructuras para viviendas y galpones.</p>
+        </li>
+        <li class="mo-ph__ch">
+          <figure class="mo-ph__pic"><img src="assets/img/photo-f133509383-1280.webp" srcset="assets/img/photo-f133509383-500.webp 500w, assets/img/photo-f133509383-960.webp 960w, assets/img/photo-f133509383-1280.webp 1280w" sizes="(max-width: 1279px) 100vw, 1280px" width="1280" height="720" alt="Parrilla de hierro con dos niveles empotrada en una estructura de ladrillo, rodeada de césped y árboles." loading="lazy" decoding="async" data-slot="trabajo-parrillas" data-source="stand-in"></figure>
+          <h3>Parrillas</h3>
+          <p>Parrillas y trabajos a medida.</p>
+          <p>Hechos en el taller.</p>
+        </li>
+      </ol>
     </div>
   </section>
 </main>
