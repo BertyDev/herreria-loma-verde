@@ -57,3 +57,14 @@
 @media (max-width: 1023px) {
   #opiniones .stat-aside { padding-top: var(--s-5); border-top: 1px solid var(--line); }
 }
+
+/* el link del split de Preguntas no se estira al ancho de la columna, que subrayaría todo el aire */
+#preguntas .split-col > .link { align-self: start; }
+
+/* phone bar (spec §7.10): el kit reserva --bar en cada sección y en el footer con :has(); sin
+   :has() el final de la página quedaría bajo la barra fija */
+@supports not selector(:has(*)) {
+  @media (max-width: 639px) {
+    body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  }
+}

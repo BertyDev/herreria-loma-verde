@@ -16,6 +16,8 @@ node --test tests/page.test.mjs
 
 ### Fotos provisorias
 
+El pie de página muestra `Fotografías vía Wikimedia Commons.`; acá y en `assets/img/standins.json` va la lista completa con licencias.
+
 | Slot | Archivo | Fotógrafo | Licencia | Fuente |
 |---|---|---|---|---|
 | hero | `assets/img/photo-f100586987-1920.webp` | Mengqi Huang | CC BY-SA 4.0 | [Wikimedia Commons](<https://commons.wikimedia.org/wiki/File:The_Magic_of_Blacksmiths_01.jpg>) |

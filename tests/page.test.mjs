@@ -269,3 +269,57 @@ test('the opinions quote is real, attributed and linked to Google', () => {
   assert.doesNotMatch(html, /<img[^>]*(avatar|valentin)/i);
   assert.match(html, /assets\/moments\/word-highlight\/moment\.js/);
 });
+
+test('the five questions are open, real and answered', () => {
+  const html = page();
+  const sec = section('preguntas', html);
+  assert.equal((sec.match(/class="faq__item"/g) ?? []).length, 5);
+  const qa = [
+    '¿Cómo pido un presupuesto?',
+    'Escribinos por WhatsApp con lo que necesitás. Si tenés medidas o fotos, mandalas; coordinamos una visita si hace falta.',
+    '¿Qué trabajos hacen?',
+    'Portones y rejas, escaleras y barandas, cerramientos, techos y tinglados, entrepisos, parrillas y soldaduras. También trabajos a medida.',
+    '¿Dónde están?',
+    'En Los Tilos 686, Escobar. Trabajamos en Zona Norte; escribinos para confirmar tu zona.',
+    '¿Hacen trabajos a medida?',
+    'Sí. Diseñamos y fabricamos piezas a medida según lo que necesites.',
+    '¿Trabajan en obras comerciales o industriales?',
+    'Sí. Hacemos trabajos para viviendas, comercios e industrias.',
+  ];
+  for (const s of qa) assert.ok(text(sec).includes(s), s);
+  assert.doesNotMatch(sec, /<details|<summary/);
+  assert.match(sec, /href="#contacto">Pedir presupuesto</);
+});
+
+test('the close and footer carry the real contact data', () => {
+  const html = page();
+  assert.match(html, /<footer class="footer closing" id="contacto"/);
+  assert.ok(text(html).includes('Contanos qué necesitás.'));
+  assert.ok(text(html).includes('Lunes a viernes de 7 a 19.'));
+  assert.match(html, /class="btn btn--primary btn--xl btn--wide"/);
+  assert.ok(text(html).includes('Los Tilos 686, Escobar'));
+  assert.match(html, /tel:\+543484398634/);
+  assert.match(html, /https:\/\/www\.instagram\.com\/herrerialomaverde\//);
+  assert.match(html, /https:\/\/www\.google\.com\/maps\/dir\/\?api=1&amp;destination=Los\+Tilos\+686/);
+  assert.match(html, /class="actionbar"/);
+  assert.ok(text(html).includes('© 2026 Herrería Loma Verde.'));
+  assert.match(text(html), /Fotografías vía /);
+  assert.doesNotMatch(html, /privacy\.html|terms\.html|mailto:/);
+  assert.doesNotMatch(html, /Av\. Gral\. San Martín 57/);
+});
+
+test('every internal link lands on an id', () => {
+  const html = page();
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const m of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(ids.has(m[1]), `#${m[1]}`);
+  }
+});
+
+test('the WhatsApp action is one confirmed number', () => {
+  const hrefs = [...page().matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length >= 4);
+  for (const h of hrefs) {
+    assert.match(h, /^https:\/\/wa\.me\/5493484398634\?text=/);
+  }
+});
