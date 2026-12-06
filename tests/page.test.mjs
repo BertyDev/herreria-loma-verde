@@ -177,3 +177,35 @@ test('the hero photograph is eager, responsive and a stand-in', () => {
   assert.match(html, /srcset="/);
   assert.match(html, /fetchpriority="high"/);
 });
+
+test('the seven services are rows with their own ids', () => {
+  const html = page();
+  const rows = [
+    ['servicio-portones', 'Portones y rejas', 'Aberturas de hierro para casas y comercios.'],
+    ['servicio-escaleras', 'Escaleras y barandas', 'Escaleras, barandas y pasamanos de hierro.'],
+    ['servicio-cerramientos', 'Cerramientos metálicos', 'Cerramientos y estructuras para patios y frentes.'],
+    ['servicio-techos', 'Techos y tinglados', 'Techos y tinglados metálicos para obras.'],
+    ['servicio-entrepisos', 'Entrepisos y estructuras', 'Entrepisos y estructuras de hierro.'],
+    ['servicio-parrillas', 'Parrillas y trabajos a medida', 'Parrillas y piezas a medida para el hogar.'],
+    ['servicio-soldaduras', 'Soldaduras y reparaciones', 'Soldaduras y reparaciones de estructuras metálicas.'],
+  ];
+  for (const [id, name, line] of rows) {
+    assert.match(html, new RegExp(`<li[^>]*id="${id}"`), id);
+    assert.ok(text(html).includes(name), name);
+    assert.ok(text(html).includes(line), line);
+    assert.match(html, new RegExp(`href="#${id}"`), id);
+  }
+  assert.equal((html.match(/<li[^>]*id="servicio-/g) ?? []).length, 7);
+});
+
+test('the services section has one photo and no prices', () => {
+  const html = page();
+  const sec = section('servicios', html);
+  assert.ok(text(sec).includes('Consultar por WhatsApp'));
+  assert.match(sec, /data-slot="servicios"/);
+  assert.match(sec, /loading="lazy"/);
+  assert.match(sec, /href="https:\/\/wa\.me\/5493484398634\?text=/);
+  assert.doesNotMatch(text(sec), /\$\s?\d|ARS\s?\d/i);
+  assert.doesNotMatch(sec, /<figcaption/);
+  assert.match(read('assets/css/site.css'), /#servicios[\s\S]*scroll-margin-top/);
+});

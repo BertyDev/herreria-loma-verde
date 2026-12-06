@@ -22,3 +22,9 @@
 
 /* la stock tiene al herrero en el borde inferior: en el teléfono la banda se ancla abajo, no al centro */
 .hero--photo > picture.hero__bg { --ly-pos-phone: 50% 100%; }
+
+/* siete filas con línea no entran en una pantalla con el paso de 16px del kit: 8px deja cerrar la
+   lista y el link en el pie; el mega menú deja la fila bajo el nav fijo (72px de nav + aire) */
+#servicios .rows > li { padding-block: var(--s-2); scroll-margin-top: 96px; }
+/* el .fill no baja de su contenido: en el teléfono la lista no se mete debajo del link */
+#servicios .grid.fill { min-height: max-content; }
