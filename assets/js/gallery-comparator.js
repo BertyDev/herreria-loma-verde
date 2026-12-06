@@ -1,4 +1,4 @@
-// Blueprint vs. Finished Work Plasma Comparator, Gallery Filters & Sliding-Gate Lightbox
+// Blueprint vs. Finished Work Plasma Comparator, Accessible Gallery Tabs & Sliding-Gate Lightbox
 
 const VALID_CATEGORIES = new Set(['all', 'portones', 'cerramientos', 'techos', 'diseno']);
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -57,9 +57,10 @@ export function initGalleryComparator(ctx = {}) {
     };
 
     const onPointerDown = (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       stopSweep();
       dragging = true;
-      handle.setPointerCapture?.(e.pointerId);
+      try { handle.setPointerCapture?.(e.pointerId); } catch {}
       splitFromClientX(e.clientX);
     };
 
@@ -127,7 +128,7 @@ export function initGalleryComparator(ctx = {}) {
     cleanups.push(() => compCta.removeEventListener('click', onCtaClick));
   }
 
-  // 3. Gallery filter tabs + Sliding-Gate Lightbox
+  // 3. Accessible WAI-ARIA Gallery Tabs + Sliding-Gate Lightbox
   if (tabsWrap && grid) {
     const tabs = [...tabsWrap.querySelectorAll('button[data-filter]')];
     const cards = [...grid.querySelectorAll('.work-card')];
@@ -142,15 +143,15 @@ export function initGalleryComparator(ctx = {}) {
 
     let visibleItems = [...items];
 
-    const onTabClick = (e) => {
-      const btn = e.target.closest('button[data-filter]');
-      if (!btn) return;
+    const activateTab = (btn, { focus = false } = {}) => {
       const category = btn.dataset.filter || 'all';
       for (const t of tabs) {
         const active = t === btn;
         t.classList.toggle('is-active', active);
         t.setAttribute('aria-selected', String(active));
+        t.setAttribute('tabindex', active ? '0' : '-1');
       }
+      if (focus) btn.focus();
 
       visibleItems = filterWorks(category, items);
       const visibleSet = new Set(visibleItems.map((x) => x.el));
@@ -163,8 +164,35 @@ export function initGalleryComparator(ctx = {}) {
       }
     };
 
+    const onTabClick = (e) => {
+      const btn = e.target.closest('button[data-filter]');
+      if (btn) activateTab(btn);
+    };
+
+    const onTabKeyDown = (e) => {
+      const idx = tabs.indexOf(e.target.closest('button[data-filter]'));
+      if (idx === -1) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        activateTab(tabs[nextIndex(idx, 1, tabs.length)], { focus: true });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        activateTab(tabs[nextIndex(idx, -1, tabs.length)], { focus: true });
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        activateTab(tabs[0], { focus: true });
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        activateTab(tabs[tabs.length - 1], { focus: true });
+      }
+    };
+
     tabsWrap.addEventListener('click', onTabClick);
-    cleanups.push(() => tabsWrap.removeEventListener('click', onTabClick));
+    tabsWrap.addEventListener('keydown', onTabKeyDown);
+    cleanups.push(() => {
+      tabsWrap.removeEventListener('click', onTabClick);
+      tabsWrap.removeEventListener('keydown', onTabKeyDown);
+    });
 
     if (lightbox) {
       const panel = lightbox.querySelector('.gate-panel--lightbox');
@@ -177,10 +205,22 @@ export function initGalleryComparator(ctx = {}) {
       const prevBtn = document.getElementById('lightbox-prev');
       const nextBtn = document.getElementById('lightbox-next');
       const closeBtn = document.getElementById('lightbox-close');
+      const bgLandmarks = [
+        document.getElementById('site-nav'),
+        document.getElementById('contenido'),
+        document.querySelector('.site-footer'),
+      ].filter(Boolean);
 
       let open = false;
+      let openRafId = 0;
       let activeIndex = 0;
       let triggerEl = null;
+
+      const setScrollLock = (locked) => {
+        document.documentElement.classList.toggle('is-locked', locked);
+        document.body.classList.toggle('is-locked', locked);
+        for (const el of bgLandmarks) el.inert = locked;
+      };
 
       const setWheels = (deg) => {
         for (const w of wheels) w.style.setProperty('--wheel-deg', `${deg}deg`);
@@ -214,9 +254,12 @@ export function initGalleryComparator(ctx = {}) {
         open = true;
         renderItem(idx);
         lightbox.hidden = false;
-        document.body.classList.add('is-locked');
+        setScrollLock(true);
 
-        requestAnimationFrame(() => {
+        if (openRafId) cancelAnimationFrame(openRafId);
+        openRafId = requestAnimationFrame(() => {
+          openRafId = 0;
+          if (!open) return;
           lightbox.classList.add('is-open');
           if (ctx.gsap && !ctx.reducedMotion && panel) {
             ctx.gsap.killTweensOf(panel);
@@ -243,9 +286,14 @@ export function initGalleryComparator(ctx = {}) {
       const closeLightbox = () => {
         if (!open) return;
         open = false;
-        document.body.classList.remove('is-locked');
+        if (openRafId) {
+          cancelAnimationFrame(openRafId);
+          openRafId = 0;
+        }
+        setScrollLock(false);
 
         const finalize = () => {
+          if (open) return;
           lightbox.classList.remove('is-open');
           lightbox.hidden = true;
           triggerEl?.focus();
@@ -294,8 +342,16 @@ export function initGalleryComparator(ctx = {}) {
           if (!nodes.length) return;
           const first = nodes[0];
           const last = nodes[nodes.length - 1];
-          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          if (!lightbox.contains(document.activeElement)) {
+            e.preventDefault();
+            (e.shiftKey ? last : first).focus();
+          } else if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
         }
       };
 
@@ -307,13 +363,14 @@ export function initGalleryComparator(ctx = {}) {
       document.addEventListener('keydown', onKeyDown);
 
       cleanups.push(() => {
+        if (openRafId) cancelAnimationFrame(openRafId);
         grid.removeEventListener('click', onGridClick);
         lightbox.removeEventListener('click', onLightboxClick);
         prevBtn?.removeEventListener('click', onPrev);
         nextBtn?.removeEventListener('click', onNext);
         closeBtn?.removeEventListener('click', closeLightbox);
         document.removeEventListener('keydown', onKeyDown);
-        document.body.classList.remove('is-locked');
+        setScrollLock(false);
       });
     }
   }

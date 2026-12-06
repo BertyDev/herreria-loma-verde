@@ -177,7 +177,7 @@
         <a class="gate-drawer__link" href="#proceso">Metodología<span>03</span></a>
         <a class="gate-drawer__link" href="#opiniones">Opiniones<span>5.0 ★</span></a>
         <a class="gate-drawer__link" href="#preguntas">Preguntas<span>FAQ</span></a>
-        <a class="gate-drawer__link" href="#presupuesto">Cotizador rápido<span>04</span></a>
+        <a class="gate-drawer__link" href="#presupuesto">Cotizador rápido<span>06</span></a>
       </nav>
       <div class="gate-drawer__foot">
         <span class="t-spec">ESCOBAR · VISITA SIN CARGO HASTA 20 KM</span>
@@ -448,8 +448,8 @@
 
                 <!-- Etiquetas CAD reales -->
                 <g font-family="JetBrains Mono, monospace" font-size="18" fill="#E2E8F0">
-                  <line x1="165" y1="88" x2="90" y2="50" stroke="#38BDF8" stroke-width="1.4"/>
-                  <text x="26" y="42" fill="#38BDF8">CHAPA ACANALADA // PENDIENTE</text>
+                  <line x1="290" y1="88" x2="215" y2="128" stroke="#38BDF8" stroke-width="1.4"/>
+                  <text x="26" y="138" fill="#38BDF8">CHAPA ACANALADA // PENDIENTE</text>
 
                   <line x1="454" y1="257" x2="495" y2="320" stroke="#FF5A1F" stroke-width="1.4"/>
                   <text x="502" y="328">VIGA + CORREAS · MIG</text>
@@ -466,9 +466,9 @@
                 <text x="40" y="936" font-family="JetBrains Mono, monospace" font-size="16" fill="#38BDF8">PLANO // HLV-2024-01</text>
                 <text x="40" y="960" font-family="JetBrains Mono, monospace" font-size="14" fill="#94A3B8">LOMA VERDE · ESCOBAR · ESTRUCTURA NEGRA</text>
               </svg>
+              <span class="comparator__tag comparator__tag--left">PLANO TÉCNICO</span>
             </div>
 
-            <span class="comparator__tag comparator__tag--left">PLANO TÉCNICO</span>
             <span class="comparator__tag comparator__tag--right">OBRA TERMINADA</span>
             <div class="comparator__line" aria-hidden="true"></div>
             <button
@@ -510,15 +510,15 @@
 
         <!-- FILTROS DE GALERÍA -->
         <div class="gallery-tabs" id="gallery-tabs" role="tablist" aria-label="Filtrar obras por rubro">
-          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">Todos (9)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="portones">Portones</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="cerramientos">Cerramientos</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="techos">Techos y Estructuras</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-filter="diseno">Diseño y Artística</button>
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="gallery-grid" tabindex="0" data-filter="all">Todos (9)</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid" tabindex="-1" data-filter="portones">Portones</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid" tabindex="-1" data-filter="cerramientos">Cerramientos</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid" tabindex="-1" data-filter="techos">Techos y Estructuras</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid" tabindex="-1" data-filter="diseno">Diseño y Artística</button>
         </div>
 
         <!-- GRILLA DE 9 OBRAS REALES -->
-        <div class="gallery-grid" id="gallery-grid">
+        <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-label="Galería de obras realizadas">
           <button class="work-card fx-thermal" type="button" data-category="techos" data-full="assets/img/obras/obra-01-techo-loma-verde.webp" data-title="Estructura de Techo Exterior" data-meta="CAÑO ESTRUCTURAL • CHAPA ACANALADA • LOMA VERDE">
             <span class="work-card__media">
               <img src="assets/img/obras/obra-01-techo-loma-verde-480.webp" srcset="assets/img/obras/obra-01-techo-loma-verde-480.webp 480w, assets/img/obras/obra-01-techo-loma-verde.webp 1080w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480" alt="Techo de chapa acanalada sobre estructura de hierro negro en Loma Verde" loading="lazy" decoding="async">
@@ -864,7 +864,7 @@
             <div class="quote-row">
               <label class="field">
                 <span class="field__label">Medidas aproximadas</span>
-                <input class="field__input" id="quote-measures" name="measures" type="text" placeholder="Ej: 3m de ancho x 2m de alto (o 'Necesito que midan')">
+                <input class="field__input" id="quote-measures" name="measures" type="text" placeholder="Ej: 3m x 2m (o 'Necesito que midan')">
               </label>
 
               <label class="field">
@@ -980,7 +980,7 @@
   </div>
 
   <!-- BOTÓN FLOTANTE WHATSAPP (POST-HERO) -->
-  <div class="wa-fab" id="wa-fab">
+  <div class="wa-fab" id="wa-fab" role="region" aria-label="Acceso rápido WhatsApp">
     <span class="wa-fab__tooltip" aria-hidden="true">¿Tenés medidas? Escribinos</span>
     <a class="wa-fab__btn" href="https://wa.me/5493484398634?text=Hola%20Julio%2C%20tengo%20medidas%20para%20pedir%20un%20presupuesto." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp a Herrería Loma Verde">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

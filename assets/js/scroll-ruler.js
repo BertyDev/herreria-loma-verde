@@ -9,6 +9,16 @@ export const RULER_STOPS = [
   { mm: 4300, label: 'COTIZADOR' },
 ];
 
+const DOM_SECTIONS = [
+  ['inicio', 'PLANO'],
+  ['servicios', 'SERVICIOS'],
+  ['obras', 'OBRAS'],
+  ['proceso', 'PROCESO'],
+  ['respaldo', 'RESPALDO'],
+  ['preguntas', 'PREGUNTAS'],
+  ['presupuesto', 'COTIZADOR'],
+];
+
 export function computeRulerState(progress, stops = RULER_STOPS) {
   const clamped = Math.max(0, Math.min(1, Number.isFinite(progress) ? progress : 0));
   const mm = Math.round(clamped * 4800);
@@ -30,23 +40,38 @@ export function initScrollRuler(ctx = {}) {
   }
 
   ctx.mm.add('(min-width: 1280px) and (prefers-reduced-motion: no-preference)', () => {
+    const targets = DOM_SECTIONS
+      .map(([id, label]) => ({ el: document.getElementById(id), label }))
+      .filter((t) => t.el);
+
     let lastMm = -1;
     let lastLabel = '';
+
+    const resolveLiveLabel = (fallback) => {
+      if (!targets.length) return fallback;
+      const pivot = window.innerHeight * 0.4;
+      let active = targets[0].label;
+      for (const t of targets) {
+        if (t.el.getBoundingClientRect().top <= pivot) active = t.label;
+      }
+      return active;
+    };
 
     const st = ctx.ScrollTrigger.create({
       start: 0,
       end: 'max',
       onUpdate: (self) => {
         const state = computeRulerState(self.progress, RULER_STOPS);
+        const liveLabel = resolveLiveLabel(state.label);
         if (state.mm !== lastMm) {
           lastMm = state.mm;
           valueEl.textContent = state.formatted;
         }
-        if (state.label !== lastLabel) {
-          lastLabel = state.label;
-          sectionEl.textContent = state.label;
+        if (liveLabel !== lastLabel) {
+          lastLabel = liveLabel;
+          sectionEl.textContent = liveLabel;
         }
-        const travel = Math.max(0, ruler.clientHeight - 24);
+        const travel = Math.max(0, ruler.clientHeight - 135);
         needle.style.transform = `translateY(${(state.ratio * travel).toFixed(1)}px)`;
       },
     });

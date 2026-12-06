@@ -1,4 +1,4 @@
-// Sticky navigation + Mobile "Portón Corredizo" drawer with focus trap
+// Sticky navigation + Mobile "Portón Corredizo" drawer with focus trap & scroll lock
 
 export function shouldCloseDrawerOnWidth(width) {
   return Number(width) >= 1024;
@@ -15,7 +15,20 @@ export function initNavDrawer(ctx = {}) {
   const panel = overlay.querySelector('.gate-panel');
   const closeBtn = document.getElementById('mobile-gate-close');
   const wheels = [...overlay.querySelectorAll('.gate-wheel')];
+  const bgLandmarks = [
+    document.getElementById('site-nav'),
+    document.getElementById('contenido'),
+    document.querySelector('.site-footer'),
+  ].filter(Boolean);
+
   let isOpen = false;
+  let openRafId = 0;
+
+  const setScrollLock = (locked) => {
+    document.documentElement.classList.toggle('is-locked', locked);
+    document.body.classList.toggle('is-locked', locked);
+    for (const el of bgLandmarks) el.inert = locked;
+  };
 
   const updateScroll = () => {
     nav.classList.toggle('is-scrolled', window.scrollY > 80);
@@ -29,10 +42,13 @@ export function initNavDrawer(ctx = {}) {
     if (isOpen) return;
     isOpen = true;
     overlay.hidden = false;
-    document.body.classList.add('is-locked');
+    setScrollLock(true);
     toggle.setAttribute('aria-expanded', 'true');
 
-    requestAnimationFrame(() => {
+    if (openRafId) cancelAnimationFrame(openRafId);
+    openRafId = requestAnimationFrame(() => {
+      openRafId = 0;
+      if (!isOpen) return;
       overlay.classList.add('is-open');
       if (ctx.gsap && !ctx.reducedMotion && panel) {
         const state = { deg: -260 };
@@ -60,10 +76,15 @@ export function initNavDrawer(ctx = {}) {
   const closeDrawer = ({ restoreFocus = true } = {}) => {
     if (!isOpen) return;
     isOpen = false;
+    if (openRafId) {
+      cancelAnimationFrame(openRafId);
+      openRafId = 0;
+    }
     toggle.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('is-locked');
+    setScrollLock(false);
 
     const finalize = () => {
+      if (isOpen) return;
       overlay.classList.remove('is-open');
       overlay.hidden = true;
       if (restoreFocus) toggle.focus();
@@ -97,7 +118,10 @@ export function initNavDrawer(ctx = {}) {
       if (!nodes.length) return;
       const first = nodes[0];
       const last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (!overlay.contains(document.activeElement)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -131,12 +155,13 @@ export function initNavDrawer(ctx = {}) {
   overlay.addEventListener('click', onOverlayClick);
 
   return () => {
+    if (openRafId) cancelAnimationFrame(openRafId);
     window.removeEventListener('scroll', updateScroll);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('keydown', onKeyDown);
     toggle.removeEventListener('click', onToggleClick);
     closeBtn?.removeEventListener('click', onCloseClick);
     overlay.removeEventListener('click', onOverlayClick);
-    document.body.classList.remove('is-locked');
+    setScrollLock(false);
   };
 }

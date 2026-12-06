@@ -5,7 +5,7 @@ import { shouldCloseDrawerOnWidth } from '../assets/js/nav-drawer.js';
 import { createSparkParticles } from '../assets/js/hero-sparks.js';
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
-import { buildWhatsAppUrl } from '../assets/js/finishes-quote.js';
+import { buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
   assert.equal(shouldCloseDrawerOnWidth(390), false);
@@ -111,4 +111,24 @@ test('buildWhatsAppUrl applies clean defaults for empty inputs and never emits u
   assert.ok(decoded.includes('A definir con Julio'));
   assert.ok(decoded.includes('Escobar / Zona Norte'));
   assert.doesNotMatch(decoded, /undefined|null|Comentarios:/i);
+});
+
+test('openWhatsAppUrl avoids noopener window-feature bug and does not double-navigate current tab', () => {
+  let openedArgs = null;
+  const fakePopup = { opener: 'initial' };
+  const fakeWin = {
+    open: (...args) => { openedArgs = args; return fakePopup; },
+    location: { href: 'https://example.com/' },
+  };
+  openWhatsAppUrl('https://wa.me/5493484398634?text=Hola', fakeWin);
+  assert.deepEqual(openedArgs, ['https://wa.me/5493484398634?text=Hola', '_blank']);
+  assert.equal(fakePopup.opener, null, 'must null out popup opener safely');
+  assert.equal(fakeWin.location.href, 'https://example.com/', 'must NOT navigate current tab when popup opened');
+
+  const blockedWin = {
+    open: () => null,
+    location: { href: 'https://example.com/' },
+  };
+  openWhatsAppUrl('https://wa.me/5493484398634?text=Hola', blockedWin);
+  assert.equal(blockedWin.location.href, 'https://wa.me/5493484398634?text=Hola', 'must fallback when popup blocked');
 });

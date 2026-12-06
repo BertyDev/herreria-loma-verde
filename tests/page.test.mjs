@@ -317,3 +317,39 @@ test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () 
   const gzBytes = gzipSync(combined, { level: 9 }).length;
   assert.ok(gzBytes < 80 * 1024, `total JS gzipped ${gzBytes} bytes exceeds 80 KB budget`);
 });
+
+test('review fixes: scroll lock targets html, overlays guard rAF and trap focus, tabs support ARIA keyboard, and WCAG placeholder passes AA', () => {
+  const layout = read('assets/css/layout.css');
+  const sections = read('assets/css/sections.css');
+  const doc = html();
+  const navJs = read('assets/js/nav-drawer.js');
+  const galJs = read('assets/js/gallery-comparator.js');
+  const quoteJs = read('assets/js/finishes-quote.js');
+
+  // 1. Viewport scroll lock works alongside html { overflow-x: clip }
+  assert.match(layout, /html\.is-locked/);
+  assert.match(navJs, /documentElement\.classList\.(add|remove|toggle)\('is-locked'/);
+  assert.match(galJs, /documentElement\.classList\.(add|remove|toggle)\('is-locked'/);
+
+  // 2. rAF open/close deadlock guard + focus trap fallback + background inert
+  assert.match(navJs, /if\s*\(!isOpen\)\s*return/);
+  assert.match(galJs, /if\s*\(!open\)\s*return/);
+  assert.match(navJs, /!overlay\.contains\(document\.activeElement\)/);
+  assert.match(galJs, /!lightbox\.contains\(document\.activeElement\)/);
+
+  // 3. WAI-ARIA tablist keyboard arrows + roving tabindex + tabpanel
+  assert.match(doc, /id="gallery-grid"[^>]*role="tabpanel"/);
+  assert.match(doc, /aria-controls="gallery-grid"[^>]*data-filter="all"/);
+  assert.match(galJs, /ArrowRight/);
+
+  // 4. Quote form avoids window.open(..., 'noopener') double navigation + FAB hides on footer + landmark
+  assert.doesNotMatch(quoteJs, /window\.open\([^)]*noopener/);
+  assert.match(doc, /id="wa-fab"[^>]*role="region"/);
+  assert.match(quoteJs, /site-footer/);
+
+  // 5. Comparator 1:1 lock (no desktop max-height mismatch), clipped pane label, WCAG placeholder, drawer 06
+  assert.doesNotMatch(sections, /\.comparator\s*\{[^}]*max-height:\s*640px/);
+  assert.doesNotMatch(sections, /\.field__input::placeholder\s*\{[^}]*var\(--text-muted\)/);
+  assert.match(doc, /Cotizador rápido<span>06<\/span>/);
+  assert.doesNotMatch(doc, /y="42"[^>]*>CHAPA ACANALADA/);
+});

@@ -21,6 +21,15 @@ export function buildWhatsAppUrl({ type, measures, finish, zone, notes } = {}) {
   return `${WA_BASE}${encodeURIComponent(parts.join(' '))}`;
 }
 
+export function openWhatsAppUrl(url, win = window) {
+  const popup = win.open(url, '_blank');
+  if (popup) {
+    popup.opener = null;
+  } else {
+    win.location.href = url;
+  }
+}
+
 export function initFinishesQuote(ctx = {}) {
   const swatchesWrap = document.getElementById('finish-swatches');
   const previewBar = document.getElementById('finish-preview-bar');
@@ -38,6 +47,7 @@ export function initFinishesQuote(ctx = {}) {
   const submitBtn = document.getElementById('quote-submit');
 
   const hero = document.getElementById('inicio');
+  const footer = document.querySelector('.site-footer');
   const fab = document.getElementById('wa-fab');
 
   const cleanups = [];
@@ -125,7 +135,7 @@ export function initFinishesQuote(ctx = {}) {
     });
   }
 
-  // 3. Submit -> WhatsApp structured URL
+  // 3. Submit -> WhatsApp structured URL (safe popup without double navigation)
   if (form) {
     const onSubmit = (e) => {
       e.preventDefault();
@@ -136,8 +146,7 @@ export function initFinishesQuote(ctx = {}) {
         zone: zoneInput?.value,
         notes: notesInput?.value,
       });
-      const opened = window.open(url, '_blank', 'noopener');
-      if (!opened) window.location.href = url;
+      openWhatsAppUrl(url, window);
     };
     form.addEventListener('submit', onSubmit);
     cleanups.push(() => form.removeEventListener('submit', onSubmit));
@@ -166,18 +175,29 @@ export function initFinishesQuote(ctx = {}) {
     cleanups.push(() => sealObs.disconnect());
   }
 
-  // 5. Floating WhatsApp button visible ONLY after scrolling past Hero
+  // 5. Floating WhatsApp button visible ONLY between Hero and Footer
   if (hero && fab) {
-    fab.inert = true;
+    let heroVisible = true;
+    let footerVisible = false;
+    const syncFab = () => {
+      const hide = heroVisible || footerVisible;
+      fab.classList.toggle('is-visible', !hide);
+      fab.inert = hide;
+    };
+    syncFab();
+
     const fabObs = new IntersectionObserver(
       (entries) => {
-        const heroVisible = Boolean(entries[0]?.isIntersecting);
-        fab.classList.toggle('is-visible', !heroVisible);
-        fab.inert = heroVisible;
+        for (const entry of entries) {
+          if (entry.target === hero) heroVisible = entry.isIntersecting;
+          if (entry.target === footer) footerVisible = entry.isIntersecting;
+        }
+        syncFab();
       },
       { threshold: 0.1 },
     );
     fabObs.observe(hero);
+    if (footer) fabObs.observe(footer);
     cleanups.push(() => fabObs.disconnect());
   }
 
