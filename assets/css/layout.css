@@ -139,6 +139,7 @@ body.is-locked {
 }
 
 @media (min-width: 1024px) {
+
   .site-nav__links,
   .site-nav__right {
     display: flex;
@@ -179,16 +180,12 @@ body.is-locked {
     position: absolute;
     inset: 0;
     background-image:
-      repeating-linear-gradient(
-        to bottom,
+      repeating-linear-gradient(to bottom,
         var(--border-strong) 0 1px,
-        transparent 1px 40px
-      ),
-      repeating-linear-gradient(
-        to bottom,
+        transparent 1px 40px),
+      repeating-linear-gradient(to bottom,
         var(--border-subtle) 0 1px,
-        transparent 1px 8px
-      );
+        transparent 1px 8px);
     background-size: 10px 100%, 5px 100%;
     background-repeat: no-repeat;
     opacity: 0.7;
@@ -536,8 +533,8 @@ body.is-locked {
 }
 
 .footer__logo {
-  width: 76px;
-  height: 76px;
+  width: 128px;
+  height: 128px;
   object-fit: contain;
   flex: none;
 }
@@ -578,4 +575,17 @@ body.is-locked {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-secondary);
+}
+
+.footer__bottom a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.footer__bottom a:hover {
+  color: var(--accent-forge);
+  text-decoration-color: var(--accent-forge);
 }

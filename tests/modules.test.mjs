@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { shouldCloseDrawerOnWidth } from '../assets/js/nav-drawer.js';
-import { createSparkParticles } from '../assets/js/hero-sparks.js';
+import { createSparkParticles, stepSparkParticle, computeWeldCycle } from '../assets/js/hero-sparks.js';
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
 import { buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
@@ -131,4 +131,28 @@ test('openWhatsAppUrl avoids noopener window-feature bug and does not double-nav
   };
   openWhatsAppUrl('https://wa.me/5493484398634?text=Hola', blockedWin);
   assert.equal(blockedWin.location.href, 'https://wa.me/5493484398634?text=Hola', 'must fallback when popup blocked');
+});
+
+test('computeWeldCycle alternates 1.4s active MIG weld burst and 1.6s pause', () => {
+  const start = computeWeldCycle(200);
+  assert.equal(start.active, true);
+  assert.ok(start.intensity > 0 && start.intensity <= 1);
+
+  const pause = computeWeldCycle(1800);
+  assert.equal(pause.active, false);
+  assert.equal(pause.intensity, 0);
+
+  const secondBurst = computeWeldCycle(3300);
+  assert.equal(secondBurst.active, true);
+  assert.ok(secondBurst.intensity > 0);
+});
+
+test('stepSparkParticle applies gravity and bounces off floorY with damped upward velocity', () => {
+  const p = { x: 100, y: 198, vx: -3, vy: 5, gravity: 0.3, life: 20, maxLife: 20, restitution: 0.45, hot: false };
+  const alive = stepSparkParticle(p, 200);
+  assert.equal(alive, true);
+  assert.equal(p.y, 200, 'spark should clamp at floorY on impact');
+  assert.ok(p.vy < 0, 'vertical velocity must reflect upward on floor bounce');
+  assert.ok(Math.abs(p.vy) < 5.3, 'bounce velocity must be damped');
+  assert.equal(p.life, 19);
 });

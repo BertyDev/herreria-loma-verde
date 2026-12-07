@@ -45,15 +45,15 @@ const webpSize = (p) => {
 };
 
 const OBRAS = [
-  ['obra-01-techo-loma-verde', 1080],
-  ['obra-02-porton-metal-desplegado', 840],
-  ['obra-03-mesa-base-geometrica', 960],
-  ['obra-04-biblioteca-hierro-madera', 1080],
-  ['obra-05-galeria-obra-loma-verde', 720],
-  ['obra-06-ventanal-hierro-repartido', 768],
-  ['obra-07-puerta-vidrio-repartido', 749],
-  ['obra-08-vitral-hierro-artistico', 749],
-  ['obra-09-techo-detalle-correas', 918],
+  ['obra-01-techo-loma-verde', 1024],
+  ['obra-02-porton-metal-desplegado', 1024],
+  ['obra-03-mesa-base-geometrica', 1024],
+  ['obra-04-biblioteca-hierro-madera', 1024],
+  ['obra-05-galeria-obra-loma-verde', 1024],
+  ['obra-06-ventanal-hierro-repartido', 1024],
+  ['obra-07-puerta-vidrio-repartido', 1024],
+  ['obra-08-vitral-hierro-artistico', 1024],
+  ['obra-09-techo-detalle-correas', 1024],
 ];
 
 test('legacy kit and Wikimedia stock files are removed', () => {
@@ -176,7 +176,7 @@ test('all 5 stylesheets exist and enforce WCAG AA, safe no-JS visibility and red
 
   // Safe no-JS visibility: content sections/cards must not use opacity: 0 outside html.js-gsap
   const contentCss = `${base}\n${sections}`;
-  for (const m of contentCss.matchAll(/([^{}]+)\{[^}]*opacity\s*:\s*0\b[^}]*\}/g)) {
+  for (const m of contentCss.matchAll(/([^{}]+)\{[^}]*opacity\s*:\s*0(?!\.\d)\b[^}]*\}/g)) {
     const sel = m[1].trim();
     const allowed = /js-gsap|rivet|wa-fab|tooltip|gate-|backdrop|hero__arc|canvas|::before|::after/i.test(sel);
     assert.ok(allowed, `unsafe opacity: 0 on content selector without html.js-gsap guard: ${sel}`);
@@ -352,4 +352,36 @@ test('review fixes: scroll lock targets html, overlays guard rAF and trap focus,
   assert.doesNotMatch(sections, /\.field__input::placeholder\s*\{[^}]*var\(--text-muted\)/);
   assert.match(doc, /Cotizador rápido<span>06<\/span>/);
   assert.doesNotMatch(doc, /y="42"[^>]*>CHAPA ACANALADA/);
+});
+
+test('opinions section includes the verified Google write-review link and evergreen Maps label', () => {
+  const doc = html();
+  const txt = plainText(doc);
+  assert.ok(txt.includes('Ver opiniones en Google Maps'), 'expected evergreen Maps reviews link label');
+  assert.doesNotMatch(txt, /\b4 opiniones\b/i, 'must not hardcode small review count');
+  assert.match(
+    doc,
+    /id="opiniones"[\s\S]*?href="https:\/\/search\.google\.com\/local\/writereview\?placeid=ChIJw0psLQBhu5URCBR-dVSWZ3o"[^>]*target="_blank"[^>]*rel="noopener"/,
+  );
+});
+
+test('footer includes the BertyDev credit link to LinkedIn', () => {
+  const doc = html();
+  assert.match(
+    doc,
+    /<footer class="site-footer">[\s\S]*?Desarrollado por\s*<a[^>]*href="https:\/\/www\.linkedin\.com\/in\/bertydev\/"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>BertyDev<\/a>[\s\S]*?<\/footer>/,
+  );
+});
+
+test('hero includes optimized decorative welder WebP inside hero__frame with high fetch priority', () => {
+  assert.ok(exists('assets/img/hero-welder.webp'), 'assets/img/hero-welder.webp missing');
+  const [w, h] = webpSize('assets/img/hero-welder.webp');
+  assert.equal(w, 660);
+  assert.equal(h, 570);
+  assert.ok(readFileSync(at('assets/img/hero-welder.webp')).length < 80 * 1024, 'hero-welder.webp should stay under 80 KB');
+  const doc = html();
+  assert.match(
+    doc,
+    /class="hero__frame"[\s\S]*?id="hero-welder"[^>]*>[\s\S]*?<img[^>]*src="assets\/img\/hero-welder\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/,
+  );
 });
