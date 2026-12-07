@@ -172,6 +172,13 @@
   padding-top: 0.4rem;
 }
 
+@media (max-width: 639px) {
+  .hero__actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
 .hero__specbar {
   position: relative;
   z-index: 3;
@@ -407,6 +414,22 @@
 .comparator__tag--right {
   right: 0.85rem;
   z-index: 2;
+}
+
+@media (max-width: 639px) {
+  .comparator__tag {
+    top: 0.55rem;
+    padding: 0.24rem 0.5rem;
+    font-size: 0.625rem;
+  }
+
+  .comparator__tag--left {
+    left: 0.55rem;
+  }
+
+  .comparator__tag--right {
+    right: 0.55rem;
+  }
 }
 
 .comparator__line {

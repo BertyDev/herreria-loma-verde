@@ -86,7 +86,12 @@ test('brand logos, favicons, nojekyll and robots.txt stay intact', () => {
   assert.ok(exists('assets/img/logo-completo.png'));
   assert.ok(exists('assets/img/favicon.ico'));
   assert.ok(exists('.nojekyll'));
-  assert.equal(read('robots.txt').replace(/\r\n/g, '\n').trim(), 'User-agent: *\nDisallow: /');
+  const robots = read('robots.txt').replace(/\r\n/g, '\n');
+  assert.match(robots, /User-agent:\s*WhatsApp\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*facebookexternalhit\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*Twitterbot\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*LinkedInBot\nAllow:\s*\//);
+  assert.match(robots, /User-agent:\s*\*\nDisallow:\s*\//);
 });
 
 test('local GSAP vendor files exist and fit budget under 45 KB gzipped', () => {
@@ -115,6 +120,7 @@ test('nine real WebP works exist with 480w variants, porton privacy crop and 120
     assert.deepEqual([sw, sh], [480, 480], `${smallPath} expected 480x480, got ${sw}x${sh}`);
   }
   assert.deepEqual(jpegSize('assets/share.jpg'), [1200, 630]);
+  assert.ok(readFileSync(at('assets/share.jpg')).length < 300 * 1024, 'share.jpg must stay under WhatsApp 300 KB OG limit');
 });
 
 const CSS_FILES = [
@@ -199,7 +205,12 @@ test('head carries approved metadata, fonts, noindex and valid JSON-LD', () => {
   assert.match(doc, /<meta name="theme-color" content="#0D0F12">/i);
   assert.match(doc, /<meta name="robots" content="noindex">/);
   assert.doesNotMatch(doc, /<link rel="canonical"/);
-  assert.match(doc, /<meta property="og:image" content="assets\/share\.jpg">/);
+  assert.match(doc, /<meta property="og:url" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/">/);
+  assert.match(doc, /<meta property="og:image" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
+  assert.match(doc, /<meta property="og:image:secure_url" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
+  assert.match(doc, /<meta property="og:image:width" content="1200">/);
+  assert.match(doc, /<meta property="og:image:height" content="630">/);
+  assert.match(doc, /<meta name="twitter:image" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
   assert.match(doc, /Barlow\+Condensed:wght@700;800/);
   assert.match(doc, /Inter:wght@400;500;600/);
   assert.match(doc, /JetBrains\+Mono:wght@500/);
@@ -213,6 +224,8 @@ test('head carries approved metadata, fonts, noindex and valid JSON-LD', () => {
   const graph = JSON.parse(ldBlocks[0][1])['@graph'];
   const biz = graph.find((x) => x['@type'] === 'HomeAndConstructionBusiness');
   assert.equal(biz.address.streetAddress, 'Los Tilos 686');
+  assert.equal(biz.url, 'https://bertydev.github.io/herreria-loma-verde/');
+  assert.equal(biz.image, 'https://bertydev.github.io/herreria-loma-verde/assets/share.jpg');
   assert.equal(biz.telephone, '+54 3484 398634');
   assert.equal(biz.openingHoursSpecification[0].opens, '07:00');
   assert.equal(biz.openingHoursSpecification[0].closes, '19:00');
@@ -352,6 +365,11 @@ test('review fixes: scroll lock targets html, overlays guard rAF and trap focus,
   assert.doesNotMatch(sections, /\.field__input::placeholder\s*\{[^}]*var\(--text-muted\)/);
   assert.match(doc, /Cotizador rápido<span>06<\/span>/);
   assert.doesNotMatch(doc, /y="42"[^>]*>CHAPA ACANALADA/);
+
+  // 6. Desktop WhatsApp tooltip reveals on hover/focus-within (never obscures text while scrolling), mobile hero CTAs full width
+  assert.match(layout, /\.wa-fab:hover\s+\.wa-fab__tooltip/);
+  assert.match(layout, /\.wa-fab:focus-within\s+\.wa-fab__tooltip/);
+  assert.match(sections, /@media\s*\(max-width:\s*639px\)\s*\{[\s\S]*?\.hero__actions\s+\.btn\s*\{[^}]*width:\s*100%/);
 });
 
 test('opinions section includes the verified Google write-review link and evergreen Maps label', () => {

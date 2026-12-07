@@ -455,6 +455,7 @@ body.is-locked {
   gap: 0.65rem;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(14px);
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
 }
@@ -488,6 +489,7 @@ body.is-locked {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  pointer-events: auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
 }
@@ -501,6 +503,18 @@ body.is-locked {
 @media (min-width: 1024px) {
   .wa-fab__tooltip {
     display: inline-block;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  }
+
+  .wa-fab:hover .wa-fab__tooltip,
+  .wa-fab:focus-within .wa-fab__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
   }
 }
 
