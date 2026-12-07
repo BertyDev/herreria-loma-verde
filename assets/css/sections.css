@@ -113,16 +113,37 @@
   transition: filter 0.1s ease;
 }
 
+.hero__welder.is-welding {
+  filter: brightness(1.18) contrast(1.06) drop-shadow(10px 8px 22px rgba(56, 189, 248, 0.28));
+}
+
 @media (max-width: 1023px) {
+  .hero {
+    padding-top: calc(var(--nav-h) + 1.25rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero__inner {
+    gap: 1.25rem;
+  }
+
   .hero__frame {
-    overflow: hidden;
+    --frame-pad: clamp(1.25rem, 4vw, 2.25rem);
+    padding: var(--frame-pad) var(--frame-pad) 0;
+  }
+
+  .hero__content {
+    gap: 1rem;
   }
 
   .hero__welder {
-    width: min(56vw, 240px);
-    opacity: 0.24;
-    -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to left, #000 55%, transparent 100%);
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: clamp(235px, 70vw, 355px);
+    margin-top: 0.75rem;
+    margin-left: auto;
+    margin-right: calc(var(--frame-pad) * -1 + 2px);
   }
 }
 
@@ -135,10 +156,6 @@
     width: clamp(300px, 32vw, 435px);
     right: 2px;
     bottom: 0;
-  }
-
-  .hero__welder.is-welding {
-    filter: brightness(1.18) contrast(1.06) drop-shadow(10px 8px 22px rgba(56, 189, 248, 0.28));
   }
 }
 
@@ -173,8 +190,15 @@
 }
 
 @media (max-width: 639px) {
+  .hero__actions {
+    gap: 0.65rem;
+    padding-top: 0.15rem;
+  }
+
   .hero__actions .btn {
     width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.96875rem;
     text-align: center;
   }
 }
