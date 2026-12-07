@@ -116,9 +116,9 @@
 
 @media (min-width: 1024px) and (hover: hover) {
   .btn--seal {
-    background: var(--bg-canvas);
-    color: var(--text-primary);
-    border-color: var(--border-strong);
+    background: var(--accent-forge);
+    color: var(--bg-canvas);
+    border-color: var(--accent-forge);
   }
 
   .btn--seal::before {
@@ -127,18 +127,19 @@
     inset: 0;
     pointer-events: none;
     background: radial-gradient(
-      220px circle at var(--mouse-x) var(--mouse-y),
-      rgba(255, 90, 31, 0.34),
-      rgba(255, 90, 31, 0.08) 55%,
-      transparent 75%
+      240px circle at var(--mouse-x) var(--mouse-y),
+      rgba(255, 241, 230, 0.44),
+      rgba(255, 241, 230, 0.1) 48%,
+      transparent 74%
     );
     opacity: 0;
     transition: opacity 0.2s ease;
   }
 
   .btn--seal:hover {
-    border-color: var(--accent-forge);
-    box-shadow: 0 0 24px var(--accent-forge-glow);
+    background: var(--accent-forge-hover);
+    border-color: var(--accent-forge-hot);
+    box-shadow: 0 8px 24px rgba(255, 90, 31, 0.32);
   }
 
   .btn--seal:hover::before {
@@ -148,7 +149,7 @@
 
 @media (max-width: 1023px) {
   .btn--seal.is-inview {
-    box-shadow: 0 0 18px var(--accent-forge-glow);
+    box-shadow: 0 6px 18px rgba(255, 90, 31, 0.28);
   }
 }
 
@@ -176,7 +177,8 @@ html.js-gsap .rivet {
   }
 
   .hero__canvas,
-  .hero__arc {
+  .hero__arc,
+  .process-canvas {
     display: none !important;
   }
 

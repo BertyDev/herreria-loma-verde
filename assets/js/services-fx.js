@@ -5,6 +5,23 @@ export function initServicesFx(ctx = {}) {
   const grid = document.getElementById('services-grid');
   const cleanups = [];
 
+  // 0. Service card CTAs -> pre-select work type and scroll smoothly to Quote form
+  if (grid) {
+    const onServiceCtaClick = (e) => {
+      const btn = e.target.closest('[data-preselect-service]');
+      if (!btn) return;
+      const type = btn.dataset.preselectService;
+      if (type) {
+        window.dispatchEvent(new CustomEvent('hlv:preselect-service', { detail: { type } }));
+      }
+      document.getElementById('presupuesto')?.scrollIntoView({
+        behavior: ctx.reducedMotion ? 'auto' : 'smooth',
+      });
+    };
+    grid.addEventListener('click', onServiceCtaClick);
+    cleanups.push(() => grid.removeEventListener('click', onServiceCtaClick));
+  }
+
   // 1. Thermal cooldown (.is-cooling on pointerleave) across all .fx-thermal elements
   const canHover = typeof window !== 'undefined' && window.matchMedia?.('(hover: hover)').matches;
   if (canHover && !ctx.reducedMotion) {

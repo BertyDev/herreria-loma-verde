@@ -5,7 +5,7 @@ import { shouldCloseDrawerOnWidth } from '../assets/js/nav-drawer.js';
 import { createSparkParticles, stepSparkParticle, computeWeldCycle } from '../assets/js/hero-sparks.js';
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
-import { buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
+import { buildWhatsAppMessage, buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
 import { createWeldSparks } from '../assets/js/process-weld.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
@@ -73,6 +73,7 @@ test('filterWorks filters all 5 gallery tabs and falls back safely for unknown c
   assert.equal(filterWorks('all', sample).length, 9);
   assert.equal(filterWorks('portones', sample).length, 1);
   assert.equal(filterWorks('cerramientos', sample).length, 3);
+  assert.equal(filterWorks('cerramientos,portones', sample).length, 4);
   assert.equal(filterWorks('techos', sample).length, 2);
   assert.equal(filterWorks('diseno', sample).length, 3);
   assert.equal(filterWorks('inexistente', sample).length, 9);
@@ -83,6 +84,31 @@ test('nextIndex wraps cleanly forward and backward across filtered works', () =>
   assert.equal(nextIndex(0, -1, 9), 8);
   assert.equal(nextIndex(0, 1, 1), 0);
   assert.equal(nextIndex(2, -1, 5), 1);
+});
+
+test('buildWhatsAppMessage formats readable live preview matching URL payload', () => {
+  const msg = buildWhatsAppMessage({
+    type: 'Pérgola / Techo de Galería',
+    measures: '4m x 3m',
+    finish: 'A definir con Julio',
+    zone: 'Loma Verde',
+    notes: 'Referencia: Pérgola Cochera',
+  });
+  assert.ok(msg.includes('Pérgola / Techo de Galería'));
+  assert.ok(msg.includes('4m x 3m'));
+  assert.ok(msg.includes('A definir con Julio'));
+  assert.ok(msg.includes('Loma Verde'));
+  assert.ok(msg.includes('Comentarios: Referencia: Pérgola Cochera'));
+  assert.equal(
+    buildWhatsAppUrl({
+      type: 'Pérgola / Techo de Galería',
+      measures: '4m x 3m',
+      finish: 'A definir con Julio',
+      zone: 'Loma Verde',
+      notes: 'Referencia: Pérgola Cochera',
+    }),
+    `https://wa.me/5493484398634?text=${encodeURIComponent(msg)}`,
+  );
 });
 
 test('buildWhatsAppUrl encodes full payload cleanly on Julio verified WhatsApp number', () => {

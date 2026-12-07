@@ -4,7 +4,7 @@
   --bg-canvas: #0D0F12;
   --bg-surface: #151920;
   --bg-surface-elevated: #1D222B;
-  --bg-blueprint-grid: rgba(148, 163, 184, 0.06);
+  --bg-blueprint-grid: rgba(148, 163, 184, 0.1);
 
   /* Bordes y líneas técnicas */
   --border-subtle: #262C36;

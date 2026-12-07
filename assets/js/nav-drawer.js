@@ -19,6 +19,8 @@ export function initNavDrawer(ctx = {}) {
     document.getElementById('site-nav'),
     document.getElementById('contenido'),
     document.querySelector('.site-footer'),
+    document.getElementById('wa-fab'),
+    document.querySelector('.skip-link'),
   ].filter(Boolean);
 
   let isOpen = false;
@@ -27,7 +29,13 @@ export function initNavDrawer(ctx = {}) {
   const setScrollLock = (locked) => {
     document.documentElement.classList.toggle('is-locked', locked);
     document.body.classList.toggle('is-locked', locked);
-    for (const el of bgLandmarks) el.inert = locked;
+    for (const el of bgLandmarks) {
+      if (el.id === 'wa-fab') {
+        el.inert = locked || !el.classList.contains('is-visible');
+      } else {
+        el.inert = locked;
+      }
+    }
   };
 
   const updateScroll = () => {
@@ -146,8 +154,65 @@ export function initNavDrawer(ctx = {}) {
   const onToggleClick = () => (isOpen ? closeDrawer() : openDrawer());
   const onCloseClick = () => closeDrawer();
 
-  updateScroll();
-  window.addEventListener('scroll', updateScroll, { passive: true });
+  // Scroll-spy active section highlight across desktop & mobile nav
+  const navLinks = [
+    ...nav.querySelectorAll('.site-nav__link[href^="#"]'),
+    ...overlay.querySelectorAll('.gate-drawer__link[href^="#"]'),
+  ];
+  const spyIds = ['servicios', 'obras', 'proceso', 'opiniones', 'preguntas', 'presupuesto'];
+  const spyTargets = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
+  let spyObserver = null;
+
+  const setActiveSection = (activeId) => {
+    for (const link of navLinks) {
+      const match = Boolean(activeId) && link.getAttribute('href') === `#${activeId}`;
+      link.classList.toggle('is-active', match);
+      if (match) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+
+  const updateScrollSpyTop = () => {
+    if (window.scrollY < 180) setActiveSection('');
+  };
+
+  if (typeof IntersectionObserver !== 'undefined' && spyTargets.length && navLinks.length) {
+    const visibleRatios = new Map();
+    spyObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visibleRatios.set(entry.target.id, entry.intersectionRatio);
+          else visibleRatios.delete(entry.target.id);
+        }
+        if (window.scrollY < 180) {
+          setActiveSection('');
+          return;
+        }
+        let bestId = '';
+        let bestRatio = -1;
+        for (const id of spyIds) {
+          if (visibleRatios.has(id)) {
+            const ratio = visibleRatios.get(id);
+            if (ratio > bestRatio) {
+              bestRatio = ratio;
+              bestId = id;
+            }
+          }
+        }
+        if (bestId) setActiveSection(bestId);
+      },
+      { rootMargin: '-22% 0px -55% 0px', threshold: [0, 0.15, 0.4] },
+    );
+    for (const target of spyTargets) spyObserver.observe(target);
+  }
+
+  const handleScroll = () => {
+    updateScroll();
+    updateScrollSpyTop();
+  };
+
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('keydown', onKeyDown);
   toggle.addEventListener('click', onToggleClick);
@@ -156,7 +221,8 @@ export function initNavDrawer(ctx = {}) {
 
   return () => {
     if (openRafId) cancelAnimationFrame(openRafId);
-    window.removeEventListener('scroll', updateScroll);
+    spyObserver?.disconnect();
+    window.removeEventListener('scroll', handleScroll);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('keydown', onKeyDown);
     toggle.removeEventListener('click', onToggleClick);

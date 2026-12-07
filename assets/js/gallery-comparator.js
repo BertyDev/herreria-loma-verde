@@ -10,10 +10,18 @@ export function clampSplit(value) {
 }
 
 export function filterWorks(category, items) {
-  if (!category || category === 'all' || !VALID_CATEGORIES.has(category)) {
+  if (!category || category === 'all') {
     return [...items];
   }
-  return items.filter((item) => item.category === category);
+  const cats = String(category)
+    .split(',')
+    .map((c) => c.trim())
+    .filter((c) => c && c !== 'all' && VALID_CATEGORIES.has(c));
+  if (!cats.length) {
+    return [...items];
+  }
+  const allowed = new Set(cats);
+  return items.filter((item) => allowed.has(item.category));
 }
 
 export function nextIndex(current, delta, length) {
@@ -32,6 +40,8 @@ export function initGalleryComparator(ctx = {}) {
 
   // 1. Blueprint vs. Finished Work Comparator
   if (comparator && handle) {
+    const tagLeft = document.getElementById('comparator-tag-left');
+    const tagRight = document.getElementById('comparator-tag-right');
     let currentSplit = 48;
     let dragging = false;
     let sweepTween = null;
@@ -40,6 +50,12 @@ export function initGalleryComparator(ctx = {}) {
       currentSplit = clampSplit(pct);
       comparator.style.setProperty('--split', `${currentSplit}%`);
       handle.setAttribute('aria-valuenow', String(currentSplit));
+      handle.setAttribute(
+        'aria-valuetext',
+        `${currentSplit}% plano técnico, ${100 - currentSplit}% obra terminada`,
+      );
+      tagLeft?.classList.toggle('is-dimmed', currentSplit < 24);
+      tagRight?.classList.toggle('is-dimmed', currentSplit > 76);
     };
 
     const stopSweep = () => {
@@ -131,10 +147,12 @@ export function initGalleryComparator(ctx = {}) {
   // 3. Accessible WAI-ARIA Gallery Tabs + Sliding-Gate Lightbox
   if (tabsWrap && grid) {
     const tabs = [...tabsWrap.querySelectorAll('button[data-filter]')];
+    const galleryStatus = document.getElementById('gallery-status');
     const cards = [...grid.querySelectorAll('.work-card')];
     const items = cards.map((el) => ({
       el,
       category: el.dataset.category || 'all',
+      service: el.dataset.service || 'Herrería a medida',
       full: el.dataset.full || '',
       title: el.dataset.title || '',
       meta: el.dataset.meta || '',
@@ -156,6 +174,12 @@ export function initGalleryComparator(ctx = {}) {
       visibleItems = filterWorks(category, items);
       const visibleSet = new Set(visibleItems.map((x) => x.el));
       for (const it of items) it.el.hidden = !visibleSet.has(it.el);
+
+      if (galleryStatus) {
+        const label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+        const noun = visibleItems.length === 1 ? 'obra' : 'obras';
+        galleryStatus.textContent = `Mostrando ${visibleItems.length} ${noun} en ${label}.`;
+      }
 
       if (!ctx.reducedMotion) {
         grid.classList.remove('is-impact');
@@ -200,7 +224,9 @@ export function initGalleryComparator(ctx = {}) {
       const imgEl = document.getElementById('lightbox-img');
       const titleEl = document.getElementById('lightbox-title');
       const metaEl = document.getElementById('lightbox-meta');
+      const statusEl = document.getElementById('lightbox-status');
       const counterEl = document.getElementById('lightbox-counter');
+      const quoteBtn = document.getElementById('lightbox-quote');
       const waEl = document.getElementById('lightbox-wa');
       const prevBtn = document.getElementById('lightbox-prev');
       const nextBtn = document.getElementById('lightbox-next');
@@ -209,6 +235,8 @@ export function initGalleryComparator(ctx = {}) {
         document.getElementById('site-nav'),
         document.getElementById('contenido'),
         document.querySelector('.site-footer'),
+        document.getElementById('wa-fab'),
+        document.querySelector('.skip-link'),
       ].filter(Boolean);
 
       let open = false;
@@ -219,7 +247,13 @@ export function initGalleryComparator(ctx = {}) {
       const setScrollLock = (locked) => {
         document.documentElement.classList.toggle('is-locked', locked);
         document.body.classList.toggle('is-locked', locked);
-        for (const el of bgLandmarks) el.inert = locked;
+        for (const el of bgLandmarks) {
+          if (el.id === 'wa-fab') {
+            el.inert = locked || !el.classList.contains('is-visible');
+          } else {
+            el.inert = locked;
+          }
+        }
       };
 
       const setWheels = (deg) => {
@@ -240,6 +274,9 @@ export function initGalleryComparator(ctx = {}) {
           const cur = String(activeIndex + 1).padStart(2, '0');
           const tot = String(visibleItems.length).padStart(2, '0');
           counterEl.textContent = `${cur} / ${tot}`;
+        }
+        if (statusEl) {
+          statusEl.textContent = `Obra ${activeIndex + 1} de ${visibleItems.length}: ${item.title}`;
         }
         if (waEl) {
           const msg = `Hola Julio! Vi la obra "${item.title}" en la web y quiero consultar por un trabajo similar.`;
@@ -283,7 +320,7 @@ export function initGalleryComparator(ctx = {}) {
         });
       };
 
-      const closeLightbox = () => {
+      const closeLightbox = ({ restoreFocus = true } = {}) => {
         if (!open) return;
         open = false;
         if (openRafId) {
@@ -296,7 +333,7 @@ export function initGalleryComparator(ctx = {}) {
           if (open) return;
           lightbox.classList.remove('is-open');
           lightbox.hidden = true;
-          triggerEl?.focus();
+          if (restoreFocus) triggerEl?.focus();
           triggerEl = null;
         };
 
@@ -331,6 +368,21 @@ export function initGalleryComparator(ctx = {}) {
 
       const onPrev = () => renderItem(nextIndex(activeIndex, -1, visibleItems.length));
       const onNext = () => renderItem(nextIndex(activeIndex, 1, visibleItems.length));
+      const onCloseClick = () => closeLightbox();
+      const onQuoteClick = () => {
+        const item = visibleItems[activeIndex];
+        closeLightbox({ restoreFocus: false });
+        if (item) {
+          window.dispatchEvent(
+            new CustomEvent('hlv:preselect-service', {
+              detail: { type: item.service, note: `Referencia: ${item.title}` },
+            }),
+          );
+        }
+        document.getElementById('presupuesto')?.scrollIntoView({
+          behavior: ctx.reducedMotion ? 'auto' : 'smooth',
+        });
+      };
 
       const onKeyDown = (e) => {
         if (!open) return;
@@ -359,7 +411,8 @@ export function initGalleryComparator(ctx = {}) {
       lightbox.addEventListener('click', onLightboxClick);
       prevBtn?.addEventListener('click', onPrev);
       nextBtn?.addEventListener('click', onNext);
-      closeBtn?.addEventListener('click', closeLightbox);
+      quoteBtn?.addEventListener('click', onQuoteClick);
+      closeBtn?.addEventListener('click', onCloseClick);
       document.addEventListener('keydown', onKeyDown);
 
       cleanups.push(() => {
@@ -368,7 +421,8 @@ export function initGalleryComparator(ctx = {}) {
         lightbox.removeEventListener('click', onLightboxClick);
         prevBtn?.removeEventListener('click', onPrev);
         nextBtn?.removeEventListener('click', onNext);
-        closeBtn?.removeEventListener('click', closeLightbox);
+        quoteBtn?.removeEventListener('click', onQuoteClick);
+        closeBtn?.removeEventListener('click', onCloseClick);
         document.removeEventListener('keydown', onKeyDown);
         setScrollLock(false);
       });

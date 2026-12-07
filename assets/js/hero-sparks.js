@@ -66,7 +66,6 @@ export function initHeroSparks(ctx = {}) {
   const canvas = document.getElementById('hero-sparks-canvas');
   const arcRect = document.querySelector('#hero-arc-svg .hero__arc-rect');
   const frame = hero?.querySelector('.hero__frame');
-  const specbar = hero?.querySelector('.hero__specbar');
   const welder = document.getElementById('hero-welder');
   if (!hero || !canvas || !arcRect || !frame || !ctx.mm || !ctx.gsap || ctx.reducedMotion) {
     return () => {};

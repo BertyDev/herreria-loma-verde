@@ -137,7 +137,7 @@ test('design tokens match Spec §3 verbatim', () => {
     '--bg-canvas: #0D0F12',
     '--bg-surface: #151920',
     '--bg-surface-elevated: #1D222B',
-    '--bg-blueprint-grid: rgba(148, 163, 184, 0.06)',
+    '--bg-blueprint-grid: rgba(148, 163, 184, 0.1)',
     '--border-subtle: #262C36',
     '--border-strong: #3B4454',
     '--border-blueprint: rgba(56, 189, 248, 0.22)',
@@ -184,7 +184,7 @@ test('all 5 stylesheets exist and enforce WCAG AA, safe no-JS visibility and red
   const contentCss = `${base}\n${sections}`;
   for (const m of contentCss.matchAll(/([^{}]+)\{[^}]*opacity\s*:\s*0(?!\.\d)\b[^}]*\}/g)) {
     const sel = m[1].trim();
-    const allowed = /js-gsap|rivet|wa-fab|tooltip|gate-|backdrop|hero__arc|canvas|::before|::after/i.test(sel);
+    const allowed = /js-gsap|rivet|wa-fab|tooltip|gate-|backdrop|hero__arc|canvas|is-dimmed|::before|::after/i.test(sel);
     assert.ok(allowed, `unsafe opacity: 0 on content selector without html.js-gsap guard: ${sel}`);
   }
 });
@@ -390,7 +390,7 @@ test('footer includes the BertyDev credit link to LinkedIn', () => {
   const doc = html();
   assert.match(
     doc,
-    /<footer class="site-footer">[\s\S]*?Desarrollado por\s*<a[^>]*href="https:\/\/www\.linkedin\.com\/in\/bertydev\/"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>BertyDev<\/a>[\s\S]*?<\/footer>/,
+    /<footer class="site-footer">[\s\S]*?Desarrollado por\s*<a[^>]*href="https:\/\/www\.linkedin\.com\/in\/bertydev\/"[^>]*target="_blank"[^>]*rel="noopener"[^>]*>BertyDev(?:<span class="sr-only">[^<]*<\/span>)?<\/a>[\s\S]*?<\/footer>/,
   );
 });
 
@@ -428,4 +428,60 @@ test('every local assets/ path referenced in index.html exists on disk (zero sta
 test('methodology section includes live MIG welding sparks canvas inside process-track', () => {
   const doc = html();
   assert.match(doc, /id="process-track"[\s\S]*?<canvas[^>]*id="process-sparks-canvas"[^>]*aria-hidden="true"/);
+});
+
+test('critique polish fixes: conversion CTAs, live WhatsApp preview, balanced tabs, a11y and clean markup', () => {
+  const doc = html();
+  const effects = read('assets/css/effects.css');
+  const navJs = read('assets/js/nav-drawer.js');
+  const galJs = read('assets/js/gallery-comparator.js');
+  const quoteJs = read('assets/js/finishes-quote.js');
+
+  // Zero inline style attributes in index.html
+  assert.doesNotMatch(doc, /\sstyle="[^"]*"/i, 'index.html should use CSS utility classes instead of inline styles');
+
+  // Desktop submit CTA stays high-contrast forge accent at rest
+  assert.match(effects, /\.btn--seal\s*\{[^}]*background:\s*var\(--accent-forge\)/);
+
+  // All 6 service cards carry actionable preselect CTAs
+  const serviceCtas = [...doc.matchAll(/data-preselect-service="[^"]+"/g)];
+  assert.equal(serviceCtas.length, 6, `expected 6 service CTAs, got ${serviceCtas.length}`);
+
+  // Comparator handle aria-valuetext + unclipped tags outside blueprint
+  assert.match(doc, /id="comparator-handle"[^>]*aria-valuetext=/);
+  assert.match(doc, /id="comparator-tag-left"/);
+  assert.match(doc, /id="comparator-tag-right"/);
+
+  // 4 balanced gallery tabs + live status region
+  const galleryTabs = [...doc.matchAll(/class="tab-btn[^"]*"[^>]*data-filter="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(galleryTabs, ['all', 'techos', 'cerramientos,portones', 'diseno']);
+  assert.match(doc, /id="gallery-status"[^>]*aria-live="polite"/);
+
+  // Process aside card present
+  assert.match(doc, /class="process-aside"/);
+
+  // Swatches group + aria-pressed + synced reset note + pick link
+  assert.match(doc, /id="finish-swatches"[^>]*role="group"/);
+  assert.equal((doc.match(/class="swatch-btn[^"]*"[^>]*aria-pressed="/g) ?? []).length, 4);
+  assert.match(doc, /id="finish-preview-note"/);
+  assert.match(doc, /id="quote-finish-pick"/);
+
+  // Quote form: 4 work-type chips, maxlength guards, live preview, copy & status
+  assert.equal((doc.match(/class="chip[^"]*"[^>]*data-type="/g) ?? []).length, 4);
+  assert.match(doc, /id="quote-measures"[^>]*maxlength="120"/);
+  assert.match(doc, /id="quote-zone"[^>]*maxlength="120"/);
+  assert.match(doc, /id="quote-notes"[^>]*maxlength="500"/);
+  assert.match(doc, /id="quote-preview-text"/);
+  assert.match(doc, /id="quote-copy"/);
+  assert.match(doc, /id="quote-status"[^>]*aria-live="polite"/);
+  assert.match(quoteJs, /swatch-chip--neutral/);
+
+  // Lightbox h2 heading, aria-live status, quote CTA, and complete modal inert landmarks
+  assert.match(doc, /<h2[^>]*id="lightbox-title"/);
+  assert.match(doc, /id="lightbox-status"[^>]*aria-live="polite"/);
+  assert.match(doc, /id="lightbox-quote"/);
+  assert.match(navJs, /getElementById\('wa-fab'\)/);
+  assert.match(navJs, /querySelector\('\.skip-link'\)/);
+  assert.match(galJs, /getElementById\('wa-fab'\)/);
+  assert.match(galJs, /querySelector\('\.skip-link'\)/);
 });
