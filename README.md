@@ -20,19 +20,19 @@ La suite valida:
 - Presupuesto JS gzipped (`< 80 KB`), contratos CSS/WCAG AA/reduced-motion, JSON-LD (`HomeAndConstructionBusiness` + `FAQPage`) y lógica pura del comparador, filtros, regla milimetrada y cotizador WhatsApp.
 
 ## Fotografías reales incluidas (`assets/img/obras/`)
-Todas las obras fueron curadas desde el perfil oficial `@herrerialomaverde` (se excluyó el Post 10 de 2020 por contener material dudoso y se recortó la chapa `1328` del portón):
+Las 9 obras fueron curadas desde el archivo real enviado por Julio y su perfil oficial `@herrerialomaverde`, priorizando pérgolas, cercos de pileta, parrillas, portones y cerramientos de obra:
 
 | Archivo | Obra | Categoría | Resolución WebP |
 |---|---|---|---|
-| `obra-01-techo-loma-verde.webp` | Estructura de Techo Exterior *(Destacada — Comparador)* | Techos y Estructuras | `1024×1024` + `480w` |
+| `obra-01-pergola-galeria-loma-verde.webp` | Pérgola de Galería con Policarbonato *(Destacada — Comparador)* | Pérgolas y Techos | `1024×1024` + `480w` |
+| `obra-09-pergola-cochera-country.webp` | Pérgola Cochera de Gran Escala | Pérgolas y Techos | `1024×1024` + `480w` |
+| `obra-07-cerco-pileta-escobar.webp` | Cerco Perimetral de Pileta | Cerramientos y Cercos | `1024×1024` + `480w` |
+| `obra-08-parrilla-quincho-hierro.webp` | Frente de Parrilla y Bajoparrilla | Diseño y Parrillas | `1024×1024` + `480w` |
 | `obra-02-porton-metal-desplegado.webp` | Portón Vehicular y Peatonal *(recortado sin `1328`)* | Portones | `1024×1024` + `480w` |
-| `obra-03-mesa-base-geometrica.webp` | Base Estructural para Mesa | Diseño y Artística | `1024×1024` + `480w` |
-| `obra-04-biblioteca-hierro-madera.webp` | Biblioteca a Medida Hierro y Madera | Diseño y Artística | `1024×1024` + `480w` |
-| `obra-05-galeria-obra-loma-verde.webp` | Cerramiento de Galería Exterior | Cerramientos | `1024×1024` + `480w` |
-| `obra-06-ventanal-hierro-repartido.webp` | Ventanal de Hierro Repartido | Cerramientos | `1024×1024` + `480w` |
-| `obra-07-puerta-vidrio-repartido.webp` | Puerta Interior con Vidrio Repartido | Cerramientos | `1024×1024` + `480w` |
-| `obra-08-vitral-hierro-artistico.webp` | Ventana Interior con Vitral | Diseño y Artística | `1024×1024` + `480w` |
-| `obra-09-techo-detalle-correas.webp` | Estructura y Correas de Techo | Techos y Estructuras | `1024×1024` + `480w` |
+| `obra-05-galeria-obra-loma-verde.webp` | Cerramiento de Galería Exterior | Cerramientos y Cercos | `1024×1024` + `480w` |
+| `obra-06-ventanal-hierro-repartido.webp` | Ventanal de Hierro Repartido | Cerramientos y Cercos | `1024×1024` + `480w` |
+| `obra-03-mesa-base-geometrica.webp` | Base Estructural para Mesa | Diseño y Parrillas | `1024×1024` + `480w` |
+| `obra-04-biblioteca-hierro-madera.webp` | Biblioteca a Medida Hierro y Madera | Diseño y Parrillas | `1024×1024` + `480w` |
 
 ## Checklist antes de publicar e indexar
 1. Confirmar con Julio el visto bueno final del diseño y las 9 fotos tomadas de `@herrerialomaverde`.

@@ -116,10 +116,10 @@ export function initGalleryComparator(ctx = {}) {
     });
   }
 
-  // 2. Featured work CTA pre-selects Techo / Pérgola in Quote form
+  // 2. Featured work CTA pre-selects Pérgola / Techo de Galería in Quote form
   if (compCta) {
     const onCtaClick = () => {
-      window.dispatchEvent(new CustomEvent('hlv:preselect-service', { detail: { type: 'Techo / Pérgola' } }));
+      window.dispatchEvent(new CustomEvent('hlv:preselect-service', { detail: { type: 'Pérgola / Techo de Galería' } }));
       document.getElementById('presupuesto')?.scrollIntoView({
         behavior: ctx.reducedMotion ? 'auto' : 'smooth',
       });

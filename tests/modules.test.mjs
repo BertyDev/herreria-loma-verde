@@ -6,6 +6,7 @@ import { createSparkParticles, stepSparkParticle, computeWeldCycle } from '../as
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
 import { buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
+import { createWeldSparks } from '../assets/js/process-weld.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
   assert.equal(shouldCloseDrawerOnWidth(390), false);
@@ -155,4 +156,19 @@ test('stepSparkParticle applies gravity and bounces off floorY with damped upwar
   assert.ok(p.vy < 0, 'vertical velocity must reflect upward on floor bounce');
   assert.ok(Math.abs(p.vy) < 5.3, 'bounce velocity must be damped');
   assert.equal(p.life, 19);
+});
+
+test('createWeldSparks spawns clamped vertical-seam MIG sparks with gravity and boost', () => {
+  const normal = createWeldSparks(12, { x: 22, y: 180 });
+  const boosted = createWeldSparks(99, { x: 22, y: 360 }, { boost: 1.2 });
+
+  assert.equal(normal.length, 12);
+  assert.equal(boosted.length, 30, 'count should clamp safely at 30');
+  for (const p of normal) {
+    assert.equal(p.x, 22);
+    assert.equal(p.y, 180);
+    assert.ok(Math.hypot(p.vx, p.vy) > 0);
+    assert.ok(p.gravity > 0);
+    assert.ok(p.life > 0 && p.maxLife === p.life);
+  }
 });

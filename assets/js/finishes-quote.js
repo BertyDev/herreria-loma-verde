@@ -51,7 +51,7 @@ export function initFinishesQuote(ctx = {}) {
   const fab = document.getElementById('wa-fab');
 
   const cleanups = [];
-  let selectedType = 'Portón / Automatización';
+  let selectedType = 'Pérgola / Techo de Galería';
   let selectedFinish = 'Negro Mate (Antióxido + Sintético)';
 
   // 1. Finishes Swatch -> Preview + Quote sync

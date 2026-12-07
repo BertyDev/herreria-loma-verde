@@ -622,12 +622,25 @@
 }
 
 /* 4. PROCESO — "La Línea Soldada" */
+#proceso {
+  overflow-x: clip;
+}
+
 .process-track {
   position: relative;
   display: grid;
   gap: 1.5rem;
   padding-left: clamp(2.5rem, 6vw, 4.25rem);
   max-width: 860px;
+}
+
+.process-canvas {
+  position: absolute;
+  inset: -28px -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 56px);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .process-svg {
@@ -639,6 +652,7 @@
   height: calc(100% - 24px);
   overflow: visible;
   pointer-events: none;
+  z-index: 2;
 }
 
 .weld-bg {
@@ -661,12 +675,25 @@
 
 .process-step {
   position: relative;
+  z-index: 1;
   padding: clamp(1.25rem, 2.5vw, 1.75rem);
   border: var(--stroke-hairline) solid var(--border-subtle);
   background: var(--bg-surface);
   display: grid;
   gap: 0.6rem;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Lengüeta metálica que une cada paso con el cordón vertical de soldadura */
+.process-step::before {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  left: calc(22px - clamp(2.5rem, 6vw, 4.25rem) - 1px);
+  width: calc(clamp(2.5rem, 6vw, 4.25rem) - 22px);
+  height: 2px;
+  background: var(--border-subtle);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .process-step__head {
@@ -695,10 +722,20 @@
   background: var(--bg-surface-elevated);
 }
 
+.process-step.is-active::before {
+  background: var(--accent-forge);
+  box-shadow: 0 0 8px var(--accent-forge-glow);
+}
+
 .process-step.is-active .process-step__num {
   color: var(--text-primary);
   border-color: var(--accent-forge);
   box-shadow: 0 0 12px var(--accent-forge-glow);
+}
+
+.process-step.is-welding {
+  border-left-color: rgba(56, 189, 248, 0.65);
+  box-shadow: -10px 0 28px -12px rgba(255, 90, 31, 0.42), -4px 0 16px -6px rgba(56, 189, 248, 0.34);
 }
 
 /* 5. RESPALDO (Troquelado en Frío) + OPINIONES + FAQ */

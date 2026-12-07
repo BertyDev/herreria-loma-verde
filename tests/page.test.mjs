@@ -45,15 +45,15 @@ const webpSize = (p) => {
 };
 
 const OBRAS = [
-  ['obra-01-techo-loma-verde', 1024],
+  ['obra-01-pergola-galeria-loma-verde', 1024],
   ['obra-02-porton-metal-desplegado', 1024],
   ['obra-03-mesa-base-geometrica', 1024],
   ['obra-04-biblioteca-hierro-madera', 1024],
   ['obra-05-galeria-obra-loma-verde', 1024],
   ['obra-06-ventanal-hierro-repartido', 1024],
-  ['obra-07-puerta-vidrio-repartido', 1024],
-  ['obra-08-vitral-hierro-artistico', 1024],
-  ['obra-09-techo-detalle-correas', 1024],
+  ['obra-07-cerco-pileta-escobar', 1024],
+  ['obra-08-parrilla-quincho-hierro', 1024],
+  ['obra-09-pergola-cochera-country', 1024],
 ];
 
 test('legacy kit and Wikimedia stock files are removed', () => {
@@ -256,6 +256,9 @@ test('verified Julio facts are present and forbidden claims or stock are complet
     'Muy buena herrería en Escobar. La mejor de la zona.',
     'Los Tilos 686',
     '03484-398634',
+    'Pérgolas y Techos de Galería',
+    'Cerco Perimetral de Pileta',
+    'Frente de Parrilla y Bajoparrilla',
     'Parrillas a Medida',
     'Soldaduras y Reparaciones',
     'Portones y Automatización',
@@ -276,8 +279,8 @@ test('nine real works, bespoke comparator blueprint SVG and four non-epoxy finis
   assert.match(doc, /id="comparator"/);
   assert.match(doc, /id="comparator-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
   assert.match(doc, /<svg[^>]*class="comparator__svg"[^>]*viewBox="0 0 1000 1000"/);
-  assert.match(doc, /src="assets\/img\/obras\/obra-01-techo-loma-verde\.webp"[^>]*loading="eager"/);
-  assert.doesNotMatch(doc, /obra-01-techo-loma-verde\.webp[^>]*fetchpriority="high"/);
+  assert.match(doc, /src="assets\/img\/obras\/obra-01-pergola-galeria-loma-verde\.webp"[^>]*loading="eager"/);
+  assert.doesNotMatch(doc, /obra-01-pergola-galeria-loma-verde\.webp[^>]*fetchpriority="high"/);
 
   const cards = [...doc.matchAll(/<button[^>]*class="work-card[^"]*"[^>]*>/g)];
   assert.equal(cards.length, 9, `expected 9 work cards, got ${cards.length}`);
@@ -402,4 +405,27 @@ test('hero includes optimized decorative welder WebP inside hero__frame with hig
     doc,
     /class="hero__frame"[\s\S]*?id="hero-welder"[^>]*>[\s\S]*?<img[^>]*src="assets\/img\/hero-welder\.webp"[^>]*loading="eager"[^>]*fetchpriority="high"/,
   );
+});
+
+test('every local assets/ path referenced in index.html exists on disk (zero stale 404s)', () => {
+  const doc = html();
+  const refs = new Set();
+  for (const m of doc.matchAll(/(?:src|href|data-full)="(assets\/[^"]+)"/g)) {
+    refs.add(m[1]);
+  }
+  for (const m of doc.matchAll(/srcset="([^"]+)"/g)) {
+    for (const part of m[1].split(',')) {
+      const p = part.trim().split(/\s+/)[0];
+      if (p.startsWith('assets/')) refs.add(p);
+    }
+  }
+  assert.ok(refs.size >= 25, `expected >= 25 local asset references, got ${refs.size}`);
+  for (const p of refs) {
+    assert.ok(exists(p), `broken local asset reference in index.html: ${p}`);
+  }
+});
+
+test('methodology section includes live MIG welding sparks canvas inside process-track', () => {
+  const doc = html();
+  assert.match(doc, /id="process-track"[\s\S]*?<canvas[^>]*id="process-sparks-canvas"[^>]*aria-hidden="true"/);
 });
