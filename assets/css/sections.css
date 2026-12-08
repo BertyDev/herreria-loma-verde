@@ -1482,6 +1482,13 @@ textarea.field__input {
   min-height: 1.1rem;
 }
 
+.quote-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
+}
+
 .contact-panel {
   border: var(--stroke-hairline) solid var(--border-subtle);
   background: var(--bg-surface);
