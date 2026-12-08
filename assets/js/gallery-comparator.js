@@ -163,6 +163,7 @@ export function initGalleryComparator(ctx = {}) {
         const el = slides[i];
         const isActive = i === activeIndex;
         el.classList.toggle('is-active', isActive);
+        el.hidden = !isActive;
         el.tabIndex = isActive ? 0 : -1;
         el.setAttribute('aria-hidden', String(!isActive));
         if (isActive) el.setAttribute('aria-label', `${item.title}. Abrir ficha ampliada`);

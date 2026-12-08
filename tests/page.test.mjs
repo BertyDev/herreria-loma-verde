@@ -214,9 +214,9 @@ test('head carries approved production domain metadata, canonical, fonts and val
   assert.match(doc, /<meta property="og:image:width" content="1200">/);
   assert.match(doc, /<meta property="og:image:height" content="630">/);
   assert.match(doc, /<meta name="twitter:image" content="https:\/\/herrerialomaverde\.com\.ar\/assets\/share\.jpg">/);
-  assert.match(doc, /Barlow\+Condensed:wght@700;800/);
-  assert.match(doc, /Inter:wght@400;500;600/);
-  assert.match(doc, /JetBrains\+Mono:wght@500/);
+  for (const font of ['barlow-condensed-700', 'barlow-condensed-800', 'inter-latin', 'jetbrains-mono-500']) {
+    assert.match(doc, new RegExp(`<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/${font}\\.woff2">`));
+  }
   for (const f of CSS_FILES) assert.ok(doc.includes(f), `missing stylesheet link ${f}`);
   assert.match(doc, /assets\/vendor\/gsap\.min\.js/);
   assert.match(doc, /assets\/vendor\/ScrollTrigger\.min\.js/);
@@ -284,7 +284,7 @@ test('nine real works, bespoke comparator blueprint SVG and four non-epoxy finis
   assert.match(doc, /id="comparator"/);
   assert.match(doc, /id="comparator-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
   assert.match(doc, /<svg[^>]*class="comparator__svg"[^>]*viewBox="0 0 1000 1000"/);
-  assert.match(doc, /src="assets\/img\/obras\/obra-01-pergola-galeria-loma-verde\.webp"[^>]*loading="eager"/);
+  assert.match(doc, /src="assets\/img\/obras\/obra-01-pergola-galeria-loma-verde\.webp"[^>]*loading="lazy"/);
   assert.doesNotMatch(doc, /obra-01-pergola-galeria-loma-verde\.webp[^>]*fetchpriority="high"/);
 
   const cards = [...doc.matchAll(/<button[^>]*class="work-card[^"]*"[^>]*>/g)];

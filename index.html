@@ -37,11 +37,10 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
-    rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-700.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-800.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/jetbrains-mono-500.woff2">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -141,7 +140,7 @@
   <header class="site-nav" id="site-nav">
     <div class="container site-nav__inner">
       <a class="brand" href="#inicio" aria-label="Herrería Loma Verde — Inicio">
-        <img class="brand__mark" src="assets/img/logo-monograma.png" alt="" width="34" height="34" decoding="async">
+        <img class="brand__mark" src="assets/img/logo-monograma-224.webp" srcset="assets/img/logo-monograma-64.webp 64w, assets/img/logo-monograma-224.webp 224w" sizes="34px" alt="" width="34" height="34" decoding="async">
         <span class="brand__name">Herrería Loma Verde</span>
       </a>
 
@@ -264,7 +263,7 @@
           </div>
 
           <div class="hero__welder" id="hero-welder" aria-hidden="true">
-            <img src="assets/img/hero-welder.webp" width="660" height="570" alt="" loading="eager" fetchpriority="high"
+            <img src="assets/img/hero-welder.webp" srcset="assets/img/hero-welder-320.webp 320w, assets/img/hero-welder.webp 660w" sizes="(max-width: 639px) 50vw, 360px" width="660" height="570" alt="" loading="eager" fetchpriority="high"
               decoding="async">
           </div>
         </div>
@@ -549,7 +548,7 @@
               srcset="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp 480w, assets/img/obras/obra-01-pergola-galeria-loma-verde.webp 1024w"
               sizes="(max-width: 959px) 100vw, 640px" width="1024" height="1024"
               alt="Pérgola de galería en caño estructural negro con cenefa perimetral y cubierta de policarbonato acanalado traslúcido en Escobar"
-              loading="eager" decoding="async">
+              loading="lazy" decoding="async">
 
             <!-- Plano Técnico SVG trazado 1:1 sobre obra-01-pergola-galeria-loma-verde.webp -->
             <div class="comparator__blueprint" aria-hidden="true">
@@ -715,7 +714,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
                     srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
                     loading="lazy" decoding="async">
                 </span>
@@ -733,7 +732,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
                     srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
                     decoding="async">
                 </span>
@@ -751,7 +750,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
                     srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
                     loading="lazy" decoding="async">
                 </span>
@@ -769,7 +768,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
                     srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
                     loading="lazy" decoding="async">
                 </span>
@@ -787,7 +786,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
                     srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
                     loading="lazy" decoding="async">
                 </span>
@@ -805,7 +804,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
                     srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
                     decoding="async">
                 </span>
@@ -823,7 +822,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
                     srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
                     decoding="async">
                 </span>
@@ -841,7 +840,7 @@
                 <span class="work-card__media">
                   <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
                     srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
-                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
                     alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
                     decoding="async">
                 </span>
@@ -877,42 +876,42 @@
           <div class="works-showcase__thumbs" role="group" aria-label="Índice de obras">
             <button class="works-showcase__thumb is-active" type="button" data-showcase-thumb="0"
               aria-label="Ver obra: Pérgola Cochera de Gran Escala" aria-current="true">
-              <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-09-pergola-cochera-country-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="1"
               aria-label="Ver obra: Cerco Perimetral de Pileta">
-              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="2"
               aria-label="Ver obra: Frente de Parrilla y Bajoparrilla">
-              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="3"
               aria-label="Ver obra: Portón Vehicular y Peatonal">
-              <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-02-porton-metal-desplegado-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="4"
               aria-label="Ver obra: Cerramiento de Galería Exterior">
-              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="5"
               aria-label="Ver obra: Ventanal de Hierro Repartido">
-              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="6"
               aria-label="Ver obra: Base Estructural para Mesa">
-              <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-03-mesa-base-geometrica-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
             <button class="works-showcase__thumb" type="button" data-showcase-thumb="7"
               aria-label="Ver obra: Biblioteca a Medida Hierro y Madera">
-              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp" alt="" width="480" height="480"
+              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-160.webp" alt="" width="160" height="160"
                 loading="lazy" decoding="async">
             </button>
           </div>
@@ -1333,8 +1332,8 @@
       </div>
       <div class="lightbox__body">
         <div class="lightbox__media">
-          <img id="lightbox-img" src="assets/img/obras/obra-01-pergola-galeria-loma-verde.webp"
-            alt="Obra seleccionada de Herrería Loma Verde" loading="lazy" decoding="async">
+          <img id="lightbox-img"
+            alt="Obra seleccionada de Herrería Loma Verde" width="1024" height="1024" loading="lazy" decoding="async">
         </div>
         <div class="lightbox__info">
           <div class="stack-md">
@@ -1394,7 +1393,7 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img class="footer__logo" src="assets/img/logo-monograma.png" alt="Herrería Loma Verde" width="112"
+          <img class="footer__logo" src="assets/img/logo-monograma-224.webp" srcset="assets/img/logo-monograma-64.webp 64w, assets/img/logo-monograma-224.webp 224w" sizes="112px" alt="Herrería Loma Verde" width="112"
             height="112" loading="lazy" decoding="async">
           <div class="stack-xs">
             <span class="t-h3">Herrería Loma Verde</span>
