@@ -381,18 +381,23 @@
 }
 
 .service-card__icon {
-  width: clamp(56px, 8vw, 76px);
-  height: 44px;
+  width: clamp(112px, 9vw, 140px);
+  height: auto;
+  aspect-ratio: 88 / 50;
   flex: none;
-  color: var(--text-muted);
-  opacity: 0.55;
-  transition: color 0.18s ease, opacity 0.18s ease;
+  padding: 0.3rem;
+  border: var(--stroke-hairline) solid var(--border-subtle);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  opacity: 0.9;
+  transition: color 0.18s ease, opacity 0.18s ease, border-color 0.18s ease;
 }
 
 .service-card:hover .service-card__icon,
 .service-card:focus-within .service-card__icon {
+  border-color: var(--border-blueprint);
   color: var(--accent-arc);
-  opacity: 0.95;
+  opacity: 1;
 }
 
 .service-card__code {
