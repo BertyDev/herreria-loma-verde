@@ -155,9 +155,13 @@ export function initGalleryComparator(ctx = {}) {
     const ctaBtn = document.getElementById('showcase-cta');
     let activeIndex = 0;
 
-    const render = (idx) => {
+    const infoEl = showcase.querySelector('.works-showcase__info');
+    let flight = null;
+
+    const render = (idx, { animate = true } = {}) => {
       activeIndex = nextIndex(idx, 0, slides.length);
       const item = items[activeIndex];
+      const origin = animate && thumbs[activeIndex] ? thumbs[activeIndex].getBoundingClientRect() : null;
 
       for (let i = 0; i < slides.length; i += 1) {
         const el = slides[i];
@@ -184,6 +188,50 @@ export function initGalleryComparator(ctx = {}) {
       if (descEl) descEl.textContent = item.alt;
       if (counterEl) counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
       if (statusEl) statusEl.textContent = `Obra ${activeIndex + 1} de ${slides.length}: ${item.title}`;
+
+      // Continuidad índice -> obra: la card activa viaja desde su miniatura.
+      if (!origin) return;
+      const activeEl = slides[activeIndex];
+      if (!activeEl.animate) return;
+      flight?.cancel();
+      const to = activeEl.getBoundingClientRect();
+      if (!to.width) return;
+      if (ctx.reducedMotion) {
+        flight = activeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120 });
+      } else {
+        const scale = origin.width / to.width;
+        const dx = origin.left + origin.width / 2 - (to.left + to.width / 2);
+        const dy = origin.top + origin.height / 2 - (to.top + to.height / 2);
+        flight = activeEl.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: 0 },
+            { transform: 'none', opacity: 1 }
+          ],
+          { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
+        );
+        infoEl?.animate(
+          [{ opacity: 0.4, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+        );
+      }
+      // La foto viaja con la card: no se arranca hasta que la imagen está decodificada.
+      flight.pause();
+      const mine = flight;
+      const go = () => {
+        if (flight === mine && mine.playState === 'paused') mine.play();
+      };
+      const img = activeEl.querySelector('img');
+      const ready = img && img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+      const timer = setTimeout(go, 1200);
+      ready.then(() => {
+        clearTimeout(timer);
+        go();
+      });
+      // Precalienta la próxima obra para que el próximo vuelo no espere la imagen.
+      setTimeout(() => {
+        const nextImg = slides[nextIndex(activeIndex, 1, slides.length)]?.querySelector('img');
+        if (nextImg?.decode) nextImg.decode().catch(() => {});
+      }, 700);
     };
 
     const onPrev = () => render(nextIndex(activeIndex, -1, slides.length));
@@ -192,7 +240,9 @@ export function initGalleryComparator(ctx = {}) {
     const onThumbClick = (e) => {
       const btn = e.target.closest('[data-showcase-thumb]');
       if (!btn) return;
-      render(Number(btn.dataset.showcaseThumb));
+      const idx = Number(btn.dataset.showcaseThumb);
+      if (idx === activeIndex) return;
+      render(idx);
     };
 
     const onShowcaseKeyDown = (e) => {
@@ -237,7 +287,7 @@ export function initGalleryComparator(ctx = {}) {
     };
 
     showcase.classList.add('is-ready');
-    render(0);
+    render(0, { animate: false });
 
     prevBtn?.addEventListener('click', onPrev);
     nextBtn?.addEventListener('click', onNext);
