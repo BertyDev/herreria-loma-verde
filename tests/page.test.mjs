@@ -138,7 +138,7 @@ test('design tokens match Spec §3 verbatim', () => {
     '--bg-canvas: #0D0F12',
     '--bg-surface: #151920',
     '--bg-surface-elevated: #1D222B',
-    '--bg-blueprint-grid: rgba(148, 163, 184, 0.1)',
+    '--bg-blueprint-grid: rgba(148, 163, 184, 0.06)',
     '--border-subtle: #262C36',
     '--border-strong: #3B4454',
     '--border-blueprint: rgba(56, 189, 248, 0.22)',
