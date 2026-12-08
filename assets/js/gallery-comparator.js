@@ -174,6 +174,7 @@ export function initGalleryComparator(ctx = {}) {
       visibleItems = filterWorks(category, items);
       const visibleSet = new Set(visibleItems.map((x) => x.el));
       for (const it of items) it.el.hidden = !visibleSet.has(it.el);
+      grid.dataset.activeFilter = category;
 
       if (galleryStatus) {
         const label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();

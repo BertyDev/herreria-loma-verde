@@ -57,6 +57,7 @@ body.is-locked {
   text-transform: uppercase;
   line-height: 1;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .site-nav__links {
@@ -103,13 +104,17 @@ body.is-locked {
 }
 
 .site-nav__right {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 1rem;
 }
 
+.site-nav__cta {
+  display: none;
+}
+
 .zone-pill {
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.45rem;
   padding: 0.35rem 0.65rem;
@@ -142,15 +147,30 @@ body.is-locked {
   color: var(--text-primary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 820px) {
+  .site-nav__cta {
+    display: inline-flex;
+  }
+}
 
-  .site-nav__links,
-  .site-nav__right {
+@media (min-width: 1024px) {
+  .site-nav__links {
     display: flex;
+    gap: 1.25rem;
   }
 
   .nav-toggle {
     display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .site-nav__links {
+    gap: 1.75rem;
+  }
+
+  .zone-pill {
+    display: inline-flex;
   }
 }
 
@@ -526,6 +546,13 @@ body.is-locked {
 @media (min-width: 1280px) {
   .wa-fab {
     right: 56px;
+  }
+}
+
+/* En mobile y tablet el CTA principal ya vive en la barra o en el drawer. */
+@media (max-width: 1023px) {
+  .wa-fab {
+    display: none;
   }
 }
 

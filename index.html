@@ -155,15 +155,14 @@
 
       <div class="site-nav__right">
         <span class="zone-pill"><span class="zone-pill__dot" aria-hidden="true"></span>Escobar · Zona Norte</span>
-        <a class="btn btn--forge btn--sm" href="#presupuesto">Presupuestar</a>
+        <a class="btn btn--forge btn--sm site-nav__cta" href="#presupuesto">Pedir presupuesto</a>
+        <button class="nav-toggle fx-thermal" id="nav-toggle" type="button" aria-expanded="false"
+          aria-controls="mobile-gate" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+        </button>
       </div>
-
-      <button class="nav-toggle fx-thermal" id="nav-toggle" type="button" aria-expanded="false"
-        aria-controls="mobile-gate" aria-label="Abrir menú de navegación">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -204,7 +203,7 @@
         <span class="t-spec">ESCOBAR · LUN–VIE 7–19 · VISITA SIN CARGO 20 KM</span>
         <a class="btn btn--forge"
           href="https://wa.me/5493484368634?text=Hola%20Julio%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa."
-          target="_blank" rel="noopener">Pedir presupuesto por WhatsApp<span class="sr-only"> (se abre en nueva
+          target="_blank" rel="noopener">Pedir presupuesto<span class="sr-only"> (se abre en nueva
             pestaña)</span></a>
       </div>
     </div>
@@ -258,7 +257,7 @@
                   <path
                     d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.29.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
                 </svg>
-                Pedir presupuesto por WhatsApp
+                Pedir presupuesto
               </a>
               <a class="btn btn--ghost fx-thermal" href="#obras">Ver obras terminadas</a>
             </div>
@@ -301,8 +300,14 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-01</span>
-                  <span class="t-cota" aria-hidden="true">PÉRGOLAS</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-01</span>
+                    <span class="t-cota" aria-hidden="true">PÉRGOLAS</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M10 38V16M66 38V16M10 16h56M10 24h56M10 32h56M10 38h56M18 16V9M28 16V6M38 16V9M48 16V6M58 16V9"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Pérgolas y Techos de Galería</h3>
                 <p class="t-body">Pérgolas modernas en caño estructural negro, cocheras y techos de galería con
@@ -323,8 +328,16 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-02</span>
-                  <span class="t-cota" aria-hidden="true">ACCESO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-02</span>
+                    <span class="t-cota" aria-hidden="true">ACCESO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M6 36h64M10 36V14h38v22M48 36V20h18v16M10 21h38M10 28h38M48 27h18M48 32h18"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                    <circle cx="18" cy="35" r="2.5" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="57" cy="35" r="2.5" stroke="currentColor" stroke-width="1.5" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Portones y Automatización</h3>
                 <p class="t-body">Corredizos, levadizos y batientes. Estructuras reforzadas con automatización completa,
@@ -344,8 +357,14 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-03</span>
-                  <span class="t-cota" aria-hidden="true">PERÍMETRO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-03</span>
+                    <span class="t-cota" aria-hidden="true">PERÍMETRO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M8 38V16M68 38V16M8 16h60M8 24h60M8 32h60M8 38h60M18 16v22M28 16v22M38 16v22M48 16v22M58 16v22"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Rejas, Cercos de Pileta y Cerramientos</h3>
                 <p class="t-body">Cercos perimetrales de pileta, cerramientos de galerías en hierro repartido (paños
@@ -365,8 +384,14 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-04</span>
-                  <span class="t-cota" aria-hidden="true">DISEÑO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-04</span>
+                    <span class="t-cota" aria-hidden="true">DISEÑO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M8 18h60M16 18l10 20M60 18L50 38M10 38h12M54 38h12M22 26h32M22 26v6M54 26v6"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Herrería de Diseño y Artística</h3>
                 <p class="t-body">Mobiliario industrial combinado con madera maciza y vidrio, mesas, bibliotecas
@@ -387,8 +412,14 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-05</span>
-                  <span class="t-cota" aria-hidden="true">QUINCHO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-05</span>
+                    <span class="t-cota" aria-hidden="true">QUINCHO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M10 14h56v20H10zM18 14v20M26 14v20M34 14v20M42 14v20M50 14v20M58 14v20M10 34h56M20 34v6M56 34v6M16 38h8M52 38h8"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Parrillas a Medida</h3>
                 <p class="t-body">Frentes guillotina, puertas bajoparrilla, herrajes, guías y fogoneros en hierro negro
@@ -408,8 +439,14 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-06</span>
-                  <span class="t-cota" aria-hidden="true">MANTENIMIENTO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-06</span>
+                    <span class="t-cota" aria-hidden="true">MANTENIMIENTO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 76 44" fill="none" aria-hidden="true" focusable="false">
+                    <path d="M8 30l20-14 10 10-20 14zM38 26l30 8M30 20l8-10M44 18l6-8M36 8l2-4M48 28l2-4M12 36l8-2"
+                      stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+                  </svg>
                 </div>
                 <h3 class="t-h3">Soldaduras y Reparaciones</h3>
                 <p class="t-body">Refuerzos estructurales, arreglos en obra, cambio de herrajes y mantenimiento con
@@ -616,14 +653,15 @@
         <p class="sr-only" id="gallery-status" aria-live="polite"></p>
 
         <!-- GRILLA DE 9 OBRAS REALES (SIN REPETIR OBRA-01 INMEDIATAMENTE BAJO EL COMPARADOR) -->
-        <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-label="Galería de obras realizadas">
+        <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-label="Galería de obras realizadas"
+          data-active-filter="all">
           <button class="work-card fx-thermal" type="button" data-category="techos"
             data-service="Pérgola / Techo de Galería" data-full="assets/img/obras/obra-09-pergola-cochera-country.webp"
             data-title="Pérgola Cochera de Gran Escala" data-meta="RETICULADO MIG • POLICARBONATO • BARRIO CERRADO">
             <span class="work-card__media">
               <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
                 srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
                 loading="lazy" decoding="async">
             </span>
@@ -639,7 +677,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
                 srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
                 decoding="async">
             </span>
@@ -655,7 +693,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
                 srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
                 loading="lazy" decoding="async">
             </span>
@@ -672,7 +710,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
                 srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
                 loading="lazy" decoding="async">
             </span>
@@ -689,7 +727,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
                 srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
                 loading="lazy" decoding="async">
             </span>
@@ -706,7 +744,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
                 srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
                 decoding="async">
             </span>
@@ -722,7 +760,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
                 srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
                 decoding="async">
             </span>
@@ -740,7 +778,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
                 srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
                 alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
                 decoding="async">
             </span>
@@ -757,7 +795,7 @@
             <span class="work-card__media">
               <img src="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp"
                 srcset="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp 480w, assets/img/obras/obra-01-pergola-galeria-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
+                sizes="(max-width: 639px) 100vw, 33vw" width="480" height="480"
                 alt="Pérgola de galería en caño estructural negro con cenefa perimetral y policarbonato traslúcido en Escobar"
                 loading="lazy" decoding="async">
             </span>
@@ -1107,7 +1145,7 @@
                   <path
                     d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.29.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
                 </svg>
-                ENVIAR CONSULTA POR WHATSAPP
+                Pedir presupuesto
               </button>
               <button class="btn btn--ghost fx-thermal" id="quote-copy" type="button">Copiar mensaje</button>
             </div>
