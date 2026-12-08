@@ -37,11 +37,10 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
-    rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-700.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/barlow-condensed-800.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/inter-latin.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/jetbrains-mono-500.woff2">
 
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
@@ -141,7 +140,7 @@
   <header class="site-nav" id="site-nav">
     <div class="container site-nav__inner">
       <a class="brand" href="#inicio" aria-label="Herrería Loma Verde — Inicio">
-        <img class="brand__mark" src="assets/img/logo-monograma.png" alt="" width="34" height="34" decoding="async">
+        <img class="brand__mark" src="assets/img/logo-monograma-224.webp" srcset="assets/img/logo-monograma-64.webp 64w, assets/img/logo-monograma-224.webp 224w" sizes="34px" alt="" width="34" height="34" decoding="async">
         <span class="brand__name">Herrería Loma Verde</span>
       </a>
 
@@ -155,15 +154,14 @@
 
       <div class="site-nav__right">
         <span class="zone-pill"><span class="zone-pill__dot" aria-hidden="true"></span>Escobar · Zona Norte</span>
-        <a class="btn btn--forge btn--sm" href="#presupuesto">Presupuestar</a>
+        <a class="btn btn--forge btn--sm site-nav__cta" href="#presupuesto">Pedir presupuesto</a>
+        <button class="nav-toggle fx-thermal" id="nav-toggle" type="button" aria-expanded="false"
+          aria-controls="mobile-gate" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
+          </svg>
+        </button>
       </div>
-
-      <button class="nav-toggle fx-thermal" id="nav-toggle" type="button" aria-expanded="false"
-        aria-controls="mobile-gate" aria-label="Abrir menú de navegación">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" />
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -204,7 +202,7 @@
         <span class="t-spec">ESCOBAR · LUN–VIE 7–19 · VISITA SIN CARGO 20 KM</span>
         <a class="btn btn--forge"
           href="https://wa.me/5493484368634?text=Hola%20Julio%2C%20quiero%20pedir%20un%20presupuesto%20para%20un%20trabajo%20de%20herrer%C3%ADa."
-          target="_blank" rel="noopener">Pedir presupuesto por WhatsApp<span class="sr-only"> (se abre en nueva
+          target="_blank" rel="noopener">Pedir presupuesto<span class="sr-only"> (se abre en nueva
             pestaña)</span></a>
       </div>
     </div>
@@ -258,14 +256,14 @@
                   <path
                     d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.29.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
                 </svg>
-                Pedir presupuesto por WhatsApp
+                Pedir presupuesto
               </a>
               <a class="btn btn--ghost fx-thermal" href="#obras">Ver obras terminadas</a>
             </div>
           </div>
 
           <div class="hero__welder" id="hero-welder" aria-hidden="true">
-            <img src="assets/img/hero-welder.webp" width="660" height="570" alt="" loading="eager" fetchpriority="high"
+            <img src="assets/img/hero-welder.webp" srcset="assets/img/hero-welder-320.webp 320w, assets/img/hero-welder.webp 660w" sizes="(max-width: 639px) 50vw, 360px" width="660" height="570" alt="" loading="eager" fetchpriority="high"
               decoding="async">
           </div>
         </div>
@@ -301,8 +299,23 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-01</span>
-                  <span class="t-cota" aria-hidden="true">PÉRGOLAS</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-01</span>
+                    <span class="t-cota" aria-hidden="true">PÉRGOLAS</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M11 25 63 25 75 14 23 14Z" fill="currentColor" fill-opacity=".07" />
+                      <path d="M11 25h52M23 14h52M11 25l12-11M63 25l12-11" />
+                      <path d="M18 25 30 14M27 25 39 14M36 25 48 14M45 25 57 14M54 25 66 14" opacity=".5"
+                        stroke-width="1.4" />
+                      <path d="M15 25v21M59 25v21M27 14v24M71 14v24" />
+                      <path d="M11 46h8M55 46h8M23 38h8M67 38h8" opacity=".55" stroke-width="1.4" />
+                      <path d="M33 34h20M36 34v10M50 34v10" opacity=".5" stroke-width="1.4" />
+                      <path d="M11 25h52" stroke="var(--accent-forge)" stroke-width="2.4" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Pérgolas y Techos de Galería</h3>
                 <p class="t-body">Pérgolas modernas en caño estructural negro, cocheras y techos de galería con
@@ -312,7 +325,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">CAÑO ESTRUCTURAL • POLICARBONATO / CHAPA</p>
                 <button class="service-card__cta" type="button"
-                  data-preselect-service="Pérgola / Techo de Galería">Cotizar este rubro →</button>
+                  data-preselect-service="Pérgola / Techo de Galería">Cotizar este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
 
@@ -323,8 +336,28 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-02</span>
-                  <span class="t-cota" aria-hidden="true">ACCESO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-02</span>
+                    <span class="t-cota" aria-hidden="true">ACCESO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M10 12v34h6V12z" fill="currentColor" fill-opacity=".07" />
+                      <path d="M22 15h44v31H22z" fill="currentColor" fill-opacity=".06" />
+                      <path d="M22 21h44M22 40h44M30 15v31M38 15v31M46 15v31M54 15v31M62 15v31" opacity=".55"
+                        stroke-width="1.5" />
+                      <path d="M22 40 66 21" opacity=".7" stroke-width="1.4" />
+                      <path d="M16 46h58" stroke-width="2.2" />
+                      <circle cx="24" cy="45" r="2.2" />
+                      <circle cx="64" cy="45" r="2.2" />
+                      <path d="M70 16v18" opacity=".5" stroke-width="1.4" />
+                      <path d="M67 31h12v10H67z" fill="currentColor" fill-opacity=".06" />
+                      <circle cx="73" cy="36" r="2" />
+                      <path d="M47 8h17m-5-4 5 4-5 4" stroke="var(--accent-forge)" stroke-width="2.2" />
+                      <circle cx="73" cy="36" r="1" fill="var(--accent-forge)" stroke="none" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Portones y Automatización</h3>
                 <p class="t-body">Corredizos, levadizos y batientes. Estructuras reforzadas con automatización completa,
@@ -333,7 +366,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">CAÑO ESTRUCTURAL • AUTOMATIZACIÓN</p>
                 <button class="service-card__cta" type="button"
-                  data-preselect-service="Portón / Cerco / Cerramiento">Cotizar este rubro →</button>
+                  data-preselect-service="Portón / Cerco / Cerramiento">Cotizar este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
 
@@ -344,8 +377,23 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-03</span>
-                  <span class="t-cota" aria-hidden="true">PERÍMETRO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-03</span>
+                    <span class="t-cota" aria-hidden="true">PERÍMETRO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M12 37 56 37 72 27 28 27Z" fill="var(--accent-arc)" fill-opacity=".12" />
+                      <path d="M12 37 56 37 72 27 28 27Z" />
+                      <path d="M20 34c3-1.5 5 1.5 8 0s5 1.5 8 0M40 34c3-1.5 5 1.5 8 0s5 1.5 8 0"
+                        stroke="var(--accent-arc)" opacity=".6" stroke-width="1.4" />
+                      <path d="M8 17h50M8 37h50M8 17v20M58 17v20M18 17v20M28 17v20M38 17v20M48 17v20" />
+                      <path d="M38 19 48 35" opacity=".5" stroke-width="1.4" />
+                      <path d="M6 17h4M56 17h4" stroke-width="2.4" />
+                      <circle cx="43" cy="27" r="1.5" stroke="var(--accent-forge)" stroke-width="1.6" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Rejas, Cercos de Pileta y Cerramientos</h3>
                 <p class="t-body">Cercos perimetrales de pileta, cerramientos de galerías en hierro repartido (paños
@@ -354,7 +402,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">CERCOS DE PILETA • HIERRO REPARTIDO</p>
                 <button class="service-card__cta" type="button"
-                  data-preselect-service="Portón / Cerco / Cerramiento">Cotizar este rubro →</button>
+                  data-preselect-service="Portón / Cerco / Cerramiento">Cotizar este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
 
@@ -365,8 +413,23 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-04</span>
-                  <span class="t-cota" aria-hidden="true">DISEÑO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-04</span>
+                    <span class="t-cota" aria-hidden="true">DISEÑO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M16 22 44 14 76 22 48 30Z" fill="currentColor" fill-opacity=".07" />
+                      <path d="M16 22 48 30 76 22M16 25 48 33 76 25M16 22v3M76 22v3M48 30v3" />
+                      <path d="M23 27v18M69 27v18M29 22v17M63 22v17" opacity=".8" />
+                      <path d="M23 38h46" opacity=".4" stroke-width="1.4" />
+                      <path d="M56 17v-4c0-2 2-3 4-3s4 1 4 3v4" stroke-width="1.4" />
+                      <path d="M61 10c-1-3 0-5 3-6" stroke-width="1.2" opacity=".7" />
+                      <path d="M16 22 48 30 76 22" stroke="var(--accent-forge)" stroke-width="2.2" />
+                      <path d="M12 46h64M14 44v4M74 44v4" opacity=".28" stroke-width="1" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Herrería de Diseño y Artística</h3>
                 <p class="t-body">Mobiliario industrial combinado con madera maciza y vidrio, mesas, bibliotecas
@@ -376,7 +439,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">SINTÉTICO / POLIURETANO • A&nbsp;MEDIDA</p>
                 <button class="service-card__cta" type="button"
-                  data-preselect-service="Diseño / Escalera / Reparación">Cotizar este rubro →</button>
+                  data-preselect-service="Diseño / Escalera / Reparación">Cotizar este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
 
@@ -387,8 +450,25 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-05</span>
-                  <span class="t-cota" aria-hidden="true">QUINCHO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-05</span>
+                    <span class="t-cota" aria-hidden="true">QUINCHO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M16 26 20 15h48l4 11" fill="currentColor" fill-opacity=".05" />
+                      <path d="M58 15V9h6v6" />
+                      <path d="M18 26h52v14H18z" fill="currentColor" fill-opacity=".06" />
+                      <path d="M26 28v10M34 28v10M42 28v10M50 28v10M58 28v10M66 28v10" opacity=".5"
+                        stroke-width="1.3" />
+                      <path d="M22 40 18 46M66 40 70 46M18 46h8M62 46h8M30 43h28" opacity=".7" />
+                      <path d="M36 33h16" stroke="var(--accent-forge)" stroke-width="2" />
+                      <path d="M24 37h4M36 37h4M48 37h4M60 37h4" stroke="var(--accent-forge)" stroke-width="1.6"
+                        opacity=".8" />
+                      <path d="M70 31h8v4h-8" opacity=".5" stroke-width="1.4" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Parrillas a Medida</h3>
                 <p class="t-body">Frentes guillotina, puertas bajoparrilla, herrajes, guías y fogoneros en hierro negro
@@ -397,7 +477,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">FRENTE GUILLOTINA • ACERO INOXIDABLE</p>
                 <button class="service-card__cta" type="button" data-preselect-service="Parrilla / Bajoparrilla">Cotizar
-                  este rubro →</button>
+                  este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
 
@@ -408,8 +488,27 @@
               <span class="rivet rivet--br" aria-hidden="true"></span>
               <div>
                 <div class="service-card__top">
-                  <span class="service-card__code">MOD-06</span>
-                  <span class="t-cota" aria-hidden="true">MANTENIMIENTO</span>
+                  <div class="service-card__tag">
+                    <span class="service-card__code">MOD-06</span>
+                    <span class="t-cota" aria-hidden="true">MANTENIMIENTO</span>
+                  </div>
+                  <svg class="service-card__icon" viewBox="0 0 88 50" fill="none" aria-hidden="true" focusable="false">
+                    <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 46h80" opacity=".28" stroke-width="1" />
+                      <path d="M12 40 40 34 54 42 26 48Z" fill="currentColor" fill-opacity=".07" />
+                      <path d="M40 34 76 40 62 48 40 42Z" fill="currentColor" fill-opacity=".05" />
+                      <path d="M12 40 40 34 54 42 26 48Z" />
+                      <path d="M40 34 76 40 62 48 40 42Z" />
+                      <path d="M30 42c3-2 5 2 8 0s5 2 8 0 5 2 8 0" stroke="var(--accent-forge)" stroke-width="2" />
+                      <path d="M66 7 77 5 80 14 69 16Z" fill="currentColor" fill-opacity=".07" />
+                      <path d="M69 16 54 30" stroke-width="2.2" />
+                      <path d="M54 30 50 34" stroke-width="3" />
+                      <path d="M72 16c4 4 5 8 3 12" opacity=".45" stroke-width="1.3" />
+                      <path d="M48 34l-4-4M52 32l2-6M44 38l-6-1M48 30l-2-5" stroke="var(--accent-forge)"
+                        stroke-width="1.7" />
+                      <circle cx="50" cy="34" r="2" fill="var(--accent-forge)" stroke="none" />
+                    </g>
+                  </svg>
                 </div>
                 <h3 class="t-h3">Soldaduras y Reparaciones</h3>
                 <p class="t-body">Refuerzos estructurales, arreglos en obra, cambio de herrajes y mantenimiento con
@@ -418,7 +517,7 @@
               <div class="service-card__foot">
                 <p class="service-card__spec">MIG / ELECTRODO • EN OBRA O TALLER</p>
                 <button class="service-card__cta" type="button"
-                  data-preselect-service="Diseño / Escalera / Reparación">Cotizar este rubro →</button>
+                  data-preselect-service="Diseño / Escalera / Reparación">Cotizar este rubro <svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               </div>
             </article>
           </div>
@@ -449,7 +548,7 @@
               srcset="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp 480w, assets/img/obras/obra-01-pergola-galeria-loma-verde.webp 1024w"
               sizes="(max-width: 959px) 100vw, 640px" width="1024" height="1024"
               alt="Pérgola de galería en caño estructural negro con cenefa perimetral y cubierta de policarbonato acanalado traslúcido en Escobar"
-              loading="eager" decoding="async">
+              loading="lazy" decoding="async">
 
             <!-- Plano Técnico SVG trazado 1:1 sobre obra-01-pergola-galeria-loma-verde.webp -->
             <div class="comparator__blueprint" aria-hidden="true">
@@ -602,171 +701,222 @@
           </div>
         </div>
 
-        <!-- FILTROS DE GALERÍA (4 TABS BALANCEADAS CON CONTEOS) -->
-        <div class="gallery-tabs" id="gallery-tabs" role="tablist" aria-label="Filtrar obras por rubro">
-          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="gallery-grid"
-            tabindex="0" data-filter="all">Todos (9)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="techos">Pérgolas y Techos (2)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="cerramientos,portones">Cerramientos y Portones (4)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="diseno">Parrillas y Diseño (3)</button>
+        <!-- SHOWCASE MANUAL DE OBRAS: 8 OBRAS ÚNICAS + OBRA-01 EN EL COMPARADOR -->
+        <div class="works-showcase" id="works-showcase" role="region" aria-roledescription="carrusel"
+          aria-label="Trabajos terminados y colocados">
+          <div class="works-showcase__stage">
+            <div class="works-showcase__track" id="works-track">
+              <button class="work-card fx-thermal" type="button" data-category="techos"
+                data-service="Pérgola / Techo de Galería"
+                data-full="assets/img/obras/obra-09-pergola-cochera-country.webp"
+                data-title="Pérgola Cochera de Gran Escala"
+                data-meta="RETICULADO MIG • POLICARBONATO • BARRIO CERRADO">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
+                    srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Pérgola Cochera de Gran Escala</span>
+                  <span class="t-spec">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-07-cerco-pileta-escobar.webp"
+                data-title="Cerco Perimetral de Pileta"
+                data-meta="SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
+                    srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Cerco Perimetral de Pileta</span>
+                  <span class="t-spec">SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Parrilla / Bajoparrilla"
+                data-full="assets/img/obras/obra-08-parrilla-quincho-hierro.webp"
+                data-title="Frente de Parrilla y Bajoparrilla"
+                data-meta="TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
+                    srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Frente de Parrilla y Bajoparrilla</span>
+                  <span class="t-spec">TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="portones"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-02-porton-metal-desplegado.webp"
+                data-title="Portón Vehicular y Peatonal"
+                data-meta="CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
+                    srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Portón Vehicular y Peatonal</span>
+                  <span class="t-spec">CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-05-galeria-obra-loma-verde.webp"
+                data-title="Cerramiento de Galería Exterior"
+                data-meta="HIERRO REPARTIDO • VIDRIO • LOMA VERDE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
+                    srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Cerramiento de Galería Exterior</span>
+                  <span class="t-spec">HIERRO REPARTIDO • VIDRIO • LOMA VERDE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-06-ventanal-hierro-repartido.webp"
+                data-title="Ventanal de Hierro Repartido"
+                data-meta="PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
+                    srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Ventanal de Hierro Repartido</span>
+                  <span class="t-spec">PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Diseño / Escalera / Reparación"
+                data-full="assets/img/obras/obra-03-mesa-base-geometrica.webp"
+                data-title="Base Estructural para Mesa"
+                data-meta="CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
+                    srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Base Estructural para Mesa</span>
+                  <span class="t-spec">CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Diseño / Escalera / Reparación"
+                data-full="assets/img/obras/obra-04-biblioteca-hierro-madera.webp"
+                data-title="Biblioteca a Medida Hierro y Madera"
+                data-meta="ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
+                    srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 55vw, 45vw" width="480" height="480"
+                    alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Biblioteca a Medida Hierro y Madera</span>
+                  <span class="t-spec">ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="works-showcase__panel">
+            <div class="works-showcase__info">
+              <p class="eyebrow" id="showcase-service">Pérgola / Techo de Galería</p>
+              <h3 class="t-h3" id="showcase-title">Pérgola Cochera de Gran Escala</h3>
+              <p class="t-spec" id="showcase-meta">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</p>
+              <p class="t-body works-showcase__desc" id="showcase-desc">Pérgola cochera de gran escala en hierro
+                negro estructural y policarbonato traslúcido en barrio cerrado.</p>
+            </div>
+            <div class="works-showcase__actions">
+              <div class="works-showcase__controls">
+                <button class="works-showcase__arrow" id="showcase-prev" type="button" aria-label="Obra anterior"
+                  aria-controls="works-track"><svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="t-spec" id="showcase-counter">01 / 08</span>
+                <button class="works-showcase__arrow" id="showcase-next" type="button" aria-label="Obra siguiente"
+                  aria-controls="works-track"><svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
+              <button class="btn btn--forge" id="showcase-cta" type="button">Pedir presupuesto</button>
+              <p class="sr-only" id="showcase-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="works-showcase__thumbs" role="group" aria-label="Índice de obras">
+            <button class="works-showcase__thumb is-active" type="button" data-showcase-thumb="0"
+              aria-label="Ver obra: Pérgola Cochera de Gran Escala" aria-current="true">
+              <img src="assets/img/obras/obra-09-pergola-cochera-country-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="1"
+              aria-label="Ver obra: Cerco Perimetral de Pileta">
+              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="2"
+              aria-label="Ver obra: Frente de Parrilla y Bajoparrilla">
+              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="3"
+              aria-label="Ver obra: Portón Vehicular y Peatonal">
+              <img src="assets/img/obras/obra-02-porton-metal-desplegado-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="4"
+              aria-label="Ver obra: Cerramiento de Galería Exterior">
+              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="5"
+              aria-label="Ver obra: Ventanal de Hierro Repartido">
+              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="6"
+              aria-label="Ver obra: Base Estructural para Mesa">
+              <img src="assets/img/obras/obra-03-mesa-base-geometrica-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="7"
+              aria-label="Ver obra: Biblioteca a Medida Hierro y Madera">
+              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-160.webp" alt="" width="160" height="160"
+                loading="lazy" decoding="async">
+            </button>
+          </div>
         </div>
-        <p class="sr-only" id="gallery-status" aria-live="polite"></p>
 
-        <!-- GRILLA DE 9 OBRAS REALES (SIN REPETIR OBRA-01 INMEDIATAMENTE BAJO EL COMPARADOR) -->
-        <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-label="Galería de obras realizadas">
-          <button class="work-card fx-thermal" type="button" data-category="techos"
-            data-service="Pérgola / Techo de Galería" data-full="assets/img/obras/obra-09-pergola-cochera-country.webp"
-            data-title="Pérgola Cochera de Gran Escala" data-meta="RETICULADO MIG • POLICARBONATO • BARRIO CERRADO">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
-                srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Pérgola Cochera de Gran Escala</span>
-              <span class="t-spec">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento" data-full="assets/img/obras/obra-07-cerco-pileta-escobar.webp"
-            data-title="Cerco Perimetral de Pileta" data-meta="SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
-                srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Cerco Perimetral de Pileta</span>
-              <span class="t-spec">SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Parrilla / Bajoparrilla" data-full="assets/img/obras/obra-08-parrilla-quincho-hierro.webp"
-            data-title="Frente de Parrilla y Bajoparrilla" data-meta="TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
-                srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Frente de Parrilla y Bajoparrilla</span>
-              <span class="t-spec">TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="portones"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-02-porton-metal-desplegado.webp" data-title="Portón Vehicular y Peatonal"
-            data-meta="CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
-                srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Portón Vehicular y Peatonal</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-05-galeria-obra-loma-verde.webp"
-            data-title="Cerramiento de Galería Exterior" data-meta="HIERRO REPARTIDO • VIDRIO • LOMA VERDE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
-                srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Cerramiento de Galería Exterior</span>
-              <span class="t-spec">HIERRO REPARTIDO • VIDRIO • LOMA VERDE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-06-ventanal-hierro-repartido.webp"
-            data-title="Ventanal de Hierro Repartido" data-meta="PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
-                srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Ventanal de Hierro Repartido</span>
-              <span class="t-spec">PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Diseño / Escalera / Reparación" data-full="assets/img/obras/obra-03-mesa-base-geometrica.webp"
-            data-title="Base Estructural para Mesa" data-meta="CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
-                srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Base Estructural para Mesa</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Diseño / Escalera / Reparación"
-            data-full="assets/img/obras/obra-04-biblioteca-hierro-madera.webp"
-            data-title="Biblioteca a Medida Hierro y Madera"
-            data-meta="ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
-                srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Biblioteca a Medida Hierro y Madera</span>
-              <span class="t-spec">ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="techos"
-            data-service="Pérgola / Techo de Galería"
-            data-full="assets/img/obras/obra-01-pergola-galeria-loma-verde.webp"
-            data-title="Pérgola de Galería con Policarbonato" data-meta="CAÑO ESTRUCTURAL • CENEFA NEGRA • ESCOBAR">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp"
-                srcset="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp 480w, assets/img/obras/obra-01-pergola-galeria-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" width="480" height="480"
-                alt="Pérgola de galería en caño estructural negro con cenefa perimetral y policarbonato traslúcido en Escobar"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Pérgola de Galería con Policarbonato</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • CENEFA NEGRA • ESCOBAR</span>
-            </span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -1088,11 +1238,12 @@
               </div>
             </div>
 
-            <label class="field">
-              <span class="field__label">Detalles opcionales</span>
+            <div class="field">
+              <label class="field__label" for="quote-notes">Detalles opcionales</label>
               <textarea class="field__input" id="quote-notes" name="notes" maxlength="500"
                 placeholder="¿Tenés plano, foto de referencia, otro rubro o urgencia?"></textarea>
-            </label>
+              <p class="t-spec accent-forge-text" id="quote-ref" role="status" aria-live="polite"></p>
+            </div>
 
             <div class="quote-preview" aria-label="Vista previa del mensaje que se enviará por WhatsApp">
               <span class="t-spec accent-forge-text">ORDEN DE CONSULTA // VISTA PREVIA</span>
@@ -1107,9 +1258,13 @@
                   <path
                     d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.97-.31-1.67-.61-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05s.76-2.16 1.03-2.46c.27-.29.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.51-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.2.73-.86.93-1.15.2-.29.39-.24.66-.15.27.1 1.72.81 2.02.96.29.15.49.22.56.34.07.12.07.71-.17 1.39Z" />
                 </svg>
-                ENVIAR CONSULTA POR WHATSAPP
+                <span id="quote-submit-label">Pedir presupuesto</span>
               </button>
               <button class="btn btn--ghost fx-thermal" id="quote-copy" type="button">Copiar mensaje</button>
+            </div>
+            <div class="quote-recovery" id="quote-recovery" hidden>
+              <p class="t-spec">¿No se abrió? Copiá la consulta</p>
+              <button class="link-inline" id="quote-recovery-copy" type="button">Copiar la consulta</button>
             </div>
             <p class="quote-status" id="quote-status" role="status" aria-live="polite"></p>
 
@@ -1182,13 +1337,13 @@
       </div>
       <div class="lightbox__body">
         <div class="lightbox__media">
-          <img id="lightbox-img" src="assets/img/obras/obra-01-pergola-galeria-loma-verde.webp"
-            alt="Obra seleccionada de Herrería Loma Verde" loading="lazy" decoding="async">
+          <img id="lightbox-img"
+            alt="Obra seleccionada de Herrería Loma Verde" width="1024" height="1024" loading="lazy" decoding="async">
         </div>
         <div class="lightbox__info">
           <div class="stack-md">
             <div class="row-between">
-              <span class="t-spec" id="lightbox-counter">01 / 09</span>
+              <span class="t-spec" id="lightbox-counter">01 / 08</span>
               <button class="gate-close" id="lightbox-close" type="button" aria-label="Cerrar vista ampliada">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.8" />
@@ -1216,8 +1371,8 @@
           <div class="lightbox__controls">
             <span class="t-spec">NAVEGAR OBRAS</span>
             <div class="lightbox__nav">
-              <button class="lightbox__btn" id="lightbox-prev" type="button" aria-label="Obra anterior">← ANT</button>
-              <button class="lightbox__btn" id="lightbox-next" type="button" aria-label="Obra siguiente">SIG →</button>
+              <button class="lightbox__btn" id="lightbox-prev" type="button" aria-label="Obra anterior"><svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M13.5 8h-11M7 3.5 2.5 8 7 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ANT</button>
+              <button class="lightbox__btn" id="lightbox-next" type="button" aria-label="Obra siguiente">SIG<svg class="icon-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
           </div>
         </div>
@@ -1243,7 +1398,7 @@
     <div class="container">
       <div class="footer__top">
         <div class="footer__brand">
-          <img class="footer__logo" src="assets/img/logo-monograma.png" alt="Herrería Loma Verde" width="112"
+          <img class="footer__logo" src="assets/img/logo-monograma-224.webp" srcset="assets/img/logo-monograma-64.webp 64w, assets/img/logo-monograma-224.webp 224w" sizes="112px" alt="Herrería Loma Verde" width="112"
             height="112" loading="lazy" decoding="async">
           <div class="stack-xs">
             <span class="t-h3">Herrería Loma Verde</span>

@@ -138,7 +138,7 @@ test('design tokens match Spec §3 verbatim', () => {
     '--bg-canvas: #0D0F12',
     '--bg-surface: #151920',
     '--bg-surface-elevated: #1D222B',
-    '--bg-blueprint-grid: rgba(148, 163, 184, 0.1)',
+    '--bg-blueprint-grid: rgba(148, 163, 184, 0.06)',
     '--border-subtle: #262C36',
     '--border-strong: #3B4454',
     '--border-blueprint: rgba(56, 189, 248, 0.22)',
@@ -214,9 +214,9 @@ test('head carries approved production domain metadata, canonical, fonts and val
   assert.match(doc, /<meta property="og:image:width" content="1200">/);
   assert.match(doc, /<meta property="og:image:height" content="630">/);
   assert.match(doc, /<meta name="twitter:image" content="https:\/\/herrerialomaverde\.com\.ar\/assets\/share\.jpg">/);
-  assert.match(doc, /Barlow\+Condensed:wght@700;800/);
-  assert.match(doc, /Inter:wght@400;500;600/);
-  assert.match(doc, /JetBrains\+Mono:wght@500/);
+  for (const font of ['barlow-condensed-700', 'barlow-condensed-800', 'inter-latin', 'jetbrains-mono-500']) {
+    assert.match(doc, new RegExp(`<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/${font}\\.woff2">`));
+  }
   for (const f of CSS_FILES) assert.ok(doc.includes(f), `missing stylesheet link ${f}`);
   assert.match(doc, /assets\/vendor\/gsap\.min\.js/);
   assert.match(doc, /assets\/vendor\/ScrollTrigger\.min\.js/);
@@ -284,17 +284,17 @@ test('nine real works, bespoke comparator blueprint SVG and four non-epoxy finis
   assert.match(doc, /id="comparator"/);
   assert.match(doc, /id="comparator-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
   assert.match(doc, /<svg[^>]*class="comparator__svg"[^>]*viewBox="0 0 1000 1000"/);
-  assert.match(doc, /src="assets\/img\/obras\/obra-01-pergola-galeria-loma-verde\.webp"[^>]*loading="eager"/);
+  assert.match(doc, /src="assets\/img\/obras\/obra-01-pergola-galeria-loma-verde\.webp"[^>]*loading="lazy"/);
   assert.doesNotMatch(doc, /obra-01-pergola-galeria-loma-verde\.webp[^>]*fetchpriority="high"/);
 
   const cards = [...doc.matchAll(/<button[^>]*class="work-card[^"]*"[^>]*>/g)];
-  assert.equal(cards.length, 9, `expected 9 work cards, got ${cards.length}`);
+  assert.equal(cards.length, 8, `expected 8 showcase slides, got ${cards.length}`);
   for (const [slug] of OBRAS) {
     assert.ok(doc.includes(`assets/img/obras/${slug}.webp`), `missing full webp ${slug}`);
     assert.ok(doc.includes(`assets/img/obras/${slug}-480.webp`), `missing 480w webp ${slug}`);
   }
   const lazyGalleryImgs = [...doc.matchAll(/class="work-card__media"[\s\S]*?<img[^>]+loading="lazy"/g)];
-  assert.equal(lazyGalleryImgs.length, 9);
+  assert.equal(lazyGalleryImgs.length, 8);
 
   for (const finish of ['Negro Mate', 'Poliuretano Satinado', 'Gris Grafito Forja', 'Sintético Semimate']) {
     assert.ok(plainText(doc).includes(finish), `missing finish swatch ${finish}`);
@@ -358,9 +358,10 @@ test('review fixes: scroll lock targets html, overlays guard rAF and trap focus,
   assert.match(navJs, /!overlay\.contains\(document\.activeElement\)/);
   assert.match(galJs, /!lightbox\.contains\(document\.activeElement\)/);
 
-  // 3. WAI-ARIA tablist keyboard arrows + roving tabindex + tabpanel
-  assert.match(doc, /id="gallery-grid"[^>]*role="tabpanel"/);
-  assert.match(doc, /aria-controls="gallery-grid"[^>]*data-filter="all"/);
+  // 3. Manual works showcase: 8 slides, keyboard arrows, live status
+  assert.match(doc, /id="works-showcase"[^>]*aria-roledescription="carrusel"/);
+  assert.match(doc, /id="works-track"/);
+  assert.match(doc, /id="showcase-status"[^>]*aria-live="polite"/);
   assert.match(galJs, /ArrowRight/);
 
   // 4. Quote form avoids window.open(..., 'noopener') double navigation + FAB hides on footer + landmark
@@ -457,10 +458,12 @@ test('critique polish fixes: conversion CTAs, live WhatsApp preview, balanced ta
   assert.match(doc, /id="comparator-tag-left"/);
   assert.match(doc, /id="comparator-tag-right"/);
 
-  // 4 balanced gallery tabs + live status region
-  const galleryTabs = [...doc.matchAll(/class="tab-btn[^"]*"[^>]*data-filter="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(galleryTabs, ['all', 'techos', 'cerramientos,portones', 'diseno']);
-  assert.match(doc, /id="gallery-status"[^>]*aria-live="polite"/);
+  // 8-slide manual showcase + 8-thumb index + live status region
+  const showcaseSlides = [...doc.matchAll(/class="work-card fx-thermal"/g)];
+  assert.equal(showcaseSlides.length, 8);
+  const showcaseThumbs = [...doc.matchAll(/data-showcase-thumb="\d+"/g)];
+  assert.equal(showcaseThumbs.length, 8);
+  assert.match(doc, /id="showcase-status"[^>]*aria-live="polite"/);
 
   // Process aside card present
   assert.match(doc, /class="process-aside"/);

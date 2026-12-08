@@ -53,8 +53,12 @@ export function initFinishesQuote(ctx = {}) {
   const notesInput = document.getElementById('quote-notes');
   const previewText = document.getElementById('quote-preview-text');
   const submitBtn = document.getElementById('quote-submit');
+  const submitLabel = document.getElementById('quote-submit-label');
   const copyBtn = document.getElementById('quote-copy');
   const statusEl = document.getElementById('quote-status');
+  const refEl = document.getElementById('quote-ref');
+  const recoveryEl = document.getElementById('quote-recovery');
+  const recoveryCopy = document.getElementById('quote-recovery-copy');
 
   const hero = document.getElementById('inicio');
   const footer = document.querySelector('.site-footer');
@@ -64,6 +68,9 @@ export function initFinishesQuote(ctx = {}) {
   let selectedType = 'Pérgola / Techo de Galería';
   let selectedFinish = 'Negro Mate (Antióxido + Sintético)';
   let copyTimer = 0;
+  let submitTimer = 0;
+  let recoveryTimer = 0;
+  let lastSentMsg = '';
 
   const getPayload = () => ({
     type: selectedType,
@@ -188,7 +195,9 @@ export function initFinishesQuote(ctx = {}) {
     const onPreselect = (e) => {
       if (e.detail?.type) selectChip(e.detail.type);
       const refNote = String(e.detail?.note ?? '').trim();
-      if (refNote && notesInput) {
+      if (!refNote) return;
+      if (refEl) refEl.textContent = refNote;
+      if (notesInput) {
         const current = notesInput.value.trim();
         if (!current) {
           notesInput.value = refNote;
@@ -212,6 +221,10 @@ export function initFinishesQuote(ctx = {}) {
   const inputs = [measuresInput, zoneInput, notesInput].filter(Boolean);
   const onInput = () => {
     if (statusEl && statusEl.textContent) statusEl.textContent = '';
+    // La referencia confirmada no puede quedar en pantalla si el visitante la borró de la consulta.
+    if (refEl?.textContent && notesInput && !notesInput.value.includes(refEl.textContent)) {
+      refEl.textContent = '';
+    }
     syncPreview();
   };
   for (const input of inputs) input.addEventListener('input', onInput);
@@ -241,31 +254,74 @@ export function initFinishesQuote(ctx = {}) {
   } catch {}
   syncPreview({ save: false });
 
+  const copyText = async (msg) => {
+    try {
+      if (!navigator.clipboard?.writeText) return false;
+      await navigator.clipboard.writeText(msg);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
   if (form) {
+    const defaultSubmitLabel = submitLabel?.textContent ?? '';
     const onSubmit = (e) => {
       e.preventDefault();
-      const url = buildWhatsAppUrl(getPayload());
-      openWhatsAppUrl(url, window);
+      // La tarea primaria sale primero y sin demoras: el texto copiable es exactamente el que se envía.
+      const payload = getPayload();
+      lastSentMsg = buildWhatsAppMessage(payload);
+      openWhatsAppUrl(buildWhatsAppUrl(payload), window);
+      if (submitLabel) {
+        submitLabel.textContent = 'Abriendo WhatsApp...';
+        if (submitTimer) clearTimeout(submitTimer);
+        submitTimer = window.setTimeout(() => {
+          submitLabel.textContent = defaultSubmitLabel;
+          submitTimer = 0;
+        }, 2600);
+      }
+      if (recoveryEl) recoveryEl.hidden = false;
       if (statusEl) {
         statusEl.textContent =
-          'Abriendo WhatsApp con tu consulta... Si no se abrió, tocá "Copiar mensaje" o llamá al 03484-368634.';
+          'Abriendo WhatsApp con tu consulta. Si no se abrió, copiá la consulta o llamá al 03484-368634.';
       }
     };
     form.addEventListener('submit', onSubmit);
-    cleanups.push(() => form.removeEventListener('submit', onSubmit));
+    cleanups.push(() => {
+      if (submitTimer) clearTimeout(submitTimer);
+      form.removeEventListener('submit', onSubmit);
+    });
+  }
+
+  if (recoveryCopy) {
+    const defaultLabel = recoveryCopy.textContent;
+    const onRecoveryCopy = async () => {
+      if (await copyText(lastSentMsg)) {
+        recoveryCopy.textContent = 'Copiado';
+        if (statusEl) {
+          statusEl.textContent = 'Consulta copiada. Pegala en WhatsApp al 03484-368634.';
+        }
+        if (recoveryTimer) clearTimeout(recoveryTimer);
+        recoveryTimer = window.setTimeout(() => {
+          recoveryCopy.textContent = defaultLabel;
+          recoveryTimer = 0;
+        }, 2400);
+      } else if (statusEl) {
+        statusEl.textContent =
+          'Copiá el texto de la vista previa arriba y envialo por WhatsApp al 03484-368634.';
+      }
+    };
+    recoveryCopy.addEventListener('click', onRecoveryCopy);
+    cleanups.push(() => {
+      if (recoveryTimer) clearTimeout(recoveryTimer);
+      recoveryCopy.removeEventListener('click', onRecoveryCopy);
+    });
   }
 
   if (copyBtn) {
     const defaultLabel = copyBtn.textContent;
     const onCopyClick = async () => {
-      const msg = buildWhatsAppMessage(getPayload());
-      let copied = false;
-      try {
-        if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(msg);
-          copied = true;
-        }
-      } catch {}
+      const copied = await copyText(buildWhatsAppMessage(getPayload()));
 
       if (copied) {
         copyBtn.textContent = 'Mensaje copiado ✓';

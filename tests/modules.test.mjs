@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { shouldCloseDrawerOnWidth } from '../assets/js/nav-drawer.js';
 import { createSparkParticles, stepSparkParticle, computeWeldCycle } from '../assets/js/hero-sparks.js';
 import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
-import { clampSplit, filterWorks, nextIndex } from '../assets/js/gallery-comparator.js';
+import { clampSplit, nextIndex } from '../assets/js/gallery-comparator.js';
 import { buildWhatsAppMessage, buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
 import { createWeldSparks } from '../assets/js/process-weld.js';
 
@@ -58,30 +58,9 @@ test('clampSplit bounds comparator slider strictly to [5, 95] with NaN fallback'
   assert.equal(clampSplit(Number.NaN), 48);
 });
 
-test('filterWorks filters all 5 gallery tabs and falls back safely for unknown categories', () => {
-  const sample = [
-    { id: 1, category: 'techos' },
-    { id: 2, category: 'portones' },
-    { id: 3, category: 'diseno' },
-    { id: 4, category: 'diseno' },
-    { id: 5, category: 'cerramientos' },
-    { id: 6, category: 'cerramientos' },
-    { id: 7, category: 'cerramientos' },
-    { id: 8, category: 'diseno' },
-    { id: 9, category: 'techos' },
-  ];
-  assert.equal(filterWorks('all', sample).length, 9);
-  assert.equal(filterWorks('portones', sample).length, 1);
-  assert.equal(filterWorks('cerramientos', sample).length, 3);
-  assert.equal(filterWorks('cerramientos,portones', sample).length, 4);
-  assert.equal(filterWorks('techos', sample).length, 2);
-  assert.equal(filterWorks('diseno', sample).length, 3);
-  assert.equal(filterWorks('inexistente', sample).length, 9);
-});
-
-test('nextIndex wraps cleanly forward and backward across filtered works', () => {
-  assert.equal(nextIndex(8, 1, 9), 0);
-  assert.equal(nextIndex(0, -1, 9), 8);
+test('nextIndex wraps cleanly forward and backward across the 8 works', () => {
+  assert.equal(nextIndex(7, 1, 8), 0);
+  assert.equal(nextIndex(0, -1, 8), 7);
   assert.equal(nextIndex(0, 1, 1), 0);
   assert.equal(nextIndex(2, -1, 5), 1);
 });

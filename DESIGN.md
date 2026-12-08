@@ -44,3 +44,17 @@ Cada efecto vive contenido en su propia sección para evitar sobrecarga visual:
 - Tokens y hojas: `assets/css/tokens.css`, `base.css`, `layout.css`, `sections.css`, `effects.css`.
 - Módulos JS: `assets/js/main.js`, `nav-drawer.js`, `hero-sparks.js`, `services-fx.js`, `gallery-comparator.js`, `process-weld.js`, `scroll-ruler.js`, `finishes-quote.js`.
 - Spec completa: `docs/superpowers/specs/2026-12-06-herreria-loma-verde-industrial-design.md`.
+
+## 5. Escala tipográfica
+Los roles viven en `tokens.css` con nombres de propósito (`--text-display`, `--text-h2`, `--text-h3`, `--text-body`, `--text-meta`, `--text-label`, `--text-label-micro`, `--text-stat`, `--text-button*`, `--text-input`, `--text-brand`, `--text-drawer-link`), junto con `--measure-*`, `--leading-*` y `--tracking-*`. Ninguna hoja declara un tamaño, interlineado o tracking literal: todo sale de `var(...)`.
+
+- **Display** (`--text-display`, Barlow Condensed 800): el h1 del hero usa `--text-display-hero`, una rampa monótona en todos los anchos (sin salto por breakpoint); `--text-display-hero-xs` solo por debajo de `360 px`.
+- **Headings** (`--text-h2`, `--text-h2-featured`, `--text-h3`): Barlow Condensed 700, `text-wrap: balance`.
+- **Cuerpo** (`--text-body`, Inter 400): `text-wrap: pretty`, medida `--measure-prose` (`52ch`, ~69 caracteres).
+- **Meta** (`--text-meta`): links de navegación, labels de stats y valores del aside de proceso.
+- **Rótulos** (`--text-label`, `--text-label-micro`): JetBrains Mono 500 para eyebrows, specs, cotas, chips y footer. JetBrains Mono se carga solo en 500: ningún rótulo pide 600/700.
+- **Controles** (`--text-button`, `--text-button-sm`, `--text-button-lg`, `--text-input`): `1rem` en inputs evita el auto-zoom de iOS.
+
+Dos excepciones deliberadas:
+1. **Lead del hero en móvil** (`--text-body-hero-compact`, `--text-body-hero-compact-xs`): baja de `--text-body` por debajo de `640 px` porque el fold `390 × 844` es una restricción dura; el CTA y la specbar tienen que entrar en la primera pantalla.
+2. **Medida del hero** (`--measure-hero: 60ch`): el lead del hero conserva `60ch` en lugar de `--measure-prose` para no alterar ese fold.

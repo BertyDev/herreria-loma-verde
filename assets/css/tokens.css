@@ -8,7 +8,7 @@
   --bg-footer: #090B0E;
   --bg-media: #0A0D12;
   --bg-blueprint-surface: #0B111A;
-  --bg-blueprint-grid: rgba(148, 163, 184, 0.05);
+  --bg-blueprint-grid: rgba(148, 163, 184, 0.06);
 
   /* Bordes y líneas técnicas */
   --border-subtle: #262C36;
@@ -35,6 +35,48 @@
   --font-display: 'Barlow Condensed', system-ui, -apple-system, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala tipográfica por rol (nombres de propósito, no de valor) */
+  --text-display: clamp(2.75rem, 5.8vw + 1.2rem, 5.25rem);
+  --text-display-hero: clamp(2.75rem, 4.35vw + 0.85rem, 4.55rem);
+  --text-display-hero-xs: 2.4rem;
+  --text-h2: clamp(2rem, 2.8vw + 1rem, 3.25rem);
+  --text-h2-featured: clamp(1.75rem, 2.2vw + 1rem, 2.75rem);
+  --text-h3: clamp(1.35rem, 0.8vw + 1.1rem, 1.65rem);
+  --text-body: clamp(1rem, 0.15vw + 0.96rem, 1.05rem);
+  --text-body-hero-compact: 0.95rem;
+  --text-body-hero-compact-xs: 0.9rem;
+  --text-meta: 0.875rem;
+  --text-label: 0.75rem;
+  --text-label-micro: 0.6875rem;
+  --text-stat: clamp(1.9rem, 3vw + 0.7rem, 3rem);
+  --text-button: 1.0625rem;
+  --text-button-sm: 0.9375rem;
+  --text-button-lg: 1.125rem;
+  --text-input: 1rem;
+  --text-brand: 1.25rem;
+  --text-drawer-link: 1.45rem;
+
+  /* Medida de lectura */
+  --measure-prose: 52ch;
+  --measure-hero: 60ch;
+
+  /* Interlineado */
+  --leading-body: 1.6;
+  --leading-quote: 1.55;
+  --leading-display: 0.96;
+  --leading-heading: 1.02;
+  --leading-subheading: 1.12;
+  --leading-compact: 1.5;
+  --leading-compact-xs: 1.45;
+  --leading-none: 1;
+
+  /* Tracking */
+  --tracking-display: -0.02em;
+  --tracking-heading: -0.01em;
+  --tracking-label: 0.08em;
+  --tracking-label-wide: 0.1em;
+  --tracking-none: normal;
 
   /* Geometría */
   --radius-none: 0px;
