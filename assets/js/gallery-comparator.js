@@ -1,27 +1,11 @@
-// Blueprint vs. Finished Work Plasma Comparator, Accessible Gallery Tabs & Sliding-Gate Lightbox
+// Blueprint vs. Finished Work Plasma Comparator, Manual Works Showcase & Sliding-Gate Lightbox
 
-const VALID_CATEGORIES = new Set(['all', 'portones', 'cerramientos', 'techos', 'diseno']);
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 export function clampSplit(value) {
   const n = Number(value);
   if (!Number.isFinite(n)) return 48;
   return Math.max(5, Math.min(95, Math.round(n)));
-}
-
-export function filterWorks(category, items) {
-  if (!category || category === 'all') {
-    return [...items];
-  }
-  const cats = String(category)
-    .split(',')
-    .map((c) => c.trim())
-    .filter((c) => c && c !== 'all' && VALID_CATEGORIES.has(c));
-  if (!cats.length) {
-    return [...items];
-  }
-  const allowed = new Set(cats);
-  return items.filter((item) => allowed.has(item.category));
 }
 
 export function nextIndex(current, delta, length) {
@@ -33,8 +17,8 @@ export function initGalleryComparator(ctx = {}) {
   const comparator = document.getElementById('comparator');
   const handle = document.getElementById('comparator-handle');
   const compCta = document.getElementById('comparator-cta');
-  const tabsWrap = document.getElementById('gallery-tabs');
-  const grid = document.getElementById('gallery-grid');
+  const showcase = document.getElementById('works-showcase');
+  const grid = document.getElementById('works-track');
   const lightbox = document.getElementById('work-lightbox');
   const cleanups = [];
 
@@ -144,10 +128,8 @@ export function initGalleryComparator(ctx = {}) {
     cleanups.push(() => compCta.removeEventListener('click', onCtaClick));
   }
 
-  // 3. Accessible WAI-ARIA Gallery Tabs + Sliding-Gate Lightbox
-  if (tabsWrap && grid) {
-    const tabs = [...tabsWrap.querySelectorAll('button[data-filter]')];
-    const galleryStatus = document.getElementById('gallery-status');
+  // 3. Manual Works Showcase + Sliding-Gate Lightbox
+  if (grid && showcase) {
     const cards = [...grid.querySelectorAll('.work-card')];
     const items = cards.map((el) => ({
       el,
@@ -159,65 +141,119 @@ export function initGalleryComparator(ctx = {}) {
       alt: el.querySelector('img')?.alt || el.dataset.title || '',
     }));
 
-    let visibleItems = [...items];
+    const visibleItems = [...items];
+    const slides = items.map((item) => item.el);
+    const thumbs = [...showcase.querySelectorAll('[data-showcase-thumb]')];
+    const serviceEl = document.getElementById('showcase-service');
+    const titleEl = document.getElementById('showcase-title');
+    const metaEl = document.getElementById('showcase-meta');
+    const descEl = document.getElementById('showcase-desc');
+    const counterEl = document.getElementById('showcase-counter');
+    const statusEl = document.getElementById('showcase-status');
+    const prevBtn = document.getElementById('showcase-prev');
+    const nextBtn = document.getElementById('showcase-next');
+    const ctaBtn = document.getElementById('showcase-cta');
+    let activeIndex = 0;
 
-    const activateTab = (btn, { focus = false } = {}) => {
-      const category = btn.dataset.filter || 'all';
-      for (const t of tabs) {
-        const active = t === btn;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-        t.setAttribute('tabindex', active ? '0' : '-1');
+    const render = (idx) => {
+      activeIndex = nextIndex(idx, 0, slides.length);
+      const item = items[activeIndex];
+
+      for (let i = 0; i < slides.length; i += 1) {
+        const el = slides[i];
+        const isActive = i === activeIndex;
+        el.classList.toggle('is-active', isActive);
+        el.tabIndex = isActive ? 0 : -1;
+        el.setAttribute('aria-hidden', String(!isActive));
+        if (isActive) el.setAttribute('aria-label', `${item.title}. Abrir ficha ampliada`);
+        else el.removeAttribute('aria-label');
       }
-      if (focus) btn.focus();
 
-      visibleItems = filterWorks(category, items);
-      const visibleSet = new Set(visibleItems.map((x) => x.el));
-      for (const it of items) it.el.hidden = !visibleSet.has(it.el);
-      grid.dataset.activeFilter = category;
-
-      if (galleryStatus) {
-        const label = btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
-        const noun = visibleItems.length === 1 ? 'obra' : 'obras';
-        galleryStatus.textContent = `Mostrando ${visibleItems.length} ${noun} en ${label}.`;
+      for (let i = 0; i < thumbs.length; i += 1) {
+        const thumb = thumbs[i];
+        const isActive = i === activeIndex;
+        thumb.classList.toggle('is-active', isActive);
+        if (isActive) thumb.setAttribute('aria-current', 'true');
+        else thumb.removeAttribute('aria-current');
       }
 
-      if (!ctx.reducedMotion) {
-        grid.classList.remove('is-impact');
-        void grid.offsetWidth;
-        grid.classList.add('is-impact');
-      }
+      if (serviceEl) serviceEl.textContent = item.service;
+      if (titleEl) titleEl.textContent = item.title;
+      if (metaEl) metaEl.textContent = item.meta;
+      if (descEl) descEl.textContent = item.alt;
+      if (counterEl) counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      if (statusEl) statusEl.textContent = `Obra ${activeIndex + 1} de ${slides.length}: ${item.title}`;
     };
 
-    const onTabClick = (e) => {
-      const btn = e.target.closest('button[data-filter]');
-      if (btn) activateTab(btn);
+    const onPrev = () => render(nextIndex(activeIndex, -1, slides.length));
+    const onNext = () => render(nextIndex(activeIndex, 1, slides.length));
+
+    const onThumbClick = (e) => {
+      const btn = e.target.closest('[data-showcase-thumb]');
+      if (!btn) return;
+      render(Number(btn.dataset.showcaseThumb));
     };
 
-    const onTabKeyDown = (e) => {
-      const idx = tabs.indexOf(e.target.closest('button[data-filter]'));
-      if (idx === -1) return;
+    const onShowcaseKeyDown = (e) => {
+      const fromCard = Boolean(e.target.closest('.work-card'));
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        activateTab(tabs[nextIndex(idx, 1, tabs.length)], { focus: true });
+        onNext();
+        if (fromCard) slides[activeIndex].focus();
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        activateTab(tabs[nextIndex(idx, -1, tabs.length)], { focus: true });
+        onPrev();
+        if (fromCard) slides[activeIndex].focus();
       } else if (e.key === 'Home') {
         e.preventDefault();
-        activateTab(tabs[0], { focus: true });
+        render(0);
+        if (fromCard) slides[activeIndex].focus();
       } else if (e.key === 'End') {
         e.preventDefault();
-        activateTab(tabs[tabs.length - 1], { focus: true });
+        render(slides.length - 1);
+        if (fromCard) slides[activeIndex].focus();
       }
     };
 
-    tabsWrap.addEventListener('click', onTabClick);
-    tabsWrap.addEventListener('keydown', onTabKeyDown);
+    const onStageClick = (e) => {
+      const card = e.target.closest('.work-card');
+      if (!card) return;
+      const idx = slides.indexOf(card);
+      if (idx === -1 || idx === activeIndex) return;
+      e.preventDefault();
+      e.stopPropagation();
+      render(idx);
+    };
+
+    const onCtaClick = () => {
+      const item = items[activeIndex];
+      window.dispatchEvent(new CustomEvent('hlv:preselect-service', {
+        detail: { type: item.service, note: `Referencia: ${item.title}` },
+      }));
+      document.getElementById('presupuesto')?.scrollIntoView({
+        behavior: ctx.reducedMotion ? 'auto' : 'smooth',
+      });
+    };
+
+    showcase.classList.add('is-ready');
+    render(0);
+
+    prevBtn?.addEventListener('click', onPrev);
+    nextBtn?.addEventListener('click', onNext);
+    ctaBtn?.addEventListener('click', onCtaClick);
+    showcase.addEventListener('click', onThumbClick);
+    showcase.addEventListener('keydown', onShowcaseKeyDown);
+    grid.addEventListener('click', onStageClick, true);
+
     cleanups.push(() => {
-      tabsWrap.removeEventListener('click', onTabClick);
-      tabsWrap.removeEventListener('keydown', onTabKeyDown);
+      prevBtn?.removeEventListener('click', onPrev);
+      nextBtn?.removeEventListener('click', onNext);
+      ctaBtn?.removeEventListener('click', onCtaClick);
+      showcase.removeEventListener('click', onThumbClick);
+      showcase.removeEventListener('keydown', onShowcaseKeyDown);
+      grid.removeEventListener('click', onStageClick, true);
     });
+
 
     if (lightbox) {
       const panel = lightbox.querySelector('.gate-panel--lightbox');

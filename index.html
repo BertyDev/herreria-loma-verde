@@ -702,172 +702,222 @@
           </div>
         </div>
 
-        <!-- FILTROS DE GALERÍA (4 TABS BALANCEADAS CON CONTEOS) -->
-        <div class="gallery-tabs" id="gallery-tabs" role="tablist" aria-label="Filtrar obras por rubro">
-          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="gallery-grid"
-            tabindex="0" data-filter="all">Todos (9)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="techos">Pérgolas y Techos (2)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="cerramientos,portones">Cerramientos y Portones (4)</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="gallery-grid"
-            tabindex="-1" data-filter="diseno">Parrillas y Diseño (3)</button>
+        <!-- SHOWCASE MANUAL DE OBRAS: 8 OBRAS ÚNICAS + OBRA-01 EN EL COMPARADOR -->
+        <div class="works-showcase" id="works-showcase" role="region" aria-roledescription="carrusel"
+          aria-label="Trabajos terminados y colocados">
+          <div class="works-showcase__stage">
+            <div class="works-showcase__track" id="works-track">
+              <button class="work-card fx-thermal" type="button" data-category="techos"
+                data-service="Pérgola / Techo de Galería"
+                data-full="assets/img/obras/obra-09-pergola-cochera-country.webp"
+                data-title="Pérgola Cochera de Gran Escala"
+                data-meta="RETICULADO MIG • POLICARBONATO • BARRIO CERRADO">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
+                    srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Pérgola Cochera de Gran Escala</span>
+                  <span class="t-spec">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-07-cerco-pileta-escobar.webp"
+                data-title="Cerco Perimetral de Pileta"
+                data-meta="SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
+                    srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Cerco Perimetral de Pileta</span>
+                  <span class="t-spec">SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Parrilla / Bajoparrilla"
+                data-full="assets/img/obras/obra-08-parrilla-quincho-hierro.webp"
+                data-title="Frente de Parrilla y Bajoparrilla"
+                data-meta="TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
+                    srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Frente de Parrilla y Bajoparrilla</span>
+                  <span class="t-spec">TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="portones"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-02-porton-metal-desplegado.webp"
+                data-title="Portón Vehicular y Peatonal"
+                data-meta="CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
+                    srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Portón Vehicular y Peatonal</span>
+                  <span class="t-spec">CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-05-galeria-obra-loma-verde.webp"
+                data-title="Cerramiento de Galería Exterior"
+                data-meta="HIERRO REPARTIDO • VIDRIO • LOMA VERDE">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
+                    srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
+                    loading="lazy" decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Cerramiento de Galería Exterior</span>
+                  <span class="t-spec">HIERRO REPARTIDO • VIDRIO • LOMA VERDE</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="cerramientos"
+                data-service="Portón / Cerco / Cerramiento"
+                data-full="assets/img/obras/obra-06-ventanal-hierro-repartido.webp"
+                data-title="Ventanal de Hierro Repartido"
+                data-meta="PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
+                    srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Ventanal de Hierro Repartido</span>
+                  <span class="t-spec">PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Diseño / Escalera / Reparación"
+                data-full="assets/img/obras/obra-03-mesa-base-geometrica.webp"
+                data-title="Base Estructural para Mesa"
+                data-meta="CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
+                    srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Base Estructural para Mesa</span>
+                  <span class="t-spec">CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA</span>
+                </span>
+              </button>
+
+              <button class="work-card fx-thermal" type="button" data-category="diseno"
+                data-service="Diseño / Escalera / Reparación"
+                data-full="assets/img/obras/obra-04-biblioteca-hierro-madera.webp"
+                data-title="Biblioteca a Medida Hierro y Madera"
+                data-meta="ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA">
+                <span class="work-card__media">
+                  <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
+                    srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
+                    sizes="(max-width: 1023px) 100vw, 55vw" width="480" height="480"
+                    alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
+                    decoding="async">
+                </span>
+                <span class="work-card__body">
+                  <span class="t-h3">Biblioteca a Medida Hierro y Madera</span>
+                  <span class="t-spec">ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="works-showcase__panel">
+            <div class="works-showcase__info">
+              <p class="eyebrow" id="showcase-service">Pérgola / Techo de Galería</p>
+              <h3 class="t-h3" id="showcase-title">Pérgola Cochera de Gran Escala</h3>
+              <p class="t-spec" id="showcase-meta">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</p>
+              <p class="t-body works-showcase__desc" id="showcase-desc">Pérgola cochera de gran escala en hierro
+                negro estructural y policarbonato traslúcido en barrio cerrado.</p>
+            </div>
+            <div class="works-showcase__actions">
+              <div class="works-showcase__controls">
+                <button class="works-showcase__arrow" id="showcase-prev" type="button" aria-label="Obra anterior"
+                  aria-controls="works-track">←</button>
+                <span class="t-spec" id="showcase-counter">01 / 08</span>
+                <button class="works-showcase__arrow" id="showcase-next" type="button" aria-label="Obra siguiente"
+                  aria-controls="works-track">→</button>
+              </div>
+              <button class="btn btn--forge" id="showcase-cta" type="button">Pedir presupuesto</button>
+              <p class="sr-only" id="showcase-status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="works-showcase__thumbs" role="group" aria-label="Índice de obras">
+            <button class="works-showcase__thumb is-active" type="button" data-showcase-thumb="0"
+              aria-label="Ver obra: Pérgola Cochera de Gran Escala" aria-current="true">
+              <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="1"
+              aria-label="Ver obra: Cerco Perimetral de Pileta">
+              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="2"
+              aria-label="Ver obra: Frente de Parrilla y Bajoparrilla">
+              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="3"
+              aria-label="Ver obra: Portón Vehicular y Peatonal">
+              <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="4"
+              aria-label="Ver obra: Cerramiento de Galería Exterior">
+              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="5"
+              aria-label="Ver obra: Ventanal de Hierro Repartido">
+              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="6"
+              aria-label="Ver obra: Base Estructural para Mesa">
+              <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+            <button class="works-showcase__thumb" type="button" data-showcase-thumb="7"
+              aria-label="Ver obra: Biblioteca a Medida Hierro y Madera">
+              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp" alt="" width="480" height="480"
+                loading="lazy" decoding="async">
+            </button>
+          </div>
         </div>
-        <p class="sr-only" id="gallery-status" aria-live="polite"></p>
 
-        <!-- GRILLA DE 9 OBRAS REALES (SIN REPETIR OBRA-01 INMEDIATAMENTE BAJO EL COMPARADOR) -->
-        <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-label="Galería de obras realizadas"
-          data-active-filter="all">
-          <button class="work-card fx-thermal" type="button" data-category="techos"
-            data-service="Pérgola / Techo de Galería" data-full="assets/img/obras/obra-09-pergola-cochera-country.webp"
-            data-title="Pérgola Cochera de Gran Escala" data-meta="RETICULADO MIG • POLICARBONATO • BARRIO CERRADO">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-09-pergola-cochera-country-480.webp"
-                srcset="assets/img/obras/obra-09-pergola-cochera-country-480.webp 480w, assets/img/obras/obra-09-pergola-cochera-country.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Pérgola cochera de gran escala en hierro negro estructural y policarbonato traslúcido en barrio cerrado"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Pérgola Cochera de Gran Escala</span>
-              <span class="t-spec">RETICULADO MIG • POLICARBONATO • BARRIO CERRADO</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento" data-full="assets/img/obras/obra-07-cerco-pileta-escobar.webp"
-            data-title="Cerco Perimetral de Pileta" data-meta="SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp"
-                srcset="assets/img/obras/obra-07-cerco-pileta-escobar-480.webp 480w, assets/img/obras/obra-07-cerco-pileta-escobar.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Cerco perimetral de seguridad para pileta en hierro negro mate instalado en jardín" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Cerco Perimetral de Pileta</span>
-              <span class="t-spec">SEGURIDAD EN JARDÍN • HIERRO NEGRO MATE • ZONA NORTE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Parrilla / Bajoparrilla" data-full="assets/img/obras/obra-08-parrilla-quincho-hierro.webp"
-            data-title="Frente de Parrilla y Bajoparrilla" data-meta="TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp"
-                srcset="assets/img/obras/obra-08-parrilla-quincho-hierro-480.webp 480w, assets/img/obras/obra-08-parrilla-quincho-hierro.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Frente de parrilla a medida en hierro negro mate con tapa guillotina, acero inoxidable, herraje y puertas bajoparrilla"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Frente de Parrilla y Bajoparrilla</span>
-              <span class="t-spec">TAPA GUILLOTINA • ACERO INOXIDABLE • QUINCHO</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="portones"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-02-porton-metal-desplegado.webp" data-title="Portón Vehicular y Peatonal"
-            data-meta="CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-02-porton-metal-desplegado-480.webp"
-                srcset="assets/img/obras/obra-02-porton-metal-desplegado-480.webp 480w, assets/img/obras/obra-02-porton-metal-desplegado.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Portón vehicular corredizo con puerta peatonal integrada en hierro negro y metal desplegado"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Portón Vehicular y Peatonal</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • METAL DESPLEGADO • ZONA NORTE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-05-galeria-obra-loma-verde.webp"
-            data-title="Cerramiento de Galería Exterior" data-meta="HIERRO REPARTIDO • VIDRIO • LOMA VERDE">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp"
-                srcset="assets/img/obras/obra-05-galeria-obra-loma-verde-480.webp 480w, assets/img/obras/obra-05-galeria-obra-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Cerramiento de galería piso-techo de gran escala en hierro repartido negro y vidrio en Loma Verde"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Cerramiento de Galería Exterior</span>
-              <span class="t-spec">HIERRO REPARTIDO • VIDRIO • LOMA VERDE</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="cerramientos"
-            data-service="Portón / Cerco / Cerramiento"
-            data-full="assets/img/obras/obra-06-ventanal-hierro-repartido.webp"
-            data-title="Ventanal de Hierro Repartido" data-meta="PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp"
-                srcset="assets/img/obras/obra-06-ventanal-hierro-repartido-480.webp 480w, assets/img/obras/obra-06-ventanal-hierro-repartido.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Ventanal de hierro repartido negro con doble hoja de abrir hacia el jardín" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Ventanal de Hierro Repartido</span>
-              <span class="t-spec">PERFILERÍA NEGRA • DOBLE HOJA • A&nbsp;MEDIDA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Diseño / Escalera / Reparación" data-full="assets/img/obras/obra-03-mesa-base-geometrica.webp"
-            data-title="Base Estructural para Mesa" data-meta="CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-03-mesa-base-geometrica-480.webp"
-                srcset="assets/img/obras/obra-03-mesa-base-geometrica-480.webp 480w, assets/img/obras/obra-03-mesa-base-geometrica.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Base geométrica en caño estructural negro mate para mesa con tapa de madera" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Base Estructural para Mesa</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • SINTÉTICO NEGRO MATE • A&nbsp;MEDIDA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="diseno"
-            data-service="Diseño / Escalera / Reparación"
-            data-full="assets/img/obras/obra-04-biblioteca-hierro-madera.webp"
-            data-title="Biblioteca a Medida Hierro y Madera"
-            data-meta="ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp"
-                srcset="assets/img/obras/obra-04-biblioteca-hierro-madera-480.webp 480w, assets/img/obras/obra-04-biblioteca-hierro-madera.webp 1024w"
-                sizes="(max-width: 639px) 50vw, 33vw" width="480" height="480"
-                alt="Biblioteca industrial a medida en hierro negro y estantes de madera instalada" loading="lazy"
-                decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Biblioteca a Medida Hierro y Madera</span>
-              <span class="t-spec">ESTRUCTURA HIERRO • TENSORES EN X • MADERA MACIZA</span>
-            </span>
-          </button>
-
-          <button class="work-card fx-thermal" type="button" data-category="techos"
-            data-service="Pérgola / Techo de Galería"
-            data-full="assets/img/obras/obra-01-pergola-galeria-loma-verde.webp"
-            data-title="Pérgola de Galería con Policarbonato" data-meta="CAÑO ESTRUCTURAL • CENEFA NEGRA • ESCOBAR">
-            <span class="work-card__media">
-              <img src="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp"
-                srcset="assets/img/obras/obra-01-pergola-galeria-loma-verde-480.webp 480w, assets/img/obras/obra-01-pergola-galeria-loma-verde.webp 1024w"
-                sizes="(max-width: 639px) 100vw, 33vw" width="480" height="480"
-                alt="Pérgola de galería en caño estructural negro con cenefa perimetral y policarbonato traslúcido en Escobar"
-                loading="lazy" decoding="async">
-            </span>
-            <span class="work-card__body">
-              <span class="t-h3">Pérgola de Galería con Policarbonato</span>
-              <span class="t-spec">CAÑO ESTRUCTURAL • CENEFA NEGRA • ESCOBAR</span>
-            </span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -1289,7 +1339,7 @@
         <div class="lightbox__info">
           <div class="stack-md">
             <div class="row-between">
-              <span class="t-spec" id="lightbox-counter">01 / 09</span>
+              <span class="t-spec" id="lightbox-counter">01 / 08</span>
               <button class="gate-close" id="lightbox-close" type="button" aria-label="Cerrar vista ampliada">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                   <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.8" />
