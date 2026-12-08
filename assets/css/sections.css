@@ -827,6 +827,37 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
     gap: 1rem;
     padding: 1rem 0 0;
   }
+
+  html.js-gsap .works-showcase.is-ready .work-card {
+    transform: none;
+    transition: opacity 0.18s ease;
+  }
+
+  .works-showcase__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    align-self: stretch;
+  }
+
+  .works-showcase__actions .btn {
+    grid-area: 1 / 1;
+    margin-top: 0;
+    padding-inline: 0.875rem;
+  }
+
+  .works-showcase__controls {
+    grid-area: 1 / 2;
+    margin-top: 0;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .works-showcase__actions .btn {
+    font-size: var(--text-button-sm);
+  }
 }
 
 @media (min-width: 768px) {

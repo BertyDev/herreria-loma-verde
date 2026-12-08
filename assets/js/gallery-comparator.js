@@ -156,12 +156,41 @@ export function initGalleryComparator(ctx = {}) {
     let activeIndex = 0;
 
     const infoEl = showcase.querySelector('.works-showcase__info');
+    const mobileShowcase = window.matchMedia?.('(max-width: 767px)');
     let flight = null;
+
+    // La altura del panel cambia con el largo de cada ficha y mueve las flechas
+    // justo cuando el visitante vuelve a pulsarlas. En móvil se reserva la altura
+    // de la ficha más alta para que la fila de acciones no se desplace.
+    const syncShowcaseInfoHeight = () => {
+      if (!infoEl) return;
+      if (!mobileShowcase?.matches) {
+        infoEl.style.minHeight = '';
+        return;
+      }
+      const current = items[activeIndex];
+      infoEl.style.minHeight = '';
+      let maxHeight = 0;
+      for (const item of items) {
+        if (serviceEl) serviceEl.textContent = item.service;
+        if (titleEl) titleEl.textContent = item.title;
+        if (metaEl) metaEl.textContent = item.meta;
+        if (descEl) descEl.textContent = item.alt;
+        maxHeight = Math.max(maxHeight, infoEl.getBoundingClientRect().height);
+      }
+      if (serviceEl) serviceEl.textContent = current.service;
+      if (titleEl) titleEl.textContent = current.title;
+      if (metaEl) metaEl.textContent = current.meta;
+      if (descEl) descEl.textContent = current.alt;
+      infoEl.style.minHeight = maxHeight ? `${Math.ceil(maxHeight)}px` : '';
+    };
 
     const render = (idx, { animate = true } = {}) => {
       activeIndex = nextIndex(idx, 0, slides.length);
       const item = items[activeIndex];
-      const origin = animate && thumbs[activeIndex] ? thumbs[activeIndex].getBoundingClientRect() : null;
+      const origin = animate && !mobileShowcase?.matches && thumbs[activeIndex]
+        ? thumbs[activeIndex].getBoundingClientRect()
+        : null;
 
       for (let i = 0; i < slides.length; i += 1) {
         const el = slides[i];
@@ -190,8 +219,15 @@ export function initGalleryComparator(ctx = {}) {
       if (statusEl) statusEl.textContent = `Obra ${activeIndex + 1} de ${slides.length}: ${item.title}`;
 
       // Continuidad índice -> obra: la card activa viaja desde su miniatura.
-      if (!origin) return;
       const activeEl = slides[activeIndex];
+      if (!origin) {
+        // En móvil el vuelo desde la miniatura se percibe como un cambio de
+        // tamaño del carrusel: se sustituye por un fundido breve.
+        if (animate && mobileShowcase?.matches && !ctx.reducedMotion && activeEl.animate) {
+          activeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+        }
+        return;
+      }
       if (!activeEl.animate) return;
       flight?.cancel();
       const to = activeEl.getBoundingClientRect();
@@ -286,7 +322,17 @@ export function initGalleryComparator(ctx = {}) {
       });
     };
 
+    let infoHeightRaf = 0;
+    const onShowcaseResize = () => {
+      if (infoHeightRaf) return;
+      infoHeightRaf = requestAnimationFrame(() => {
+        infoHeightRaf = 0;
+        syncShowcaseInfoHeight();
+      });
+    };
+
     showcase.classList.add('is-ready');
+    syncShowcaseInfoHeight();
     render(0, { animate: false });
 
     prevBtn?.addEventListener('click', onPrev);
@@ -295,6 +341,8 @@ export function initGalleryComparator(ctx = {}) {
     showcase.addEventListener('click', onThumbClick);
     showcase.addEventListener('keydown', onShowcaseKeyDown);
     grid.addEventListener('click', onStageClick, true);
+    window.addEventListener('resize', onShowcaseResize);
+    document.fonts?.ready.then(syncShowcaseInfoHeight);
 
     cleanups.push(() => {
       prevBtn?.removeEventListener('click', onPrev);
@@ -303,6 +351,8 @@ export function initGalleryComparator(ctx = {}) {
       showcase.removeEventListener('click', onThumbClick);
       showcase.removeEventListener('keydown', onShowcaseKeyDown);
       grid.removeEventListener('click', onStageClick, true);
+      window.removeEventListener('resize', onShowcaseResize);
+      if (infoHeightRaf) cancelAnimationFrame(infoHeightRaf);
     });
 
 
