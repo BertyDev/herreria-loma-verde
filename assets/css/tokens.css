@@ -4,7 +4,11 @@
   --bg-canvas: #0D0F12;
   --bg-surface: #151920;
   --bg-surface-elevated: #1D222B;
-  --bg-blueprint-grid: rgba(148, 163, 184, 0.1);
+  --bg-deep: #080A0D;
+  --bg-footer: #090B0E;
+  --bg-media: #0A0D12;
+  --bg-blueprint-surface: #0B111A;
+  --bg-blueprint-grid: rgba(148, 163, 184, 0.05);
 
   /* Bordes y líneas técnicas */
   --border-subtle: #262C36;
@@ -15,6 +19,7 @@
   --text-primary: #F1F5F9;
   --text-secondary: #94A3B8;
   --text-muted: #64748B;
+  --text-placeholder: #8A9BB0;
 
   /* Acentos (< 10% del viewport) */
   --accent-forge: #FF5A1F;

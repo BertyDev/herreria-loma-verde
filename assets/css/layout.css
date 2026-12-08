@@ -388,7 +388,7 @@ body.is-locked {
 }
 
 .lightbox__media {
-  background: #080A0D;
+  background: var(--bg-deep);
   aspect-ratio: 1 / 1;
   max-height: 62svh;
   width: 100%;
@@ -532,7 +532,7 @@ body.is-locked {
 /* Footer Minimalista (2 filas) */
 .site-footer {
   border-top: var(--stroke-beam) solid var(--border-subtle);
-  background: #090B0E;
+  background: var(--bg-footer);
   padding-block: 3rem 2rem;
 }
 

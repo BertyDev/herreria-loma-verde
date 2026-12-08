@@ -421,7 +421,7 @@
   aspect-ratio: 1 / 1;
   width: 100%;
   align-self: start;
-  background: #0A0D12;
+  background: var(--bg-media);
   overflow: hidden;
   user-select: none;
   touch-action: pan-y;
@@ -440,7 +440,7 @@
 .comparator__blueprint {
   position: absolute;
   inset: 0;
-  background: #0B111A;
+  background: var(--bg-blueprint-surface);
   clip-path: inset(0 calc(100% - var(--split)) 0 0);
   pointer-events: none;
   z-index: 3;
@@ -645,7 +645,7 @@
   aspect-ratio: 1 / 1;
   width: 100%;
   overflow: hidden;
-  background: #0A0D12;
+  background: var(--bg-media);
   border-bottom: var(--stroke-hairline) solid var(--border-subtle);
 }
 
@@ -1123,7 +1123,7 @@
 }
 
 .field__input::placeholder {
-  color: #8A9BB0;
+  color: var(--text-placeholder);
 }
 
 .field__input:focus {
