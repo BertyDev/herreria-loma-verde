@@ -158,6 +158,8 @@ export function initGalleryComparator(ctx = {}) {
     const infoEl = showcase.querySelector('.works-showcase__info');
     const mobileShowcase = window.matchMedia?.('(max-width: 767px)');
     let flight = null;
+    let loadToken = 0;
+    let preloadObserver = null;
 
     // La altura del panel cambia con el largo de cada ficha y mueve las flechas
     // justo cuando el visitante vuelve a pulsarlas. En móvil se reserva la altura
@@ -185,7 +187,66 @@ export function initGalleryComparator(ctx = {}) {
       infoEl.style.minHeight = maxHeight ? `${Math.ceil(maxHeight)}px` : '';
     };
 
+    // Las tarjetas ocultas no disparan la carga diferida: se precalientan al acercarse.
+    // shortcut: son 8 fotos (≈420 KB); si crece el catálogo, precargar solo la activa y la siguiente.
+    const preloadShowcaseImages = () => {
+      for (const item of items) {
+        const img = item.el.querySelector('img');
+        if (!img) continue;
+        img.loading = 'eager';
+        img.decode?.().catch(() => {});
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      preloadObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        preloadObserver?.disconnect();
+        preloadShowcaseImages();
+      }, { rootMargin: '400px 0px' });
+      preloadObserver.observe(showcase);
+    } else {
+      preloadShowcaseImages();
+    }
+
+    const revealMobileSlide = (activeEl) => {
+      showcase.classList.remove('is-loading');
+      if (!ctx.reducedMotion && activeEl.animate) {
+        activeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+      }
+    };
+
+    // Si la foto todavía no está lista, el aviso evita que el escenario quede vacío.
+    const prepareMobileSlide = (activeEl) => {
+      const token = (loadToken += 1);
+      const img = activeEl.querySelector('img');
+      if (!img) {
+        revealMobileSlide(activeEl);
+        return;
+      }
+      const needsLoad = !img.complete || !img.naturalWidth;
+      if (!needsLoad) {
+        showcase.classList.remove('is-loading');
+        return;
+      }
+      img.loading = 'eager';
+      showcase.classList.add('is-loading');
+      const ready = img.decode
+        ? img.decode().catch(() => {})
+        : new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        });
+      ready.then(() => {
+        if (token !== loadToken) return;
+        revealMobileSlide(activeEl);
+      });
+    };
+
     const render = (idx, { animate = true } = {}) => {
+      if (!mobileShowcase?.matches || !animate) {
+        loadToken += 1;
+        showcase.classList.remove('is-loading');
+      }
       activeIndex = nextIndex(idx, 0, slides.length);
       const item = items[activeIndex];
       const origin = animate && !mobileShowcase?.matches && thumbs[activeIndex]
@@ -222,9 +283,9 @@ export function initGalleryComparator(ctx = {}) {
       const activeEl = slides[activeIndex];
       if (!origin) {
         // En móvil el vuelo desde la miniatura se percibe como un cambio de
-        // tamaño del carrusel: se sustituye por un fundido breve.
-        if (animate && mobileShowcase?.matches && !ctx.reducedMotion && activeEl.animate) {
-          activeEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'ease-out' });
+        // tamaño del carrusel: se espera la foto y se revela con un fundido.
+        if (animate && mobileShowcase?.matches) {
+          prepareMobileSlide(activeEl);
         }
         return;
       }
@@ -327,6 +388,10 @@ export function initGalleryComparator(ctx = {}) {
       if (infoHeightRaf) return;
       infoHeightRaf = requestAnimationFrame(() => {
         infoHeightRaf = 0;
+        if (!mobileShowcase?.matches) {
+          loadToken += 1;
+          showcase.classList.remove('is-loading');
+        }
         syncShowcaseInfoHeight();
       });
     };
@@ -353,6 +418,9 @@ export function initGalleryComparator(ctx = {}) {
       grid.removeEventListener('click', onStageClick, true);
       window.removeEventListener('resize', onShowcaseResize);
       if (infoHeightRaf) cancelAnimationFrame(infoHeightRaf);
+      preloadObserver?.disconnect();
+      loadToken += 1;
+      showcase.classList.remove('is-loading');
     });
 
 
