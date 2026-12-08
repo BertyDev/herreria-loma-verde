@@ -78,7 +78,7 @@ test('legacy kit and Wikimedia stock files are removed', () => {
   assert.deepEqual(stockLeft, [], `stock photos left behind: ${stockLeft.join(', ')}`);
 });
 
-test('brand logos, favicons, nojekyll and robots.txt stay intact', () => {
+test('brand logos, favicons, nojekyll, public robots.txt and sitemap.xml stay intact', () => {
   assert.deepEqual(pngSize('assets/img/logo-monograma.png'), [512, 512]);
   assert.deepEqual(pngSize('assets/img/favicon-32.png'), [32, 32]);
   assert.deepEqual(pngSize('assets/img/favicon-192.png'), [192, 192]);
@@ -87,11 +87,12 @@ test('brand logos, favicons, nojekyll and robots.txt stay intact', () => {
   assert.ok(exists('assets/img/favicon.ico'));
   assert.ok(exists('.nojekyll'));
   const robots = read('robots.txt').replace(/\r\n/g, '\n');
-  assert.match(robots, /User-agent:\s*WhatsApp\nAllow:\s*\//);
-  assert.match(robots, /User-agent:\s*facebookexternalhit\nAllow:\s*\//);
-  assert.match(robots, /User-agent:\s*Twitterbot\nAllow:\s*\//);
-  assert.match(robots, /User-agent:\s*LinkedInBot\nAllow:\s*\//);
-  assert.match(robots, /User-agent:\s*\*\nDisallow:\s*\//);
+  assert.match(robots, /User-agent:\s*\*\nAllow:\s*\//);
+  assert.doesNotMatch(robots, /^Disallow:\s*\/$/m, 'robots.txt must not block root crawling');
+  assert.match(robots, /Sitemap:\s*https:\/\/herrerialomaverde\.com\.ar\/sitemap\.xml/);
+  assert.ok(exists('sitemap.xml'), 'sitemap.xml missing');
+  const sitemap = read('sitemap.xml');
+  assert.match(sitemap, /<loc>https:\/\/herrerialomaverde\.com\.ar\/<\/loc>/);
 });
 
 test('local GSAP vendor files exist and fit budget under 45 KB gzipped', () => {
@@ -198,19 +199,21 @@ const plainText = (s) => s
   .replace(/\s+/g, ' ')
   .trim();
 
-test('head carries approved metadata, fonts, noindex and valid JSON-LD', () => {
+test('head carries approved production domain metadata, canonical, fonts and valid JSON-LD', () => {
   const doc = html();
   assert.match(doc, /<html lang="es">/);
   assert.match(doc, /<title>Herrería Loma Verde \| Herrería de Obra y Diseño en Escobar<\/title>/);
   assert.match(doc, /<meta name="theme-color" content="#0D0F12">/i);
-  assert.match(doc, /<meta name="robots" content="noindex">/);
-  assert.doesNotMatch(doc, /<link rel="canonical"/);
-  assert.match(doc, /<meta property="og:url" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/">/);
-  assert.match(doc, /<meta property="og:image" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
-  assert.match(doc, /<meta property="og:image:secure_url" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
+  assert.doesNotMatch(doc, /noindex/i, 'production domain must be indexable');
+  assert.doesNotMatch(doc, /github\.io/i, 'legacy github.io URL must not remain in index.html');
+  assert.match(doc, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.match(doc, /<link rel="canonical" href="https:\/\/herrerialomaverde\.com\.ar\/">/);
+  assert.match(doc, /<meta property="og:url" content="https:\/\/herrerialomaverde\.com\.ar\/">/);
+  assert.match(doc, /<meta property="og:image" content="https:\/\/herrerialomaverde\.com\.ar\/assets\/share\.jpg">/);
+  assert.match(doc, /<meta property="og:image:secure_url" content="https:\/\/herrerialomaverde\.com\.ar\/assets\/share\.jpg">/);
   assert.match(doc, /<meta property="og:image:width" content="1200">/);
   assert.match(doc, /<meta property="og:image:height" content="630">/);
-  assert.match(doc, /<meta name="twitter:image" content="https:\/\/bertydev\.github\.io\/herreria-loma-verde\/assets\/share\.jpg">/);
+  assert.match(doc, /<meta name="twitter:image" content="https:\/\/herrerialomaverde\.com\.ar\/assets\/share\.jpg">/);
   assert.match(doc, /Barlow\+Condensed:wght@700;800/);
   assert.match(doc, /Inter:wght@400;500;600/);
   assert.match(doc, /JetBrains\+Mono:wght@500/);
@@ -224,8 +227,9 @@ test('head carries approved metadata, fonts, noindex and valid JSON-LD', () => {
   const graph = JSON.parse(ldBlocks[0][1])['@graph'];
   const biz = graph.find((x) => x['@type'] === 'HomeAndConstructionBusiness');
   assert.equal(biz.address.streetAddress, 'Los Tilos 686');
-  assert.equal(biz.url, 'https://bertydev.github.io/herreria-loma-verde/');
-  assert.equal(biz.image, 'https://bertydev.github.io/herreria-loma-verde/assets/share.jpg');
+  assert.equal(biz.url, 'https://herrerialomaverde.com.ar/');
+  assert.equal(biz.image, 'https://herrerialomaverde.com.ar/assets/share.jpg');
+  assert.equal(biz.logo, 'https://herrerialomaverde.com.ar/assets/img/logo-monograma.png');
   assert.equal(biz.telephone, '+54 3484 398634');
   assert.equal(biz.openingHoursSpecification[0].opens, '07:00');
   assert.equal(biz.openingHoursSpecification[0].closes, '19:00');

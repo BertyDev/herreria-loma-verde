@@ -5,8 +5,8 @@ Sitio estático de **Herrería Loma Verde** (Escobar, Zona Norte) con diseño **
 ## Arquitectura y rendimiento
 - **CSS modular (`assets/css/`):** `tokens.css`, `base.css`, `layout.css`, `sections.css`, `effects.css`.
 - **JS modular (`assets/js/` + `assets/vendor/`):** GSAP 3.12.7 + ScrollTrigger locales + 8 módulos ES nativos (`~53 KB` JS gzipped total, debajo del presupuesto de `80 KB`).
-- **Despliegue:** archivos estáticos con rutas relativas listos para GitHub Pages y futuro hosting Oracle Cloud / OKE / nginx.
-- **Índice:** bloqueado con `<meta name="robots" content="noindex">` y `robots.txt` (`Disallow: /`) hasta definir dominio final y confirmar publicación pública con Julio.
+- **Despliegue:** archivos estáticos con rutas relativas publicados en `https://herrerialomaverde.com.ar/` (GitHub Pages con `CNAME`), compatibles también con Oracle Cloud / OKE / nginx.
+- **Índice y SEO:** indexación pública activa (`canonical`, `og:url`, `og:image`, JSON-LD `HomeAndConstructionBusiness` + `FAQPage`, `robots.txt` y `sitemap.xml`).
 
 ## Tests
 ```powershell
@@ -34,7 +34,7 @@ Las 9 obras fueron curadas desde el archivo real enviado por Julio y su perfil o
 | `obra-03-mesa-base-geometrica.webp` | Base Estructural para Mesa | Diseño y Parrillas | `1024×1024` + `480w` |
 | `obra-04-biblioteca-hierro-madera.webp` | Biblioteca a Medida Hierro y Madera | Diseño y Parrillas | `1024×1024` + `480w` |
 
-## Checklist antes de publicar e indexar
-1. Confirmar con Julio el visto bueno final del diseño y las 9 fotos tomadas de `@herrerialomaverde`.
-2. Definir dominio definitivo y, solo entonces, quitar `<meta name="robots" content="noindex">` de `index.html`, borrar `robots.txt` y agregar `canonical`, `og:url` y `og:image` absolutos.
-3. Correr `node --test tests/page.test.mjs tests/modules.test.mjs` antes de mergear a `main`.
+## Checklist de despliegue
+1. Verificar `node --test tests/page.test.mjs tests/modules.test.mjs` en verde antes de subir a `main`.
+2. Hacer `git pull --rebase origin main` antes de pushear para conservar el archivo `CNAME` configurado en GitHub Pages.
+3. Registrar `https://herrerialomaverde.com.ar/sitemap.xml` en Google Search Console para acelerar la indexación.

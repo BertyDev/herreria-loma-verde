@@ -1,26 +1,6 @@
-User-agent: WhatsApp
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: Facebot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-User-agent: TelegramBot
-Allow: /
-
-User-agent: Discordbot
-Allow: /
-
-User-agent: Slackbot
-Allow: /
-
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /docs/
+Disallow: /tests/
+
+Sitemap: https://herrerialomaverde.com.ar/sitemap.xml
