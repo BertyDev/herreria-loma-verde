@@ -109,7 +109,7 @@
   border: var(--stroke-beam) solid var(--accent-forge);
   background: var(--accent-forge);
   color: var(--bg-canvas);
-  font-size: 1.125rem;
+  font-size: var(--text-button-lg);
   --mouse-x: 50%;
   --mouse-y: 50%;
 }

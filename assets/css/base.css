@@ -42,8 +42,8 @@ html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 100%;
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
@@ -157,8 +157,8 @@ blockquote {
   background: var(--accent-forge);
   color: var(--bg-canvas);
   font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: var(--text-label);
+  font-weight: 500;
   border-radius: var(--radius-sm);
   transition: top 0.15s ease;
 }
@@ -175,9 +175,9 @@ blockquote {
 /* Tipografía */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-secondary);
   display: inline-flex;
@@ -195,10 +195,10 @@ blockquote {
 
 .t-display {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5.8vw + 1.2rem, 5.25rem);
+  font-size: var(--text-display);
   font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.02em;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
   text-transform: uppercase;
   text-wrap: balance;
   color: var(--text-primary);
@@ -206,10 +206,10 @@ blockquote {
 
 .t-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 2.8vw + 1rem, 3.25rem);
+  font-size: var(--text-h2);
   font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
   text-transform: uppercase;
   text-wrap: balance;
   color: var(--text-primary);
@@ -217,9 +217,9 @@ blockquote {
 
 .t-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 0.8vw + 1.1rem, 1.65rem);
+  font-size: var(--text-h3);
   font-weight: 700;
-  line-height: 1.12;
+  line-height: var(--leading-subheading);
   letter-spacing: 0;
   text-transform: uppercase;
   text-wrap: balance;
@@ -227,27 +227,27 @@ blockquote {
 }
 
 .t-body {
-  font-size: clamp(1rem, 0.15vw + 0.96rem, 1.05rem);
+  font-size: var(--text-body);
   font-weight: 400;
   text-wrap: pretty;
   color: var(--text-secondary);
-  max-width: 60ch;
+  max-width: var(--measure-prose);
 }
 
 .t-spec {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-secondary);
 }
 
 .t-cota {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: var(--tracking-label-wide);
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -262,7 +262,7 @@ blockquote {
   padding: 0.75rem 1.4rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-size: 1.0625rem;
+  font-size: var(--text-button);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -277,7 +277,7 @@ blockquote {
 .btn--sm {
   min-height: 44px;
   padding: 0.5rem 1rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-button-sm);
 }
 
 /* Contraste WCAG AA (6.15:1): texto carbón #0D0F12 sobre naranja fragua #FF5A1F */
@@ -310,6 +310,13 @@ blockquote {
 .btn__icon {
   width: 18px;
   height: 18px;
+  flex: none;
+}
+
+/* Flechas dibujadas: los glifos →/← no están en las fuentes cargadas */
+.icon-arrow {
+  width: 1em;
+  height: 1em;
   flex: none;
 }
 

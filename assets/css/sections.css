@@ -36,9 +36,9 @@
 .reg-mark {
   position: absolute;
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: var(--text-label);
   color: var(--text-muted);
-  line-height: 1;
+  line-height: var(--leading-none);
 }
 
 .reg-mark--tl {
@@ -101,6 +101,15 @@
   max-width: 650px;
 }
 
+/* h1 monótono en todos los anchos: la misma rampa, sin salto por breakpoint */
+.hero__content .t-display {
+  font-size: var(--text-display-hero);
+}
+
+.hero__content .t-body {
+  max-width: var(--measure-hero);
+}
+
 .hero__frame.is-welding {
   border-right-color: rgba(56, 189, 248, 0.58);
   border-bottom-color: rgba(255, 90, 31, 0.62);
@@ -157,10 +166,6 @@
     max-width: min(59%, 650px);
   }
 
-  .hero__content .t-display {
-    font-size: clamp(2.75rem, 4.35vw + 0.85rem, 4.55rem);
-  }
-
   .hero__welder {
     width: clamp(300px, 32vw, 435px);
     right: 2px;
@@ -212,17 +217,12 @@
   }
 
   .hero__content .t-body {
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: var(--text-body-hero-compact);
+    line-height: var(--leading-compact);
   }
 
   .hero__welder {
     width: clamp(170px, 50vw, 240px);
-  }
-
-  .hero__specbar li {
-    padding: 0.5rem 0.9rem;
-    font-size: 0.6875rem;
   }
 
   .hero__actions {
@@ -233,7 +233,7 @@
   .hero__actions .btn {
     width: 100%;
     padding: 0.65rem 1rem;
-    font-size: 0.96875rem;
+    font-size: var(--text-button-sm);
     text-align: center;
   }
 }
@@ -245,12 +245,12 @@
   }
 
   .hero__content .t-display {
-    font-size: 2.4rem;
+    font-size: var(--text-display-hero-xs);
   }
 
   .hero__content .t-body {
-    font-size: 0.9rem;
-    line-height: 1.45;
+    font-size: var(--text-body-hero-compact-xs);
+    line-height: var(--leading-compact-xs);
   }
 
   .hero .hero__actions .btn--ghost,
@@ -278,9 +278,9 @@
 .hero__specbar li {
   padding: 0.9rem 1.15rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--tracking-label);
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -402,9 +402,9 @@
 
 .service-card__code {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.09em;
+  letter-spacing: var(--tracking-label);
   color: var(--accent-forge);
 }
 
@@ -420,16 +420,20 @@
 
 .service-card__spec {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   color: var(--text-secondary);
+}
+
+.service-card .t-h3 {
+  margin-block-end: 0.5rem;
 }
 
 .service-card__cta {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 500;
-  letter-spacing: 0.07em;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--accent-forge);
   min-height: 44px;
@@ -533,8 +537,8 @@
   background: rgba(13, 15, 18, 0.9);
   border: var(--stroke-hairline) solid var(--border-strong);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
+  font-size: var(--text-label-micro);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-primary);
   pointer-events: none;
@@ -559,7 +563,7 @@
   .comparator__tag {
     top: 0.55rem;
     padding: 0.25rem 0.5rem;
-    font-size: 0.6875rem;
+    font-size: var(--text-label-micro);
   }
 
   .comparator__tag--left {
@@ -608,7 +612,7 @@
 }
 
 .featured-work__meta .t-h2 {
-  font-size: clamp(1.75rem, 2.2vw + 1rem, 2.75rem);
+  font-size: var(--text-h2-featured);
 }
 
 .featured-work__meta {
@@ -640,7 +644,8 @@
   justify-content: space-between;
   gap: 1rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-none);
 }
 
 .spec-list span:first-child {
@@ -759,7 +764,7 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
   background: transparent;
   color: var(--text-primary);
   font-size: 1.1rem;
-  line-height: 1;
+  line-height: var(--leading-none);
   cursor: pointer;
   transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
 }
@@ -993,8 +998,8 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
   border: var(--stroke-hairline) solid var(--border-strong);
   background: var(--bg-canvas);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: var(--text-label);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1051,14 +1056,15 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
 
 .process-aside__list strong {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.06em;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .process-aside__list span {
-  font-size: 0.9rem;
+  font-size: var(--text-meta);
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -1088,17 +1094,17 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
 
 .stat-cell__num {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3vw + 0.7rem, 3rem);
+  font-size: var(--text-stat);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  line-height: 1;
+  line-height: var(--leading-none);
   color: var(--text-primary);
   display: inline-block;
   transform-origin: left center;
 }
 
 .stat-cell__label {
-  font-size: 0.92rem;
+  font-size: var(--text-meta);
   color: var(--text-secondary);
 }
 
@@ -1148,7 +1154,7 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
 .review-card blockquote {
   font-size: 1rem;
   color: var(--text-primary);
-  line-height: 1.55;
+  line-height: var(--leading-quote);
   text-wrap: pretty;
 }
 
@@ -1169,15 +1175,15 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
   background: var(--bg-canvas);
   border: var(--stroke-hairline) solid var(--accent-forge);
   font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: var(--text-label);
+  font-weight: 500;
   color: var(--accent-forge);
   flex: none;
 }
 
 .review-stars {
   color: var(--accent-forge);
-  font-size: 0.8rem;
+  font-size: var(--text-label);
   letter-spacing: 0.14em;
   display: block;
 }
@@ -1328,8 +1334,8 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
 
 .field__label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   color: var(--text-secondary);
 }
@@ -1342,7 +1348,7 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
   border: var(--stroke-hairline) solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 0.98rem;
+  font-size: var(--text-input);
 }
 
 .field__input::placeholder {
@@ -1395,8 +1401,8 @@ textarea.field__input {
   background: var(--bg-canvas);
   color: var(--text-secondary);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   text-align: center;
   line-height: 1.25;
@@ -1406,7 +1412,7 @@ textarea.field__input {
   background: var(--accent-forge);
   border-color: var(--accent-forge);
   color: var(--bg-canvas);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .finish-selected-row {
@@ -1429,9 +1435,9 @@ textarea.field__input {
 
 .link-inline {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--tracking-label);
   color: var(--accent-arc);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1451,8 +1457,8 @@ textarea.field__input {
 
 .quote-preview__text {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.5;
+  font-size: var(--text-label);
+  line-height: var(--leading-compact);
   color: var(--text-primary);
   text-wrap: pretty;
   word-break: break-word;
@@ -1477,7 +1483,7 @@ textarea.field__input {
 
 .quote-status {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--accent-arc);
   min-height: 1.1rem;
 }
