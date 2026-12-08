@@ -1,6 +1,6 @@
 // Interactive Finishes Swatch, WhatsApp Pre-Qualifier ("El Sello en Caliente") & Post-Hero FAB
 
-const WA_BASE = 'https://wa.me/5493484398634?text=';
+const WA_BASE = 'https://wa.me/5493484368634?text=';
 const DRAFT_KEY = 'hlv_quote_draft_v1';
 
 export function buildWhatsAppMessage({ type, measures, finish, zone, notes } = {}) {
@@ -248,7 +248,7 @@ export function initFinishesQuote(ctx = {}) {
       openWhatsAppUrl(url, window);
       if (statusEl) {
         statusEl.textContent =
-          'Abriendo WhatsApp con tu consulta... Si no se abrió, tocá "Copiar mensaje" o llamá al 03484-398634.';
+          'Abriendo WhatsApp con tu consulta... Si no se abrió, tocá "Copiar mensaje" o llamá al 03484-368634.';
       }
     };
     form.addEventListener('submit', onSubmit);
@@ -270,7 +270,7 @@ export function initFinishesQuote(ctx = {}) {
       if (copied) {
         copyBtn.textContent = 'Mensaje copiado ✓';
         if (statusEl) {
-          statusEl.textContent = 'Mensaje copiado. Pegalo en WhatsApp al 03484-398634.';
+          statusEl.textContent = 'Mensaje copiado. Pegalo en WhatsApp al 03484-368634.';
         }
         if (copyTimer) clearTimeout(copyTimer);
         copyTimer = window.setTimeout(() => {
@@ -279,7 +279,7 @@ export function initFinishesQuote(ctx = {}) {
         }, 2400);
       } else if (statusEl) {
         statusEl.textContent =
-          'Copiá el texto de la vista previa arriba y envialo por WhatsApp al 03484-398634.';
+          'Copiá el texto de la vista previa arriba y envialo por WhatsApp al 03484-368634.';
       }
     };
     copyBtn.addEventListener('click', onCopyClick);

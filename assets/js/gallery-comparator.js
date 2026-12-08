@@ -280,7 +280,7 @@ export function initGalleryComparator(ctx = {}) {
         }
         if (waEl) {
           const msg = `Hola Julio! Vi la obra "${item.title}" en la web y quiero consultar por un trabajo similar.`;
-          waEl.href = `https://wa.me/5493484398634?text=${encodeURIComponent(msg)}`;
+          waEl.href = `https://wa.me/5493484368634?text=${encodeURIComponent(msg)}`;
         }
       };
 

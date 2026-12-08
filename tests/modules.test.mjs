@@ -107,7 +107,7 @@ test('buildWhatsAppMessage formats readable live preview matching URL payload', 
       zone: 'Loma Verde',
       notes: 'Referencia: Pérgola Cochera',
     }),
-    `https://wa.me/5493484398634?text=${encodeURIComponent(msg)}`,
+    `https://wa.me/5493484368634?text=${encodeURIComponent(msg)}`,
   );
 });
 
@@ -119,8 +119,8 @@ test('buildWhatsAppUrl encodes full payload cleanly on Julio verified WhatsApp n
     zone: 'Loma Verde, Escobar',
     notes: 'Tengo plano & fotos #1? Con urgencia\nSegunda línea',
   });
-  assert.ok(url.startsWith('https://wa.me/5493484398634?text='));
-  const rawQuery = url.slice('https://wa.me/5493484398634?text='.length);
+  assert.ok(url.startsWith('https://wa.me/5493484368634?text='));
+  const rawQuery = url.slice('https://wa.me/5493484368634?text='.length);
   assert.doesNotMatch(rawQuery, /[&#?]/, 'special query chars must be encoded');
   const decoded = decodeURIComponent(rawQuery);
   assert.ok(decoded.includes('Portón / Automatización'));
@@ -147,8 +147,8 @@ test('openWhatsAppUrl avoids noopener window-feature bug and does not double-nav
     open: (...args) => { openedArgs = args; return fakePopup; },
     location: { href: 'https://example.com/' },
   };
-  openWhatsAppUrl('https://wa.me/5493484398634?text=Hola', fakeWin);
-  assert.deepEqual(openedArgs, ['https://wa.me/5493484398634?text=Hola', '_blank']);
+  openWhatsAppUrl('https://wa.me/5493484368634?text=Hola', fakeWin);
+  assert.deepEqual(openedArgs, ['https://wa.me/5493484368634?text=Hola', '_blank']);
   assert.equal(fakePopup.opener, null, 'must null out popup opener safely');
   assert.equal(fakeWin.location.href, 'https://example.com/', 'must NOT navigate current tab when popup opened');
 
@@ -156,8 +156,8 @@ test('openWhatsAppUrl avoids noopener window-feature bug and does not double-nav
     open: () => null,
     location: { href: 'https://example.com/' },
   };
-  openWhatsAppUrl('https://wa.me/5493484398634?text=Hola', blockedWin);
-  assert.equal(blockedWin.location.href, 'https://wa.me/5493484398634?text=Hola', 'must fallback when popup blocked');
+  openWhatsAppUrl('https://wa.me/5493484368634?text=Hola', blockedWin);
+  assert.equal(blockedWin.location.href, 'https://wa.me/5493484368634?text=Hola', 'must fallback when popup blocked');
 });
 
 test('computeWeldCycle alternates 1.4s active MIG weld burst and 1.6s pause', () => {

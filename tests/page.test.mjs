@@ -230,7 +230,7 @@ test('head carries approved production domain metadata, canonical, fonts and val
   assert.equal(biz.url, 'https://herrerialomaverde.com.ar/');
   assert.equal(biz.image, 'https://herrerialomaverde.com.ar/assets/share.jpg');
   assert.equal(biz.logo, 'https://herrerialomaverde.com.ar/assets/img/logo-monograma.png');
-  assert.equal(biz.telephone, '+54 3484 398634');
+  assert.equal(biz.telephone, '+54 3484 368634');
   assert.equal(biz.openingHoursSpecification[0].opens, '07:00');
   assert.equal(biz.openingHoursSpecification[0].closes, '19:00');
   assert.ok(biz.sameAs.includes('https://www.instagram.com/herrerialomaverde/'));
@@ -259,7 +259,7 @@ test('verified Julio facts are present and forbidden claims or stock are complet
     'Pablo',
     'Muy buena herrería en Escobar. La mejor de la zona.',
     'Los Tilos 686',
-    '03484-398634',
+    '03484-368634',
     'Pérgolas y Techos de Galería',
     'Cerco Perimetral de Pileta',
     'Frente de Parrilla y Bajoparrilla',
@@ -276,6 +276,7 @@ test('verified Julio facts are present and forbidden claims or stock are complet
   assert.doesNotMatch(doc, /viviendas\s+modulares/i, 'discontinued service must not appear');
   assert.doesNotMatch(doc, /photo-f\d/i, 'legacy stock filename found');
   assert.doesNotMatch(doc, /creditos\.html/i, 'legacy credits page link found');
+  assert.doesNotMatch(doc, /398634/, 'wrong phone number 398634 must not appear');
 });
 
 test('nine real works, bespoke comparator blueprint SVG and four non-epoxy finishes exist', () => {
@@ -316,7 +317,7 @@ test('navigation, landmarks, internal anchors, overlays and WhatsApp links are v
   const waLinks = [...doc.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)].map((m) => m[1]);
   assert.ok(waLinks.length >= 4, 'expected at least 4 WhatsApp links');
   for (const link of waLinks) {
-    assert.match(link, /^https:\/\/wa\.me\/5493484398634\?text=/, `wrong WhatsApp number in ${link}`);
+    assert.match(link, /^https:\/\/wa\.me\/5493484368634\?text=/, `wrong WhatsApp number in ${link}`);
   }
 });
 
