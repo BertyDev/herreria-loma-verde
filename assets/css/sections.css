@@ -704,22 +704,15 @@
 
 .works-showcase__track {
   position: relative;
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 0.35rem;
 }
 
-.works-showcase__track .work-card {
-  flex: 0 0 86%;
-  scroll-snap-align: center;
+/* Sin JS todavía solo se ve la primera obra, con la misma geometría que el estado final: evita el CLS. */
+.works-showcase:not(.is-ready) .works-showcase__track .work-card:first-child {
+  width: 100%;
 }
 
-.works-showcase.is-ready .works-showcase__track {
-  display: block;
-  overflow: visible;
-  padding-bottom: 0;
+.works-showcase:not(.is-ready) .works-showcase__track .work-card:not(:first-child) {
+  display: none;
 }
 
 html.js-gsap .works-showcase.is-ready .work-card {
