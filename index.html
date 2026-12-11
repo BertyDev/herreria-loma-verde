@@ -960,8 +960,8 @@
               <div class="stack-xs">
                 <span class="t-spec accent-forge-text">PASO 1 DE 2 // TUS DATOS</span>
                 <p class="t-body viz-notice">Tu foto original se envía a Google (Gemini) para generar la imagen y no
-                  se guarda. La imagen generada, tu nombre, tu email y tu teléfono se guardan en una planilla privada
-                  del taller para que Julio pueda presupuestar y contactarte.</p>
+                  se guarda. Si generás una imagen, guardamos tus datos y el resultado en una planilla privada del
+                  taller para poder asesorarte.</p>
               </div>
 
               <div class="viz-contact-fields">
@@ -988,7 +988,7 @@
                 <input class="viz-check__input" id="viz-consentimiento" name="consentimiento" type="checkbox"
                   value="si" required>
                 <span class="viz-check__text">Acepto que el taller guarde mis datos y la imagen generada para
-                  contactarme por el presupuesto.</span>
+                  contactarme por este proyecto.</span>
               </label>
 
               <p class="t-spec viz-contact-hint" id="viz-contact-hint" aria-live="polite"></p>
@@ -1141,9 +1141,10 @@
             </div>
 
             <div class="viz-result-actions">
-              <button class="btn btn--ghost" id="viz-descargar" type="button">Descargar imagen</button>
-              <button class="btn btn--ghost" id="viz-reintentar" type="button">Marcar la zona y reintentar</button>
-              <button class="btn btn--forge" id="viz-whatsapp" type="button">Pedir presupuesto por esto</button>
+              <button class="btn btn--forge viz-result-actions__primary" id="viz-whatsapp" type="button">Hablar con
+                Julio por WhatsApp</button>
+              <button class="btn btn--ghost" id="viz-descargar" type="button">Descargar</button>
+              <button class="btn btn--ghost" id="viz-reintentar" type="button">Ajustar zona</button>
             </div>
           </div>
         </div>
