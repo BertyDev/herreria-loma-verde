@@ -372,7 +372,7 @@ test('review fixes: scroll lock targets html, overlays guard rAF and trap focus,
   // 5. Comparator 1:1 lock (no desktop max-height mismatch), clipped pane label, WCAG placeholder, drawer 06
   assert.doesNotMatch(sections, /\.comparator\s*\{[^}]*max-height:\s*640px/);
   assert.doesNotMatch(sections, /\.field__input::placeholder\s*\{[^}]*var\(--text-muted\)/);
-  assert.match(doc, /Cotizador rápido<span>06<\/span>/);
+  assert.match(doc, /Cotizador rápido<span>07<\/span>/);
   assert.doesNotMatch(doc, /y="42"[^>]*>CHAPA ACANALADA/);
 
   // 6. Desktop WhatsApp tooltip reveals on hover/focus-within (never obscures text while scrolling), mobile hero CTAs full width
@@ -492,4 +492,34 @@ test('critique polish fixes: conversion CTAs, live WhatsApp preview, balanced ta
   assert.match(navJs, /querySelector\('\.skip-link'\)/);
   assert.match(galJs, /getElementById\('wa-fab'\)/);
   assert.match(galJs, /querySelector\('\.skip-link'\)/);
+});
+
+test('visualizador section exists with contact fields, matching finishes, renumbered eyebrows and no-JS fallback', () => {
+  const doc = html();
+  assert.match(doc, /<section[^>]*id="visualizador"[^>]*aria-labelledby="visualizador-title"/);
+  assert.match(doc, /<p class="eyebrow">03 \/\/ VISUALIZADOR<\/p>/);
+  assert.match(doc, /id="visualizador-title"/);
+
+  const swatchFinishes = [...doc.matchAll(/data-finish="([^"]+)"/g)].map((m) => m[1]);
+  const vizFinishes = [...doc.matchAll(/data-viz-terminacion="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(swatchFinishes.length, 4);
+  assert.deepEqual(vizFinishes, swatchFinishes);
+
+  assert.match(doc, /id="viz-nombre"[^>]*autocomplete="name"/);
+  assert.match(doc, /id="viz-email"[^>]*autocomplete="email"/);
+  assert.match(doc, /id="viz-telefono"[^>]*autocomplete="tel"[^>]*inputmode="tel"|id="viz-telefono"[^>]*inputmode="tel"[^>]*autocomplete="tel"/);
+  assert.match(doc, /id="viz-consentimiento"[^>]*type="checkbox"|type="checkbox"[^>]*id="viz-consentimiento"/);
+
+  assert.match(doc, /Visualizador<span>03<\/span>/);
+  assert.match(doc, /Cotizador rápido<span>07<\/span>/);
+  assert.match(doc, /<p class="eyebrow">04 \/\/ METODOLOGÍA<\/p>/);
+  assert.match(doc, /<p class="eyebrow">05 \/\/ RESPALDO DE TALLER<\/p>/);
+  assert.match(doc, /<p class="eyebrow">06 \/\/ CONSULTAS FRECUENTES<\/p>/);
+  assert.match(doc, /<p class="eyebrow">07 \/\/ TERMINACIONES Y COTIZADOR<\/p>/);
+
+  assert.match(doc, /id="viz-app"[^>]*\bhidden\b/);
+  assert.match(
+    doc,
+    /id="visualizador"[\s\S]*?href="https:\/\/wa\.me\/5493484368634\?text=[^"]+"[^>]*target="_blank"[^>]*rel="noopener"/,
+  );
 });
