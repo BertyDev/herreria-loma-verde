@@ -526,4 +526,16 @@ test('visualizador section exists with contact fields, matching finishes, renumb
     doc,
     /id="visualizador"[\s\S]*?href="https:\/\/wa\.me\/5493484368634\?text=[^"]+"[^>]*target="_blank"[^>]*rel="noopener"/,
   );
+
+  // Every CSS custom property used in .viz-* rules must exist in tokens.css
+  const tokensCss = read('assets/css/tokens.css');
+  const definedTokens = new Set([...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
+  const sectionsCss = read('assets/css/sections.css');
+  const vizBlock = sectionsCss.slice(sectionsCss.indexOf('VISUALIZADOR IA'));
+  for (const m of vizBlock.matchAll(/var\((--[a-z0-9-]+)\)/gi)) {
+    assert.ok(definedTokens.has(m[1]), `undefined CSS token in .viz-* styles: ${m[1]}`);
+  }
+
+  // Inline contact validation feedback container exists
+  assert.match(doc, /id="viz-contact-hint"/);
 });

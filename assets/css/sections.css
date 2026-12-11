@@ -1650,7 +1650,7 @@ textarea.field__input {
 
 .viz-notice,
 .viz-instructions {
-  font-size: var(--text-small);
+  font-size: var(--text-meta);
   color: var(--text-secondary);
 }
 
@@ -1672,9 +1672,14 @@ textarea.field__input {
 }
 
 .viz-check__text {
-  font-size: var(--text-small);
+  font-size: var(--text-meta);
   color: var(--text-primary);
   line-height: var(--leading-body);
+}
+
+.viz-contact-hint {
+  color: var(--accent-arc);
+  min-height: 1.1rem;
 }
 
 .viz-upload-label {
@@ -1709,10 +1714,10 @@ textarea.field__input {
 
 .viz-error {
   border: var(--stroke-hairline) solid var(--accent-forge);
-  background: var(--bg-elevated);
+  background: var(--bg-surface-elevated);
   padding: 0.85rem 1rem;
   color: var(--text-primary);
-  font-size: var(--text-small);
+  font-size: var(--text-meta);
   display: grid;
   gap: 0.65rem;
 }

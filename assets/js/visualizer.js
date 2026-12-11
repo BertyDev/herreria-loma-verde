@@ -171,6 +171,7 @@ export function initVisualizer(ctx = {}) {
   const emailInput = document.getElementById('viz-email');
   const telefonoInput = document.getElementById('viz-telefono');
   const consentInput = document.getElementById('viz-consentimiento');
+  const contactHintEl = document.getElementById('viz-contact-hint');
   const fotoInput = document.getElementById('viz-foto');
   const uploadLabel = form?.querySelector('.viz-upload-label');
   const productoGroup = document.getElementById('viz-producto');
@@ -353,8 +354,31 @@ export function initVisualizer(ctx = {}) {
     state.cubierta = val;
   });
 
+  let contactTouched = false;
+
+  const updateContactHint = () => {
+    if (!contactHintEl) return;
+    if (!contactTouched) {
+      contactHintEl.textContent = '';
+      return;
+    }
+    const check = validateContact(getContact());
+    if (!check.ok) {
+      contactHintEl.textContent =
+        check.errores.nombre || check.errores.email || check.errores.telefono || '';
+      return;
+    }
+    if (!consentInput.checked) {
+      contactHintEl.textContent = 'Marcá la casilla de aceptación para habilitar la subida de foto.';
+      return;
+    }
+    contactHintEl.textContent = '';
+  };
+
   const handleContactChange = () => {
+    contactTouched = true;
     clearError();
+    updateContactHint();
     syncControls();
   };
 
