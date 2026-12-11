@@ -6,6 +6,7 @@ import { initGalleryComparator } from './gallery-comparator.js';
 import { initProcessWeld } from './process-weld.js';
 import { initScrollRuler } from './scroll-ruler.js';
 import { initFinishesQuote } from './finishes-quote.js';
+import { initVisualizer } from './visualizer.js';
 
 function boot() {
   const gsap = window.gsap ?? null;
@@ -30,6 +31,7 @@ function boot() {
   initProcessWeld(ctx);
   initScrollRuler(ctx);
   initFinishesQuote(ctx);
+  initVisualizer(ctx);
 }
 
 if (document.readyState === 'loading') {

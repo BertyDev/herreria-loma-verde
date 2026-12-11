@@ -7,6 +7,13 @@ import { computeRulerState, RULER_STOPS } from '../assets/js/scroll-ruler.js';
 import { clampSplit, nextIndex } from '../assets/js/gallery-comparator.js';
 import { buildWhatsAppMessage, buildWhatsAppUrl, openWhatsAppUrl } from '../assets/js/finishes-quote.js';
 import { createWeldSparks } from '../assets/js/process-weld.js';
+import {
+  WORKER_URL,
+  normalizeRect,
+  validateContact,
+  buildVisualizerWhatsAppUrl,
+  shouldUseSliderComparator,
+} from '../assets/js/visualizer.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
   assert.equal(shouldCloseDrawerOnWidth(390), false);
@@ -176,4 +183,68 @@ test('createWeldSparks spawns clamped vertical-seam MIG sparks with gravity and 
     assert.ok(p.gravity > 0);
     assert.ok(p.life > 0 && p.maxLife === p.life);
   }
+});
+
+test('normalizeRect clamps to image bounds and rejects rectangles below 5% or non-positive', () => {
+  assert.deepEqual(normalizeRect({ x: 0.1, y: 0.1, w: 0.5, h: 0.5 }), {
+    x: 0.1,
+    y: 0.1,
+    w: 0.5,
+    h: 0.5,
+  });
+  const clamped = normalizeRect({ x: 0.8, y: 0.5, w: 0.5, h: 0.2 });
+  assert.ok(clamped !== null);
+  assert.ok(Math.abs(clamped.w - 0.2) < 1e-9);
+  assert.equal(normalizeRect({ x: 0.1, y: 0.1, w: 0.04, h: 0.5 }), null);
+  assert.equal(normalizeRect({ x: 0.1, y: 0.1, w: 0.5, h: 0.04 }), null);
+  assert.equal(normalizeRect({ x: 0.1, y: 0.1, w: -0.2, h: 0.5 }), null);
+  assert.equal(normalizeRect({ x: 0.1, y: 0.1, w: 0.5, h: -0.2 }), null);
+});
+
+test('validateContact validates nombre, email and telefono with same rules as Worker', () => {
+  assert.deepEqual(
+    validateContact({ nombre: 'Ana Ruiz', email: 'ana@example.com', telefono: '+54 9 3484 368634' }),
+    { ok: true, errores: {} },
+  );
+  const badName = validateContact({ nombre: 'A', email: 'ana@example.com', telefono: '+54 9 3484 368634' });
+  assert.equal(badName.ok, false);
+  assert.ok(badName.errores.nombre);
+
+  const badEmail = validateContact({ nombre: 'Ana Ruiz', email: 'anaexample.com', telefono: '+54 9 3484 368634' });
+  assert.equal(badEmail.ok, false);
+  assert.ok(badEmail.errores.email);
+
+  const badTelLetters = validateContact({ nombre: 'Ana Ruiz', email: 'ana@example.com', telefono: '3484-abc-123' });
+  assert.equal(badTelLetters.ok, false);
+  assert.ok(badTelLetters.errores.telefono);
+
+  const badTelShort = validateContact({ nombre: 'Ana Ruiz', email: 'ana@example.com', telefono: '12345' });
+  assert.equal(badTelShort.ok, false);
+  assert.ok(badTelShort.errores.telefono);
+});
+
+test('buildVisualizerWhatsAppUrl builds Julio wa.me URL with product, finish and name but never email or phone', () => {
+  assert.match(WORKER_URL, /^https:\/\//);
+  const url = buildVisualizerWhatsAppUrl({
+    producto: 'Pérgola',
+    terminacion: 'Negro Mate (Antióxido + Sintético)',
+    nombre: 'Ana Ruiz',
+    email: 'ana@example.com',
+    telefono: '+54 9 3484 368634',
+  });
+  assert.ok(url.startsWith('https://wa.me/5493484368634?text='));
+  const decoded = decodeURIComponent(url.slice('https://wa.me/5493484368634?text='.length));
+  assert.ok(decoded.includes('Pérgola'));
+  assert.ok(decoded.includes('Negro Mate (Antióxido + Sintético)'));
+  assert.ok(decoded.includes('Ana Ruiz'));
+  assert.ok(!decoded.includes('ana@example.com'));
+  assert.ok(!decoded.includes('3484 368634'));
+});
+
+test('shouldUseSliderComparator enables slider when aspect ratios match within 5% and falls back otherwise', () => {
+  assert.equal(shouldUseSliderComparator(1024, 768, 1200, 896), true);
+  assert.equal(shouldUseSliderComparator(768, 1024, 896, 1200), true);
+  assert.equal(shouldUseSliderComparator(1000, 1000, 1024, 1024), true);
+  assert.equal(shouldUseSliderComparator(1024, 460, 1024, 576), false);
+  assert.equal(shouldUseSliderComparator(0, 768, 1200, 896), false);
 });

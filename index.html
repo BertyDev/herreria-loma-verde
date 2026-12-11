@@ -194,10 +194,11 @@
       <nav class="gate-drawer__nav" aria-label="Navegación móvil">
         <a class="gate-drawer__link" href="#servicios">Servicios<span>01</span></a>
         <a class="gate-drawer__link" href="#obras">Obras<span>02</span></a>
-        <a class="gate-drawer__link" href="#proceso">Metodología<span>03</span></a>
-        <a class="gate-drawer__link" href="#opiniones">Opiniones<span>04</span></a>
-        <a class="gate-drawer__link" href="#preguntas">Preguntas<span>05</span></a>
-        <a class="gate-drawer__link" href="#presupuesto">Cotizador rápido<span>06</span></a>
+        <a class="gate-drawer__link" href="#visualizador">Visualizador<span>03</span></a>
+        <a class="gate-drawer__link" href="#proceso">Metodología<span>04</span></a>
+        <a class="gate-drawer__link" href="#opiniones">Opiniones<span>05</span></a>
+        <a class="gate-drawer__link" href="#preguntas">Preguntas<span>06</span></a>
+        <a class="gate-drawer__link" href="#presupuesto">Cotizador rápido<span>07</span></a>
       </nav>
       <div class="gate-drawer__foot">
         <span class="t-spec">ESCOBAR · LUN–VIE 7–19 · VISITA SIN CARGO 20 KM</span>
@@ -925,11 +926,223 @@
       </div>
     </section>
 
+    <!-- 3B. VISUALIZADOR IA — IMAGEN PRELIMINAR SOBRE TU FOTO -->
+    <section class="section" id="visualizador" aria-labelledby="visualizador-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">03 // VISUALIZADOR</p>
+          <h2 class="t-h2" id="visualizador-title">IMAGINÁ LA HERRERÍA EN TU ESPACIO</h2>
+          <p class="t-body">Subí una foto de tu patio, entrada o frente, elegí producto y terminación, y recibí una imagen
+            preliminar para darte una idea antes de pedir presupuesto.</p>
+        </div>
+
+        <div class="viz-nojs" id="viz-nojs">
+          <p class="t-body">El visualizador necesita JavaScript habilitado. Si preferís, mandanos tu foto directo por
+            WhatsApp y lo vemos con vos.</p>
+          <a class="btn btn--forge"
+            href="https://wa.me/5493484368634?text=Hola%20Julio%2C%20te%20mando%20una%20foto%20de%20mi%20espacio%20para%20ver%20opciones%20de%20herrer%C3%ADa."
+            target="_blank" rel="noopener">Enviar foto por WhatsApp<span class="sr-only"> (se abre en nueva
+              pestaña)</span></a>
+        </div>
+
+        <div class="viz-app" id="viz-app" hidden>
+          <form class="viz-form" id="viz-form" novalidate>
+            <!-- PASO 1: TUS DATOS (colapsable a barrita resumida) -->
+            <div class="viz-contact-bar" id="viz-contact-bar" hidden>
+              <div class="viz-contact-bar__info">
+                <span class="t-spec accent-forge-text">PASO 1 // DATOS LISTOS</span>
+                <span class="viz-contact-bar__summary" id="viz-contact-summary"></span>
+              </div>
+              <button class="link-inline" id="viz-editar-datos" type="button">Editar datos</button>
+            </div>
+
+            <div class="viz-step-contact" id="viz-step-contact">
+              <div class="stack-xs">
+                <span class="t-spec accent-forge-text">PASO 1 DE 2 // TUS DATOS</span>
+                <p class="t-body viz-notice">Tu foto original se envía a Google (Gemini) para generar la imagen y no
+                  se guarda. La imagen generada, tu nombre, tu email y tu teléfono se guardan en una planilla privada
+                  del taller para que Julio pueda presupuestar y contactarte.</p>
+              </div>
+
+              <div class="viz-contact-fields">
+                <div class="field">
+                  <label class="field__label" for="viz-nombre">Nombre y apellido</label>
+                  <input class="field__input" id="viz-nombre" name="nombre" type="text" autocomplete="name"
+                    maxlength="80" placeholder="Ej. Ana Ruiz" required>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="viz-email">Email</label>
+                  <input class="field__input" id="viz-email" name="email" type="email" autocomplete="email"
+                    maxlength="120" placeholder="Ej. ana@ejemplo.com" required>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="viz-telefono">Teléfono / WhatsApp</label>
+                  <input class="field__input" id="viz-telefono" name="telefono" type="tel" autocomplete="tel"
+                    inputmode="tel" maxlength="30" placeholder="Ej. +54 9 3484 368634" required>
+                </div>
+              </div>
+
+              <label class="viz-check" for="viz-consentimiento">
+                <input class="viz-check__input" id="viz-consentimiento" name="consentimiento" type="checkbox"
+                  value="si" required>
+                <span class="viz-check__text">Acepto que el taller guarde mis datos y la imagen generada para
+                  contactarme por el presupuesto.</span>
+              </label>
+
+              <p class="t-spec viz-contact-hint" id="viz-contact-hint" aria-live="polite"></p>
+
+              <div class="viz-actions">
+                <button class="btn btn--forge" id="viz-continuar" type="button">Continuar a subir foto</button>
+              </div>
+            </div>
+
+            <!-- PASO 2: OPCIONES (IZQUIERDA) + FOTO PARA MARCAR (DERECHA) -->
+            <div class="viz-workspace" id="viz-step-workspace" hidden>
+              <div class="viz-grid">
+                <div class="viz-panel">
+                  <div class="viz-step-photo" id="viz-step-photo">
+                    <span class="t-spec accent-forge-text">PASO 2 DE 2 // FOTO Y OPCIONES</span>
+                    <p class="t-body viz-instructions">Foto del exterior, de día, que se vea el lugar donde va la
+                      herrería (patio, entrada o frente). Sin personas. No uses capturas de pantalla ni planos.</p>
+
+                    <div class="field">
+                      <input class="sr-only" id="viz-foto" name="foto" type="file"
+                        accept="image/jpeg,image/png,image/webp" disabled>
+                      <label class="btn btn--ghost viz-upload-label" id="viz-upload-label" for="viz-foto">Subir
+                        foto</label>
+                    </div>
+
+                    <div class="field">
+                      <span class="field__label" id="viz-producto-label">Producto</span>
+                      <div class="chips" id="viz-producto" role="group" aria-labelledby="viz-producto-label">
+                        <button class="chip is-active" type="button" aria-pressed="true"
+                          data-viz-producto="Pérgola">Pérgola</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-producto="Portón">Portón</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-producto="Parrilla">Parrilla</button>
+                      </div>
+                    </div>
+
+                    <div class="field">
+                      <span class="field__label" id="viz-terminacion-label">Terminación</span>
+                      <div class="chips" id="viz-terminacion" role="group" aria-labelledby="viz-terminacion-label">
+                        <button class="chip is-active" type="button" aria-pressed="true"
+                          data-viz-terminacion="Negro Mate (Antióxido + Sintético)">Negro Mate</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-terminacion="Poliuretano Satinado (Alta Resistencia)">Poliuretano Satinado</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-terminacion="Gris Grafito Forja (Antióxido + Sintético)">Gris Grafito Forja</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-terminacion="Sintético Semimate (Color a pedido)">Sintético Semimate</button>
+                      </div>
+                    </div>
+
+                    <div class="field" id="viz-cubierta-group" hidden>
+                      <span class="field__label" id="viz-cubierta-label">Cubierta de pérgola</span>
+                      <div class="chips" id="viz-cubierta" role="group" aria-labelledby="viz-cubierta-label">
+                        <button class="chip is-active" type="button" aria-pressed="true"
+                          data-viz-cubierta="Policarbonato">Policarbonato</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-cubierta="Chapa">Chapa</button>
+                        <button class="chip" type="button" aria-pressed="false"
+                          data-viz-cubierta="Sin cubierta">Sin cubierta</button>
+                      </div>
+                    </div>
+
+                    <div class="viz-actions">
+                      <button class="btn btn--forge viz-gen-btn" id="viz-generar" type="submit" disabled>
+                        <canvas class="viz-gen-btn__sparks" id="viz-gen-sparks" aria-hidden="true"></canvas>
+                        <span class="viz-gen-btn__spinner" aria-hidden="true"></span>
+                        <span class="viz-gen-btn__label" id="viz-generar-label">Generar imagen preliminar</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="viz-live" aria-live="polite">
+                    <p class="viz-status" id="viz-estado"></p>
+                    <div class="viz-error" id="viz-error" hidden></div>
+                  </div>
+                </div>
+
+                <div class="viz-stage">
+                  <div class="viz-preview-empty" id="viz-preview-empty">
+                    <span class="t-spec accent-forge-text">VISTA PREVIA DEL ESPACIO</span>
+                    <p class="t-body">Subí una foto desde el panel izquierdo para verla acá en grande y, si querés,
+                      marcar con un rectángulo dónde va la herrería.</p>
+                  </div>
+
+                  <div class="viz-preview-box" id="viz-preview-box" hidden>
+                    <div class="viz-preview-head">
+                      <span class="t-spec">VISTA PREVIA // OPCIONAL: MARCÁ LA ZONA</span>
+                      <button class="link-inline" id="viz-limpiar-rect" type="button" hidden>Borrar marca</button>
+                    </div>
+                    <canvas class="viz-preview-canvas" id="viz-preview"
+                      aria-label="Vista previa de tu foto; podés arrastrar para marcar dónde querés la herrería"></canvas>
+                    <p class="t-spec viz-hint">Si el resultado automático no te convence, arrastrá sobre la foto para
+                      marcar el área exacta.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <!-- RESULTADO FULL-WIDTH ABAJO: COMPARADOR ANTES / DESPUÉS -->
+          <div class="viz-resultado" id="viz-resultado" hidden>
+            <div class="viz-resultado__head">
+              <div class="stack-xs">
+                <span class="t-spec accent-forge-text">RESULTADO // COMPARÁ ANTES Y DESPUÉS</span>
+                <p class="t-spec viz-disclaimer">Imagen preliminar generada con IA. No es un render ni un presupuesto.
+                </p>
+              </div>
+              <div class="chips viz-view-toggle" id="viz-view-toggle" role="group" aria-label="Modo de comparación">
+                <button class="chip is-active" type="button" aria-pressed="true"
+                  data-viz-view="slider">Deslizar</button>
+                <button class="chip" type="button" aria-pressed="false" data-viz-view="side">Lado a lado</button>
+              </div>
+            </div>
+
+            <div class="viz-compare viz-compare--slider" id="viz-compare">
+              <div class="viz-compare__pane viz-compare__pane--result">
+                <img class="viz-img" id="viz-resultado-img"
+                  alt="Imagen preliminar generada con IA mostrando la herrería elegida en tu espacio">
+                <span class="t-spec viz-compare__side-label">PRELIMINAR IA</span>
+              </div>
+              <div class="viz-compare__pane viz-compare__pane--original">
+                <img class="viz-img" id="viz-original" alt="Foto original enviada para el visualizador">
+                <span class="t-spec viz-compare__side-label">ORIGINAL</span>
+              </div>
+              <span class="comparator__tag comparator__tag--left" id="viz-tag-left" aria-hidden="true">ORIGINAL</span>
+              <span class="comparator__tag comparator__tag--right" id="viz-tag-right" aria-hidden="true">PRELIMINAR
+                IA</span>
+              <div class="comparator__line" id="viz-compare-line" aria-hidden="true"></div>
+              <button class="comparator__handle" id="viz-compare-handle" type="button" role="slider" aria-valuemin="5"
+                aria-valuemax="95" aria-valuenow="50" aria-label="Comparar foto original y preliminar generada con IA"
+                aria-valuetext="50% foto original, 50% preliminar generada con IA">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M7 5L3 10l4 5M13 5l4 5-4 5" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="square" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="viz-result-actions">
+              <button class="btn btn--ghost" id="viz-descargar" type="button">Descargar imagen</button>
+              <button class="btn btn--ghost" id="viz-reintentar" type="button">Marcar la zona y reintentar</button>
+              <button class="btn btn--forge" id="viz-whatsapp" type="button">Pedir presupuesto por esto</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. PROCESO DE TRABAJO — "LA LÍNEA SOLDADA" -->
     <section class="section" id="proceso" aria-labelledby="proceso-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">03 // METODOLOGÍA</p>
+          <p class="eyebrow">04 // METODOLOGÍA</p>
           <h2 class="t-h2" id="proceso-title">DEL PLANO A LA COLOCACIÓN SIN VUELTAS</h2>
         </div>
 
@@ -1016,7 +1229,7 @@
     <section class="section" id="respaldo" aria-labelledby="respaldo-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">04 // RESPALDO DE TALLER</p>
+          <p class="eyebrow">05 // RESPALDO DE TALLER</p>
           <h2 class="t-h2" id="respaldo-title">OFICIO COMPROBABLE EN ESCOBAR Y ZONA NORTE</h2>
         </div>
 
@@ -1101,7 +1314,7 @@
     <section class="section" id="preguntas" aria-labelledby="preguntas-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">05 // CONSULTAS FRECUENTES</p>
+          <p class="eyebrow">06 // CONSULTAS FRECUENTES</p>
           <h2 class="t-h2" id="preguntas-title">RESPUESTAS CLARAS ANTES DE ARRANCAR</h2>
         </div>
 
@@ -1141,7 +1354,7 @@
     <section class="section" id="presupuesto" aria-labelledby="presupuesto-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">06 // TERMINACIONES Y COTIZADOR</p>
+          <p class="eyebrow">07 // TERMINACIONES Y COTIZADOR</p>
           <h2 class="t-h2" id="presupuesto-title">ARMÁ TU CONSULTA EN 30 SEGUNDOS</h2>
           <p class="t-body">Tocá una terminación real de taller si ya tenés preferencia, completá los datos básicos y se
             abrirá WhatsApp con tu consulta lista para responderte en 24 hs.</p>

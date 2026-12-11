@@ -321,7 +321,7 @@ test('navigation, landmarks, internal anchors, overlays and WhatsApp links are v
   }
 });
 
-test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () => {
+test('all 9 ES modules exist and total JS bundle stays under 80 KB gzipped', () => {
   const modules = [
     'assets/js/main.js',
     'assets/js/nav-drawer.js',
@@ -331,12 +331,16 @@ test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () 
     'assets/js/process-weld.js',
     'assets/js/scroll-ruler.js',
     'assets/js/finishes-quote.js',
+    'assets/js/visualizer.js',
   ];
   const allJs = ['assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js', ...modules];
   for (const p of allJs) assert.ok(exists(p), `${p} missing`);
   const combined = Buffer.concat(allJs.map((p) => readFileSync(at(p))));
   const gzBytes = gzipSync(combined, { level: 9 }).length;
   assert.ok(gzBytes < 80 * 1024, `total JS gzipped ${gzBytes} bytes exceeds 80 KB budget`);
+
+  assert.match(read('assets/js/main.js'), /initVisualizer\(ctx\)/);
+  assert.match(read('assets/js/scroll-ruler.js'), /\['visualizador',\s*'VISUALIZADOR'\]/);
 });
 
 test('review fixes: scroll lock targets html, overlays guard rAF and trap focus, tabs support ARIA keyboard, and WCAG placeholder passes AA', () => {
@@ -372,7 +376,7 @@ test('review fixes: scroll lock targets html, overlays guard rAF and trap focus,
   // 5. Comparator 1:1 lock (no desktop max-height mismatch), clipped pane label, WCAG placeholder, drawer 06
   assert.doesNotMatch(sections, /\.comparator\s*\{[^}]*max-height:\s*640px/);
   assert.doesNotMatch(sections, /\.field__input::placeholder\s*\{[^}]*var\(--text-muted\)/);
-  assert.match(doc, /Cotizador rápido<span>06<\/span>/);
+  assert.match(doc, /Cotizador rápido<span>07<\/span>/);
   assert.doesNotMatch(doc, /y="42"[^>]*>CHAPA ACANALADA/);
 
   // 6. Desktop WhatsApp tooltip reveals on hover/focus-within (never obscures text while scrolling), mobile hero CTAs full width
@@ -492,4 +496,54 @@ test('critique polish fixes: conversion CTAs, live WhatsApp preview, balanced ta
   assert.match(navJs, /querySelector\('\.skip-link'\)/);
   assert.match(galJs, /getElementById\('wa-fab'\)/);
   assert.match(galJs, /querySelector\('\.skip-link'\)/);
+});
+
+test('visualizador section exists with contact fields, matching finishes, renumbered eyebrows and no-JS fallback', () => {
+  const doc = html();
+  assert.match(doc, /<section[^>]*id="visualizador"[^>]*aria-labelledby="visualizador-title"/);
+  assert.match(doc, /<p class="eyebrow">03 \/\/ VISUALIZADOR<\/p>/);
+  assert.match(doc, /id="visualizador-title"/);
+
+  const swatchFinishes = [...doc.matchAll(/data-finish="([^"]+)"/g)].map((m) => m[1]);
+  const vizFinishes = [...doc.matchAll(/data-viz-terminacion="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(swatchFinishes.length, 4);
+  assert.deepEqual(vizFinishes, swatchFinishes);
+
+  assert.match(doc, /id="viz-nombre"[^>]*autocomplete="name"/);
+  assert.match(doc, /id="viz-email"[^>]*autocomplete="email"/);
+  assert.match(doc, /id="viz-telefono"[^>]*autocomplete="tel"[^>]*inputmode="tel"|id="viz-telefono"[^>]*inputmode="tel"[^>]*autocomplete="tel"/);
+  assert.match(doc, /id="viz-consentimiento"[^>]*type="checkbox"|type="checkbox"[^>]*id="viz-consentimiento"/);
+
+  assert.match(doc, /Visualizador<span>03<\/span>/);
+  assert.match(doc, /Cotizador rápido<span>07<\/span>/);
+  assert.match(doc, /<p class="eyebrow">04 \/\/ METODOLOGÍA<\/p>/);
+  assert.match(doc, /<p class="eyebrow">05 \/\/ RESPALDO DE TALLER<\/p>/);
+  assert.match(doc, /<p class="eyebrow">06 \/\/ CONSULTAS FRECUENTES<\/p>/);
+  assert.match(doc, /<p class="eyebrow">07 \/\/ TERMINACIONES Y COTIZADOR<\/p>/);
+
+  assert.match(doc, /id="viz-app"[^>]*\bhidden\b/);
+  assert.match(
+    doc,
+    /id="visualizador"[\s\S]*?href="https:\/\/wa\.me\/5493484368634\?text=[^"]+"[^>]*target="_blank"[^>]*rel="noopener"/,
+  );
+
+  // Every CSS custom property used in .viz-* rules must exist in tokens.css or be defined locally in the .viz-* block
+  const tokensCss = read('assets/css/tokens.css');
+  const sectionsCss = read('assets/css/sections.css');
+  const vizBlock = sectionsCss.slice(sectionsCss.indexOf('VISUALIZADOR IA'));
+  const definedTokens = new Set([
+    ...[...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]),
+    ...[...vizBlock.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]),
+  ]);
+  for (const m of vizBlock.matchAll(/var\((--[a-z0-9-]+)\)/gi)) {
+    assert.ok(definedTokens.has(m[1]), `undefined CSS token in .viz-* styles: ${m[1]}`);
+  }
+
+  // Inline contact validation feedback container, 2-step controls and Before/After slider handle exist
+  assert.match(doc, /id="viz-contact-hint"/);
+  assert.match(doc, /id="viz-continuar"/);
+  assert.match(doc, /id="viz-contact-bar"[^>]*\bhidden\b/);
+  assert.match(doc, /id="viz-step-workspace"[^>]*\bhidden\b/);
+  assert.match(doc, /id="viz-compare-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
+  assert.match(doc, /id="viz-generar"[\s\S]*?<canvas[^>]*id="viz-gen-sparks"[^>]*aria-hidden="true"/);
 });
