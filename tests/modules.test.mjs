@@ -12,6 +12,7 @@ import {
   normalizeRect,
   validateContact,
   buildVisualizerWhatsAppUrl,
+  shouldUseSliderComparator,
 } from '../assets/js/visualizer.js';
 
 test('shouldCloseDrawerOnWidth closes drawer at desktop breakpoint >= 1024px', () => {
@@ -238,4 +239,12 @@ test('buildVisualizerWhatsAppUrl builds Julio wa.me URL with product, finish and
   assert.ok(decoded.includes('Ana Ruiz'));
   assert.ok(!decoded.includes('ana@example.com'));
   assert.ok(!decoded.includes('3484 368634'));
+});
+
+test('shouldUseSliderComparator enables slider when aspect ratios match within 5% and falls back otherwise', () => {
+  assert.equal(shouldUseSliderComparator(1024, 768, 1200, 896), true);
+  assert.equal(shouldUseSliderComparator(768, 1024, 896, 1200), true);
+  assert.equal(shouldUseSliderComparator(1000, 1000, 1024, 1024), true);
+  assert.equal(shouldUseSliderComparator(1024, 460, 1024, 576), false);
+  assert.equal(shouldUseSliderComparator(0, 768, 1200, 896), false);
 });

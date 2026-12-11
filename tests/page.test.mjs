@@ -527,15 +527,22 @@ test('visualizador section exists with contact fields, matching finishes, renumb
     /id="visualizador"[\s\S]*?href="https:\/\/wa\.me\/5493484368634\?text=[^"]+"[^>]*target="_blank"[^>]*rel="noopener"/,
   );
 
-  // Every CSS custom property used in .viz-* rules must exist in tokens.css
+  // Every CSS custom property used in .viz-* rules must exist in tokens.css or be defined locally in the .viz-* block
   const tokensCss = read('assets/css/tokens.css');
-  const definedTokens = new Set([...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]));
   const sectionsCss = read('assets/css/sections.css');
   const vizBlock = sectionsCss.slice(sectionsCss.indexOf('VISUALIZADOR IA'));
+  const definedTokens = new Set([
+    ...[...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]),
+    ...[...vizBlock.matchAll(/(--[a-z0-9-]+)\s*:/gi)].map((m) => m[1]),
+  ]);
   for (const m of vizBlock.matchAll(/var\((--[a-z0-9-]+)\)/gi)) {
     assert.ok(definedTokens.has(m[1]), `undefined CSS token in .viz-* styles: ${m[1]}`);
   }
 
-  // Inline contact validation feedback container exists
+  // Inline contact validation feedback container, 2-step controls and Before/After slider handle exist
   assert.match(doc, /id="viz-contact-hint"/);
+  assert.match(doc, /id="viz-continuar"/);
+  assert.match(doc, /id="viz-contact-bar"[^>]*\bhidden\b/);
+  assert.match(doc, /id="viz-step-workspace"[^>]*\bhidden\b/);
+  assert.match(doc, /id="viz-compare-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
 });

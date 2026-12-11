@@ -1,6 +1,7 @@
 import { buildWhatsAppUrl, openWhatsAppUrl } from './finishes-quote.js';
+import { clampSplit } from './gallery-comparator.js';
 
-export const WORKER_URL = 'https://herrerialomaverde-visualizador.workers.dev';
+export const WORKER_URL = 'https://herrerialomaverde-visualizador.estudiosxarg.workers.dev';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEL_ALLOWED_RE = /^[\d\s+\-()]+$/;
@@ -63,6 +64,19 @@ export function buildVisualizerWhatsAppUrl({ producto, terminacion, nombre } = {
     finish: terminacion,
     notes,
   });
+}
+
+export function shouldUseSliderComparator(origW, origH, genW, genH) {
+  if (
+    !Number.isFinite(origW) || !Number.isFinite(origH) ||
+    !Number.isFinite(genW) || !Number.isFinite(genH) ||
+    origW <= 0 || origH <= 0 || genW <= 0 || genH <= 0
+  ) {
+    return false;
+  }
+  const origRatio = origW / origH;
+  const genRatio = genW / genH;
+  return Math.abs(origRatio - genRatio) / origRatio < 0.05;
 }
 
 function loadImageFromBlob(blob) {
@@ -158,7 +172,7 @@ async function composeWithLogo(resultBlob) {
   }
 
   const finalBlob = await canvasToJpegBlob(canvas, 0.9);
-  return { canvas, blob: finalBlob };
+  return { canvas, blob: finalBlob, width: canvas.width, height: canvas.height };
 }
 
 export function initVisualizer(ctx = {}) {
@@ -167,13 +181,19 @@ export function initVisualizer(ctx = {}) {
 
   const nojs = document.getElementById('viz-nojs');
   const form = document.getElementById('viz-form');
+  const stepContact = document.getElementById('viz-step-contact');
+  const contactBar = document.getElementById('viz-contact-bar');
+  const contactSummary = document.getElementById('viz-contact-summary');
+  const editarDatosBtn = document.getElementById('viz-editar-datos');
+  const continuarBtn = document.getElementById('viz-continuar');
+  const stepWorkspace = document.getElementById('viz-step-workspace');
   const nombreInput = document.getElementById('viz-nombre');
   const emailInput = document.getElementById('viz-email');
   const telefonoInput = document.getElementById('viz-telefono');
   const consentInput = document.getElementById('viz-consentimiento');
   const contactHintEl = document.getElementById('viz-contact-hint');
   const fotoInput = document.getElementById('viz-foto');
-  const uploadLabel = form?.querySelector('.viz-upload-label');
+  const uploadLabel = document.getElementById('viz-upload-label') || form?.querySelector('.viz-upload-label');
   const productoGroup = document.getElementById('viz-producto');
   const terminacionGroup = document.getElementById('viz-terminacion');
   const cubiertaGroup = document.getElementById('viz-cubierta-group');
@@ -181,10 +201,16 @@ export function initVisualizer(ctx = {}) {
   const generarBtn = document.getElementById('viz-generar');
   const estadoEl = document.getElementById('viz-estado');
   const errorEl = document.getElementById('viz-error');
+  const previewEmpty = document.getElementById('viz-preview-empty');
   const previewBox = document.getElementById('viz-preview-box');
   const previewCanvas = document.getElementById('viz-preview');
   const limpiarRectBtn = document.getElementById('viz-limpiar-rect');
   const resultadoBox = document.getElementById('viz-resultado');
+  const viewToggle = document.getElementById('viz-view-toggle');
+  const compareEl = document.getElementById('viz-compare');
+  const compareHandle = document.getElementById('viz-compare-handle');
+  const tagLeft = document.getElementById('viz-tag-left');
+  const tagRight = document.getElementById('viz-tag-right');
   const originalImg = document.getElementById('viz-original');
   const resultadoImg = document.getElementById('viz-resultado-img');
   const descargarBtn = document.getElementById('viz-descargar');
@@ -200,15 +226,19 @@ export function initVisualizer(ctx = {}) {
 
   const state = {
     busy: false,
+    step2Unlocked: false,
     leadSentSig: '',
     producto: 'Pérgola',
     terminacion: 'Negro Mate (Antióxido + Sintético)',
     cubierta: 'Policarbonato',
+    lastResultMeta: null,
     baseCanvas: null,
     fotoBlob: null,
     miniaturaBlob: null,
     ancho: 0,
     alto: 0,
+    genAncho: 0,
+    genAlto: 0,
     originalUrl: null,
     resultUrl: null,
     resultBlob: null,
@@ -217,6 +247,10 @@ export function initVisualizer(ctx = {}) {
     activePointerId: null,
     dragStart: null,
     dragCurrent: null,
+    compareSplit: 50,
+    compareDragging: false,
+    sliderEligible: true,
+    compareView: 'slider',
   };
 
   const listeners = [];
@@ -303,6 +337,63 @@ export function initVisualizer(ctx = {}) {
     }
   };
 
+  let contactTouched = false;
+
+  const updateContactHint = () => {
+    if (!contactHintEl) return;
+    if (!contactTouched) {
+      contactHintEl.textContent = '';
+      return;
+    }
+    const check = validateContact(getContact());
+    if (!check.ok) {
+      contactHintEl.textContent =
+        check.errores.nombre || check.errores.email || check.errores.telefono || '';
+      return;
+    }
+    if (!consentInput.checked) {
+      contactHintEl.textContent = 'Marcá la casilla de aceptación para continuar.';
+      return;
+    }
+    contactHintEl.textContent = '';
+  };
+
+  const collapseContactToBar = () => {
+    const c = getContact();
+    if (contactSummary) {
+      contactSummary.textContent = `${c.nombre} · ${c.email} · ${c.telefono}`;
+    }
+    if (stepContact) stepContact.hidden = true;
+    if (contactBar) contactBar.hidden = false;
+    if (stepWorkspace) stepWorkspace.hidden = false;
+    state.step2Unlocked = true;
+    syncControls();
+  };
+
+  on(continuarBtn, 'click', () => {
+    contactTouched = true;
+    const check = validateContact(getContact());
+    updateContactHint();
+    if (!check.ok) {
+      if (check.errores.nombre) nombreInput.focus();
+      else if (check.errores.email) emailInput.focus();
+      else if (check.errores.telefono) telefonoInput.focus();
+      return;
+    }
+    if (!consentInput.checked) {
+      consentInput.focus();
+      return;
+    }
+    sendLeadIfNeeded();
+    collapseContactToBar();
+  });
+
+  on(editarDatosBtn, 'click', () => {
+    if (stepContact) stepContact.hidden = false;
+    if (contactBar) contactBar.hidden = true;
+    nombreInput.focus();
+  });
+
   const drawPreview = (draftRect = null) => {
     if (!previewCanvas || !state.baseCanvas) return;
     const pCtx = previewCanvas.getContext('2d');
@@ -331,6 +422,7 @@ export function initVisualizer(ctx = {}) {
   const bindChipGroup = (groupEl, attr, onSelect) => {
     if (!groupEl) return;
     const handler = (e) => {
+      if (state.busy) return;
       const btn = e.target.closest(`button[${attr}]`);
       if (!btn || !groupEl.contains(btn)) return;
       for (const chip of groupEl.querySelectorAll(`button[${attr}]`)) {
@@ -354,27 +446,6 @@ export function initVisualizer(ctx = {}) {
     state.cubierta = val;
   });
 
-  let contactTouched = false;
-
-  const updateContactHint = () => {
-    if (!contactHintEl) return;
-    if (!contactTouched) {
-      contactHintEl.textContent = '';
-      return;
-    }
-    const check = validateContact(getContact());
-    if (!check.ok) {
-      contactHintEl.textContent =
-        check.errores.nombre || check.errores.email || check.errores.telefono || '';
-      return;
-    }
-    if (!consentInput.checked) {
-      contactHintEl.textContent = 'Marcá la casilla de aceptación para habilitar la subida de foto.';
-      return;
-    }
-    contactHintEl.textContent = '';
-  };
-
   const handleContactChange = () => {
     contactTouched = true;
     clearError();
@@ -387,9 +458,85 @@ export function initVisualizer(ctx = {}) {
   on(telefonoInput, 'input', handleContactChange);
   on(consentInput, 'change', handleContactChange);
 
-  on(uploadLabel, 'click', () => {
-    if (isContactReady()) sendLeadIfNeeded();
+  // Before/After Comparator (matching Obra Destacada)
+  const setCompareSplit = (pct) => {
+    if (!compareEl || !compareHandle) return;
+    state.compareSplit = clampSplit(pct);
+    compareEl.style.setProperty('--split', `${state.compareSplit}%`);
+    compareHandle.setAttribute('aria-valuenow', String(state.compareSplit));
+    compareHandle.setAttribute(
+      'aria-valuetext',
+      `${state.compareSplit}% foto original, ${100 - state.compareSplit}% preliminar generada con IA`
+    );
+    tagLeft?.classList.toggle('is-dimmed', state.compareSplit < 24);
+    tagRight?.classList.toggle('is-dimmed', state.compareSplit > 76);
+  };
+
+  const applyCompareView = (mode) => {
+    if (!compareEl) return;
+    const resolved = mode === 'slider' && state.sliderEligible ? 'slider' : 'side';
+    state.compareView = resolved;
+    compareEl.classList.toggle('viz-compare--slider', resolved === 'slider');
+    compareEl.classList.toggle('viz-compare--side', resolved === 'side');
+    if (resolved === 'slider' && state.genAncho > 0 && state.genAlto > 0) {
+      compareEl.style.aspectRatio = `${state.genAncho} / ${state.genAlto}`;
+      setCompareSplit(state.compareSplit);
+    } else {
+      compareEl.style.removeProperty('aspect-ratio');
+    }
+    if (viewToggle) {
+      viewToggle.hidden = !state.sliderEligible;
+      for (const btn of viewToggle.querySelectorAll('button[data-viz-view]')) {
+        const active = btn.getAttribute('data-viz-view') === resolved;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      }
+    }
+  };
+
+  on(viewToggle, 'click', (e) => {
+    const btn = e.target.closest('button[data-viz-view]');
+    if (!btn) return;
+    applyCompareView(btn.getAttribute('data-viz-view'));
   });
+
+  if (compareEl && compareHandle) {
+    const splitFromClientX = (clientX) => {
+      const box = compareEl.getBoundingClientRect();
+      if (!box.width) return;
+      setCompareSplit(((clientX - box.left) / box.width) * 100);
+    };
+
+    on(compareEl, 'pointerdown', (e) => {
+      if (state.compareView !== 'slider') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      state.compareDragging = true;
+      try { compareHandle.setPointerCapture?.(e.pointerId); } catch {}
+      splitFromClientX(e.clientX);
+    });
+
+    on(window, 'pointermove', (e) => {
+      if (!state.compareDragging) return;
+      splitFromClientX(e.clientX);
+    }, { passive: true });
+
+    const stopCompareDrag = (e) => {
+      if (!state.compareDragging) return;
+      state.compareDragging = false;
+      try { compareHandle.releasePointerCapture?.(e.pointerId); } catch {}
+    };
+
+    on(window, 'pointerup', stopCompareDrag);
+    on(window, 'pointercancel', stopCompareDrag);
+
+    on(compareHandle, 'keydown', (e) => {
+      if (state.compareView !== 'slider') return;
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setCompareSplit(state.compareSplit - 5); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); setCompareSplit(state.compareSplit + 5); }
+      else if (e.key === 'Home') { e.preventDefault(); setCompareSplit(5); }
+      else if (e.key === 'End') { e.preventDefault(); setCompareSplit(95); }
+    });
+  }
 
   on(fotoInput, 'change', async () => {
     clearError();
@@ -442,6 +589,8 @@ export function initVisualizer(ctx = {}) {
       if (state.originalUrl) URL.revokeObjectURL(state.originalUrl);
       state.originalUrl = URL.createObjectURL(fotoBlob);
 
+      if (uploadLabel) uploadLabel.textContent = 'Cambiar foto';
+      if (previewEmpty) previewEmpty.hidden = true;
       if (previewCanvas && previewBox) {
         previewCanvas.width = mainCanvas.width;
         previewCanvas.height = mainCanvas.height;
@@ -559,6 +708,14 @@ export function initVisualizer(ctx = {}) {
       return;
     }
 
+    const contact = getContact();
+    const snapshot = {
+      producto: state.producto,
+      terminacion: state.terminacion,
+      cubierta: state.producto === 'Pérgola' ? state.cubierta : '',
+      nombre: contact.nombre,
+    };
+
     state.busy = true;
     clearError();
     syncControls();
@@ -568,7 +725,6 @@ export function initVisualizer(ctx = {}) {
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
     try {
-      const contact = getContact();
       const fd = new FormData();
       fd.append('nombre', contact.nombre);
       fd.append('email', contact.email);
@@ -578,9 +734,9 @@ export function initVisualizer(ctx = {}) {
       fd.append('miniatura', state.miniaturaBlob, 'miniatura.jpg');
       fd.append('ancho', String(state.ancho));
       fd.append('alto', String(state.alto));
-      fd.append('producto', state.producto);
-      fd.append('terminacion', state.terminacion);
-      fd.append('cubierta', state.producto === 'Pérgola' ? state.cubierta : '');
+      fd.append('producto', snapshot.producto);
+      fd.append('terminacion', snapshot.terminacion);
+      fd.append('cubierta', snapshot.cubierta);
 
       if (state.rect) {
         const markedBlob = await buildMarkedBlob();
@@ -612,20 +768,29 @@ export function initVisualizer(ctx = {}) {
       }
 
       const rawBlob = await res.blob();
-      const { blob: finalBlob } = await composeWithLogo(rawBlob);
+      const { blob: finalBlob, width: genW, height: genH } = await composeWithLogo(rawBlob);
 
       if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
       state.resultBlob = finalBlob;
       state.resultUrl = URL.createObjectURL(finalBlob);
+      state.genAncho = genW;
+      state.genAlto = genH;
+      state.lastResultMeta = snapshot;
+      state.sliderEligible = shouldUseSliderComparator(state.ancho, state.alto, genW, genH);
+      state.compareSplit = 50;
 
       if (originalImg && state.originalUrl) {
         originalImg.src = state.originalUrl;
       }
       if (resultadoImg) {
         resultadoImg.src = state.resultUrl;
-        resultadoImg.alt = `Imagen preliminar generada con IA: ${state.producto} con terminación ${state.terminacion} en tu espacio`;
+        resultadoImg.alt = `Imagen preliminar generada con IA: ${snapshot.producto} con terminación ${snapshot.terminacion} en tu espacio`;
       }
-      if (resultadoBox) resultadoBox.hidden = false;
+      applyCompareView(state.sliderEligible ? 'slider' : 'side');
+      if (resultadoBox) {
+        resultadoBox.hidden = false;
+        resultadoBox.scrollIntoView({ behavior: ctx.reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+      }
       setStatus('Imagen preliminar lista.');
     } catch {
       setStatus('');
@@ -655,12 +820,12 @@ export function initVisualizer(ctx = {}) {
   });
 
   on(whatsappBtn, 'click', () => {
-    const contact = getContact();
-    const url = buildVisualizerWhatsAppUrl({
+    const meta = state.lastResultMeta || {
       producto: state.producto,
       terminacion: state.terminacion,
-      nombre: contact.nombre,
-    });
+      nombre: getContact().nombre,
+    };
+    const url = buildVisualizerWhatsAppUrl(meta);
     openWhatsAppUrl(url);
   });
 
