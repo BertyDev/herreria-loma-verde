@@ -7,6 +7,7 @@ export const WORKER_URL = 'https://herrerialomaverde-visualizador.estudiosxarg.w
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const TEL_ALLOWED_RE = /^[\d\s+\-()]+$/;
 const MIN_RECT_RATIO = 0.05;
+export const DEFAULT_MARK_RECT = { x: 0.25, y: 0.275, w: 0.5, h: 0.45 };
 const MAX_FILE_BYTES = 12 * 1024 * 1024;
 const MIN_SIDE_PX = 512;
 const MAX_SIDE_PX = 1024;
@@ -32,6 +33,44 @@ export function normalizeRect({ x, y, w, h } = {}) {
 
   if (nw < MIN_RECT_RATIO || nh < MIN_RECT_RATIO) return null;
   return { x: nx, y: ny, w: nw, h: nh };
+}
+
+export function applyRectDrag(rect, handle, dx, dy) {
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  let { x, y, w, h } = rect;
+  const right = x + w;
+  const bottom = y + h;
+
+  if (handle === 'move') {
+    x = clamp(x + dx, 0, 1 - w);
+    y = clamp(y + dy, 0, 1 - h);
+    return { x, y, w, h };
+  }
+
+  let nextLeft = x;
+  let nextTop = y;
+  let nextRight = right;
+  let nextBottom = bottom;
+
+  if (handle === 'nw' || handle === 'sw') {
+    nextLeft = clamp(x + dx, 0, right - MIN_RECT_RATIO);
+  }
+  if (handle === 'ne' || handle === 'se') {
+    nextRight = clamp(right + dx, x + MIN_RECT_RATIO, 1);
+  }
+  if (handle === 'nw' || handle === 'ne') {
+    nextTop = clamp(y + dy, 0, bottom - MIN_RECT_RATIO);
+  }
+  if (handle === 'sw' || handle === 'se') {
+    nextBottom = clamp(bottom + dy, y + MIN_RECT_RATIO, 1);
+  }
+
+  return {
+    x: nextLeft,
+    y: nextTop,
+    w: nextRight - nextLeft,
+    h: nextBottom - nextTop,
+  };
 }
 
 export function validateContact({ nombre = '', email = '', telefono = '' } = {}) {
@@ -206,8 +245,11 @@ export function initVisualizer(ctx = {}) {
   const errorEl = document.getElementById('viz-error');
   const previewEmpty = document.getElementById('viz-preview-empty');
   const previewBox = document.getElementById('viz-preview-box');
+  const previewWrap = document.getElementById('viz-preview-wrap');
   const previewCanvas = document.getElementById('viz-preview');
-  const limpiarRectBtn = document.getElementById('viz-limpiar-rect');
+  const previewHint = document.getElementById('viz-preview-hint');
+  const marcarBtn = document.getElementById('viz-marcar-btn');
+  const rectBoxEl = document.getElementById('viz-rect-box');
   const resultadoBox = document.getElementById('viz-resultado');
   const viewToggle = document.getElementById('viz-view-toggle');
   const compareEl = document.getElementById('viz-compare');
@@ -230,7 +272,6 @@ export function initVisualizer(ctx = {}) {
   const state = {
     busy: false,
     step2Unlocked: false,
-    leadSentSig: '',
     producto: 'Pérgola',
     terminacion: 'Negro Mate (Antióxido + Sintético)',
     cubierta: 'Policarbonato',
@@ -246,10 +287,7 @@ export function initVisualizer(ctx = {}) {
     resultUrl: null,
     resultBlob: null,
     rect: null,
-    rectInvalid: false,
-    activePointerId: null,
-    dragStart: null,
-    dragCurrent: null,
+    rectDrag: null,
     compareSplit: 50,
     compareDragging: false,
     sliderEligible: true,
@@ -323,7 +361,8 @@ export function initVisualizer(ctx = {}) {
     }
     generarBtn.classList.toggle('is-loading', state.busy);
     generarBtn.setAttribute('aria-busy', String(state.busy));
-    generarBtn.disabled = state.busy || !contactOk || !state.fotoBlob || state.rectInvalid;
+    generarBtn.disabled = state.busy || !contactOk || !state.fotoBlob;
+    if (marcarBtn) marcarBtn.disabled = state.busy || !state.baseCanvas;
     syncCubiertaVisibility();
   };
 
@@ -429,24 +468,6 @@ export function initVisualizer(ctx = {}) {
     sparkRaf = requestAnimationFrame(tick);
   };
 
-  const sendLeadIfNeeded = () => {
-    if (!isContactReady()) return;
-    const c = getContact();
-    const sig = `${c.nombre}|${c.email}|${c.telefono}`;
-    if (state.leadSentSig === sig) return;
-    state.leadSentSig = sig;
-    const fd = new FormData();
-    fd.append('nombre', c.nombre);
-    fd.append('email', c.email);
-    fd.append('telefono', c.telefono);
-    fd.append('consentimiento', 'si');
-    try {
-      fetch(`${WORKER_URL}/lead`, { method: 'POST', body: fd, keepalive: true }).catch(() => {});
-    } catch {
-      // Fire-and-forget
-    }
-  };
-
   let contactTouched = false;
 
   const updateContactHint = () => {
@@ -494,7 +515,6 @@ export function initVisualizer(ctx = {}) {
       consentInput.focus();
       return;
     }
-    sendLeadIfNeeded();
     collapseContactToBar();
   });
 
@@ -504,30 +524,40 @@ export function initVisualizer(ctx = {}) {
     nombreInput.focus();
   });
 
-  const drawPreview = (draftRect = null) => {
+  const drawPreview = () => {
     if (!previewCanvas || !state.baseCanvas) return;
     const pCtx = previewCanvas.getContext('2d');
     pCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
     pCtx.drawImage(state.baseCanvas, 0, 0, previewCanvas.width, previewCanvas.height);
+  };
 
-    const active = draftRect || state.rect;
-    if (active) {
-      const rx = active.x * previewCanvas.width;
-      const ry = active.y * previewCanvas.height;
-      const rw = active.w * previewCanvas.width;
-      const rh = active.h * previewCanvas.height;
-      pCtx.save();
-      pCtx.fillStyle = 'rgba(255, 90, 31, 0.28)';
-      pCtx.strokeStyle = '#FF5A1F';
-      pCtx.lineWidth = Math.max(2, Math.round(previewCanvas.width * 0.004));
-      pCtx.fillRect(rx, ry, rw, rh);
-      pCtx.strokeRect(rx, ry, rw, rh);
-      pCtx.restore();
+  const syncRectOverlay = () => {
+    const active = Boolean(state.rect);
+    if (marcarBtn) {
+      marcarBtn.textContent = active ? 'Quitar marca' : 'Marcar zona';
     }
-    if (limpiarRectBtn) {
-      limpiarRectBtn.hidden = !state.rect && !state.rectInvalid;
+    if (previewHint) {
+      previewHint.textContent = active
+        ? 'Arrastrá las 4 esquinas para ajustar el tamaño o mové el recuadro desde el centro.'
+        : 'Opcional: tocá “Marcar zona” para ubicar el recuadro exacto donde querés la herrería.';
+    }
+    if (!rectBoxEl) return;
+    rectBoxEl.hidden = !active;
+    if (active) {
+      rectBoxEl.style.left = `${(state.rect.x * 100).toFixed(3)}%`;
+      rectBoxEl.style.top = `${(state.rect.y * 100).toFixed(3)}%`;
+      rectBoxEl.style.width = `${(state.rect.w * 100).toFixed(3)}%`;
+      rectBoxEl.style.height = `${(state.rect.h * 100).toFixed(3)}%`;
     }
   };
+
+  on(marcarBtn, 'click', () => {
+    if (state.busy || !state.baseCanvas) return;
+    state.rect = state.rect ? null : { ...DEFAULT_MARK_RECT };
+    clearError();
+    syncRectOverlay();
+    syncControls();
+  });
 
   const bindChipGroup = (groupEl, attr, onSelect) => {
     if (!groupEl) return;
@@ -654,8 +684,6 @@ export function initVisualizer(ctx = {}) {
     const file = fotoInput.files?.[0];
     if (!file) return;
 
-    sendLeadIfNeeded();
-
     if (file.size > MAX_FILE_BYTES) {
       fotoInput.value = '';
       showError('La foto pesa más de 12 MB. Elegí una más liviana.');
@@ -694,7 +722,6 @@ export function initVisualizer(ctx = {}) {
       state.ancho = mainCanvas.width;
       state.alto = mainCanvas.height;
       state.rect = null;
-      state.rectInvalid = false;
 
       if (state.originalUrl) URL.revokeObjectURL(state.originalUrl);
       state.originalUrl = URL.createObjectURL(fotoBlob);
@@ -706,6 +733,7 @@ export function initVisualizer(ctx = {}) {
         previewCanvas.height = mainCanvas.height;
         previewBox.hidden = false;
         drawPreview();
+        syncRectOverlay();
       }
       if (resultadoBox) resultadoBox.hidden = true;
       setStatus('Foto lista. Elegí las opciones y tocá "Generar imagen preliminar".');
@@ -716,77 +744,59 @@ export function initVisualizer(ctx = {}) {
     syncControls();
   });
 
-  // Pointer-event rectangle marking (single pointer, touch-action: none only while drawing)
-  const canvasPoint = (e) => {
-    const box = previewCanvas.getBoundingClientRect();
-    const x = Math.max(0, Math.min(1, (e.clientX - box.left) / (box.width || 1)));
-    const y = Math.max(0, Math.min(1, (e.clientY - box.top) / (box.height || 1)));
-    return { x, y };
-  };
-
-  const makeBox = (a, b) => ({
-    x: Math.min(a.x, b.x),
-    y: Math.min(a.y, b.y),
-    w: Math.abs(b.x - a.x),
-    h: Math.abs(b.y - a.y),
-  });
-
-  const endDrag = () => {
-    state.activePointerId = null;
-    state.dragStart = null;
-    state.dragCurrent = null;
-    previewCanvas?.classList.remove('is-drawing');
-  };
-
-  on(previewCanvas, 'pointerdown', (e) => {
-    if (state.busy || !state.baseCanvas || state.activePointerId !== null) return;
-    state.activePointerId = e.pointerId;
-    state.dragStart = canvasPoint(e);
-    state.dragCurrent = state.dragStart;
-    previewCanvas.classList.add('is-drawing');
+  // 4-corner + center drag on HTML/CSS overlay (mobile-safe: touch-action: none only on box/handles)
+  on(rectBoxEl, 'pointerdown', (e) => {
+    if (state.busy || !state.rect || state.rectDrag || !previewWrap) return;
+    const handleEl = e.target.closest('[data-rect-handle]');
+    const handle = handleEl?.getAttribute('data-rect-handle') || 'move';
+    e.preventDefault();
+    state.rectDrag = {
+      pointerId: e.pointerId,
+      handle,
+      startX: e.clientX,
+      startY: e.clientY,
+      startRect: { ...state.rect },
+    };
     try {
-      previewCanvas.setPointerCapture(e.pointerId);
+      (handleEl || rectBoxEl).setPointerCapture?.(e.pointerId);
     } catch {
-      // Ignore if pointer capture unavailable
+      // Ignore if capture unavailable
     }
   });
 
-  on(previewCanvas, 'pointermove', (e) => {
-    if (e.pointerId !== state.activePointerId || !state.dragStart) return;
-    state.dragCurrent = canvasPoint(e);
-    drawPreview(makeBox(state.dragStart, state.dragCurrent));
-  });
+  on(window, 'pointermove', (e) => {
+    if (!state.rectDrag || e.pointerId !== state.rectDrag.pointerId || !previewWrap) return;
+    const box = previewWrap.getBoundingClientRect();
+    if (!box.width || !box.height) return;
+    const dx = (e.clientX - state.rectDrag.startX) / box.width;
+    const dy = (e.clientY - state.rectDrag.startY) / box.height;
+    state.rect = applyRectDrag(state.rectDrag.startRect, state.rectDrag.handle, dx, dy);
+    syncRectOverlay();
+  }, { passive: true });
 
-  on(previewCanvas, 'pointerup', (e) => {
-    if (e.pointerId !== state.activePointerId || !state.dragStart) return;
-    const raw = makeBox(state.dragStart, canvasPoint(e));
-    endDrag();
-    const norm = normalizeRect(raw);
-    if (!norm) {
-      state.rect = null;
-      state.rectInvalid = true;
-      showError('Marcá un área más grande para la herrería.');
-    } else {
-      state.rect = norm;
-      state.rectInvalid = false;
-      clearError();
-    }
-    drawPreview();
-    syncControls();
-  });
+  const endRectDrag = (e) => {
+    if (!state.rectDrag || e.pointerId !== state.rectDrag.pointerId) return;
+    state.rectDrag = null;
+  };
 
-  on(previewCanvas, 'pointercancel', (e) => {
-    if (e.pointerId !== state.activePointerId) return;
-    endDrag();
-    drawPreview();
-  });
+  on(window, 'pointerup', endRectDrag);
+  on(window, 'pointercancel', endRectDrag);
 
-  on(limpiarRectBtn, 'click', () => {
-    state.rect = null;
-    state.rectInvalid = false;
-    clearError();
-    drawPreview();
-    syncControls();
+  on(rectBoxEl, 'keydown', (e) => {
+    if (state.busy || !state.rect) return;
+    const handle = e.target.closest('[data-rect-handle]')?.getAttribute('data-rect-handle');
+    if (!handle) return;
+    const step = 0.02;
+    let dx = 0;
+    let dy = 0;
+    if (e.key === 'ArrowLeft') dx = -step;
+    else if (e.key === 'ArrowRight') dx = step;
+    else if (e.key === 'ArrowUp') dy = -step;
+    else if (e.key === 'ArrowDown') dy = step;
+    else return;
+    e.preventDefault();
+    state.rect = applyRectDrag(state.rect, handle, dx, dy);
+    syncRectOverlay();
   });
 
   async function buildMarkedBlob() {
@@ -811,10 +821,6 @@ export function initVisualizer(ctx = {}) {
     if (state.busy) return;
     if (!isContactReady() || !state.fotoBlob) {
       showError('Revisá el nombre, el email y el teléfono.');
-      return;
-    }
-    if (state.rectInvalid) {
-      showError('Marcá un área más grande para la herrería.');
       return;
     }
 
@@ -927,8 +933,12 @@ export function initVisualizer(ctx = {}) {
   on(reintentarBtn, 'click', () => {
     if (!previewBox) return;
     previewBox.hidden = false;
-    previewCanvas?.scrollIntoView({ behavior: ctx.reducedMotion ? 'auto' : 'smooth', block: 'center' });
-    setStatus('Arrastrá sobre la vista previa para marcar la zona exacta y volvé a generar.');
+    if (!state.rect && state.baseCanvas) {
+      state.rect = { ...DEFAULT_MARK_RECT };
+      syncRectOverlay();
+    }
+    previewWrap?.scrollIntoView({ behavior: ctx.reducedMotion ? 'auto' : 'smooth', block: 'center' });
+    setStatus('Ajustá las 4 esquinas del recuadro y volvé a generar.');
   });
 
   on(whatsappBtn, 'click', () => {

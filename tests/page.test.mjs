@@ -546,4 +546,10 @@ test('visualizador section exists with contact fields, matching finishes, renumb
   assert.match(doc, /id="viz-step-workspace"[^>]*\bhidden\b/);
   assert.match(doc, /id="viz-compare-handle"[^>]*role="slider"[^>]*aria-valuemin="5"[^>]*aria-valuemax="95"/);
   assert.match(doc, /id="viz-generar"[\s\S]*?<canvas[^>]*id="viz-gen-sparks"[^>]*aria-hidden="true"/);
+  assert.match(doc, /id="viz-marcar-btn"/);
+  assert.match(doc, /id="viz-rect-box"[^>]*\bhidden\b/);
+  for (const corner of ['nw', 'ne', 'sw', 'se']) {
+    assert.match(doc, new RegExp(`data-rect-handle="${corner}"`), `missing corner handle ${corner}`);
+  }
+  assert.doesNotMatch(read('assets/js/visualizer.js'), /\/lead\b/, 'Option A: visualizer must not call /lead');
 });

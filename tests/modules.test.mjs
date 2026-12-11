@@ -9,7 +9,9 @@ import { buildWhatsAppMessage, buildWhatsAppUrl, openWhatsAppUrl } from '../asse
 import { createWeldSparks } from '../assets/js/process-weld.js';
 import {
   WORKER_URL,
+  DEFAULT_MARK_RECT,
   normalizeRect,
+  applyRectDrag,
   validateContact,
   buildVisualizerWhatsAppUrl,
   shouldUseSliderComparator,
@@ -247,4 +249,27 @@ test('shouldUseSliderComparator enables slider when aspect ratios match within 5
   assert.equal(shouldUseSliderComparator(1000, 1000, 1024, 1024), true);
   assert.equal(shouldUseSliderComparator(1024, 460, 1024, 576), false);
   assert.equal(shouldUseSliderComparator(0, 768, 1200, 896), false);
+});
+
+test('applyRectDrag moves and resizes 4-corner box within [0,1] respecting 5% minimum', () => {
+  assert.deepEqual(DEFAULT_MARK_RECT, { x: 0.25, y: 0.275, w: 0.5, h: 0.45 });
+
+  // Move clamped to right/bottom edge
+  const moved = applyRectDrag({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 }, 'move', 0.4, 0.4);
+  assert.ok(Math.abs(moved.x - 0.5) < 1e-9);
+  assert.ok(Math.abs(moved.y - 0.5) < 1e-9);
+  assert.equal(moved.w, 0.5);
+  assert.equal(moved.h, 0.5);
+
+  // Resize NW corner clamped to minimum 5% width/height
+  const nwMin = applyRectDrag({ x: 0.2, y: 0.2, w: 0.3, h: 0.3 }, 'nw', 0.4, 0.4);
+  assert.ok(Math.abs(nwMin.x - 0.45) < 1e-9);
+  assert.ok(Math.abs(nwMin.y - 0.45) < 1e-9);
+  assert.ok(Math.abs(nwMin.w - 0.05) < 1e-9);
+  assert.ok(Math.abs(nwMin.h - 0.05) < 1e-9);
+
+  // Resize SE corner clamped to image edge 1.0
+  const seMax = applyRectDrag({ x: 0.2, y: 0.2, w: 0.5, h: 0.5 }, 'se', 0.5, 0.5);
+  assert.ok(Math.abs(seMax.w - 0.8) < 1e-9);
+  assert.ok(Math.abs(seMax.h - 0.8) < 1e-9);
 });

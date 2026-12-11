@@ -1875,20 +1875,84 @@ textarea.field__input {
   gap: 0.5rem;
 }
 
-.viz-preview-canvas {
-  display: block;
-  width: 100%;
+.viz-preview-wrap {
+  position: relative;
+  width: fit-content;
   max-width: 100%;
-  max-height: 560px;
-  object-fit: contain;
-  height: auto;
+  margin-inline: auto;
   border: var(--stroke-hairline) solid var(--border-strong);
   background: var(--bg-media);
-  cursor: crosshair;
 }
 
-.viz-preview-canvas.is-drawing {
+.viz-preview-canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 540px;
+}
+
+.viz-rect-box {
+  position: absolute;
+  border: 2px solid var(--accent-forge);
+  background: rgba(255, 90, 31, 0.24);
+  box-shadow: 0 0 0 1px rgba(13, 15, 18, 0.65);
   touch-action: none;
+  cursor: move;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.viz-rect-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+
+.viz-rect-handle::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-forge-hot);
+  border: 2px solid var(--accent-forge);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+.viz-rect-handle:focus-visible::after {
+  outline: 2px solid var(--accent-arc);
+  outline-offset: 2px;
+}
+
+.viz-rect-handle--nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.viz-rect-handle--ne {
+  top: 0;
+  left: 100%;
+  cursor: nesw-resize;
+}
+
+.viz-rect-handle--sw {
+  top: 100%;
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.viz-rect-handle--se {
+  top: 100%;
+  left: 100%;
+  cursor: nwse-resize;
 }
 
 .viz-hint,

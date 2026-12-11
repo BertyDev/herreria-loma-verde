@@ -1076,13 +1076,25 @@
 
                   <div class="viz-preview-box" id="viz-preview-box" hidden>
                     <div class="viz-preview-head">
-                      <span class="t-spec">VISTA PREVIA // OPCIONAL: MARCÁ LA ZONA</span>
-                      <button class="link-inline" id="viz-limpiar-rect" type="button" hidden>Borrar marca</button>
+                      <span class="t-spec">VISTA PREVIA // OPCIONAL</span>
+                      <button class="btn btn--ghost btn--sm" id="viz-marcar-btn" type="button">Marcar zona</button>
                     </div>
-                    <canvas class="viz-preview-canvas" id="viz-preview"
-                      aria-label="Vista previa de tu foto; podés arrastrar para marcar dónde querés la herrería"></canvas>
-                    <p class="t-spec viz-hint">Si el resultado automático no te convence, arrastrá sobre la foto para
-                      marcar el área exacta.</p>
+                    <div class="viz-preview-wrap" id="viz-preview-wrap">
+                      <canvas class="viz-preview-canvas" id="viz-preview"
+                        aria-label="Vista previa de tu foto"></canvas>
+                      <div class="viz-rect-box" id="viz-rect-box" data-rect-handle="move" hidden>
+                        <button class="viz-rect-handle viz-rect-handle--nw" type="button" data-rect-handle="nw"
+                          aria-label="Ajustar esquina superior izquierda"></button>
+                        <button class="viz-rect-handle viz-rect-handle--ne" type="button" data-rect-handle="ne"
+                          aria-label="Ajustar esquina superior derecha"></button>
+                        <button class="viz-rect-handle viz-rect-handle--sw" type="button" data-rect-handle="sw"
+                          aria-label="Ajustar esquina inferior izquierda"></button>
+                        <button class="viz-rect-handle viz-rect-handle--se" type="button" data-rect-handle="se"
+                          aria-label="Ajustar esquina inferior derecha"></button>
+                      </div>
+                    </div>
+                    <p class="t-spec viz-hint" id="viz-preview-hint">Opcional: tocá “Marcar zona” para ubicar el
+                      recuadro exacto donde querés la herrería.</p>
                   </div>
                 </div>
               </div>
