@@ -321,7 +321,7 @@ test('navigation, landmarks, internal anchors, overlays and WhatsApp links are v
   }
 });
 
-test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () => {
+test('all 9 ES modules exist and total JS bundle stays under 80 KB gzipped', () => {
   const modules = [
     'assets/js/main.js',
     'assets/js/nav-drawer.js',
@@ -331,12 +331,16 @@ test('all 8 ES modules exist and total JS bundle stays under 80 KB gzipped', () 
     'assets/js/process-weld.js',
     'assets/js/scroll-ruler.js',
     'assets/js/finishes-quote.js',
+    'assets/js/visualizer.js',
   ];
   const allJs = ['assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js', ...modules];
   for (const p of allJs) assert.ok(exists(p), `${p} missing`);
   const combined = Buffer.concat(allJs.map((p) => readFileSync(at(p))));
   const gzBytes = gzipSync(combined, { level: 9 }).length;
   assert.ok(gzBytes < 80 * 1024, `total JS gzipped ${gzBytes} bytes exceeds 80 KB budget`);
+
+  assert.match(read('assets/js/main.js'), /initVisualizer\(ctx\)/);
+  assert.match(read('assets/js/scroll-ruler.js'), /\['visualizador',\s*'VISUALIZADOR'\]/);
 });
 
 test('review fixes: scroll lock targets html, overlays guard rAF and trap focus, tabs support ARIA keyboard, and WCAG placeholder passes AA', () => {

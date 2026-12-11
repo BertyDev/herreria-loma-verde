@@ -13,6 +13,7 @@ const DOM_SECTIONS = [
   ['inicio', 'PLANO'],
   ['servicios', 'SERVICIOS'],
   ['obras', 'OBRAS'],
+  ['visualizador', 'VISUALIZADOR'],
   ['proceso', 'PROCESO'],
   ['respaldo', 'RESPALDO'],
   ['preguntas', 'PREGUNTAS'],
