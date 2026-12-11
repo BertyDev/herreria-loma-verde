@@ -1053,8 +1053,11 @@
                     </div>
 
                     <div class="viz-actions">
-                      <button class="btn btn--forge" id="viz-generar" type="submit" disabled>Generar imagen
-                        preliminar</button>
+                      <button class="btn btn--forge viz-gen-btn" id="viz-generar" type="submit" disabled>
+                        <canvas class="viz-gen-btn__sparks" id="viz-gen-sparks" aria-hidden="true"></canvas>
+                        <span class="viz-gen-btn__spinner" aria-hidden="true"></span>
+                        <span class="viz-gen-btn__label" id="viz-generar-label">Generar imagen preliminar</span>
+                      </button>
                     </div>
                   </div>
 

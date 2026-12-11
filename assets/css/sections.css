@@ -1761,6 +1761,73 @@ textarea.field__input {
   gap: 0.75rem;
 }
 
+.viz-gen-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.viz-gen-btn__sparks {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.viz-gen-btn__spinner {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent-forge-hot);
+  border-right-color: var(--accent-forge);
+  box-shadow: 0 0 10px var(--accent-forge-glow);
+  animation: viz-weld-spin 0.75s linear infinite;
+}
+
+.viz-gen-btn__label {
+  position: relative;
+  z-index: 2;
+}
+
+.viz-gen-btn.is-loading {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  border-color: var(--accent-forge);
+  box-shadow: 0 0 16px var(--accent-forge-glow);
+}
+
+.viz-gen-btn.is-loading .viz-gen-btn__sparks {
+  display: block;
+}
+
+.viz-gen-btn.is-loading .viz-gen-btn__spinner {
+  display: inline-block;
+}
+
+@keyframes viz-weld-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz-gen-btn__sparks {
+    display: none !important;
+  }
+
+  .viz-gen-btn__spinner {
+    animation: none;
+  }
+}
+
 .viz-live {
   display: grid;
   gap: 0.5rem;

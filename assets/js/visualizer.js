@@ -1,5 +1,6 @@
 import { buildWhatsAppUrl, openWhatsAppUrl } from './finishes-quote.js';
 import { clampSplit } from './gallery-comparator.js';
+import { stepSparkParticle } from './hero-sparks.js';
 
 export const WORKER_URL = 'https://herrerialomaverde-visualizador.estudiosxarg.workers.dev';
 
@@ -199,6 +200,8 @@ export function initVisualizer(ctx = {}) {
   const cubiertaGroup = document.getElementById('viz-cubierta-group');
   const cubiertaChips = document.getElementById('viz-cubierta');
   const generarBtn = document.getElementById('viz-generar');
+  const generarLabel = document.getElementById('viz-generar-label');
+  const genSparksCanvas = document.getElementById('viz-gen-sparks');
   const estadoEl = document.getElementById('viz-estado');
   const errorEl = document.getElementById('viz-error');
   const previewEmpty = document.getElementById('viz-preview-empty');
@@ -315,8 +318,115 @@ export function initVisualizer(ctx = {}) {
       uploadLabel.classList.toggle('is-disabled', fotoInput.disabled);
       uploadLabel.setAttribute('aria-disabled', String(fotoInput.disabled));
     }
+    if (generarLabel) {
+      generarLabel.textContent = state.busy ? 'Generando imagen…' : 'Generar imagen preliminar';
+    }
+    generarBtn.classList.toggle('is-loading', state.busy);
+    generarBtn.setAttribute('aria-busy', String(state.busy));
     generarBtn.disabled = state.busy || !contactOk || !state.fotoBlob || state.rectInvalid;
     syncCubiertaVisibility();
+  };
+
+  let sparkRaf = 0;
+  let sparkParticles = [];
+
+  const stopButtonSparks = () => {
+    if (sparkRaf) {
+      cancelAnimationFrame(sparkRaf);
+      sparkRaf = 0;
+    }
+    sparkParticles = [];
+    if (genSparksCanvas) {
+      const sCtx = genSparksCanvas.getContext('2d');
+      sCtx?.clearRect(0, 0, genSparksCanvas.width, genSparksCanvas.height);
+    }
+  };
+
+  const startButtonSparks = () => {
+    stopButtonSparks();
+    if (!genSparksCanvas || ctx.reducedMotion) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = generarBtn.getBoundingClientRect();
+    const w = Math.max(120, Math.round(rect.width));
+    const h = Math.max(44, Math.round(rect.height));
+    genSparksCanvas.width = Math.round(w * dpr);
+    genSparksCanvas.height = Math.round(h * dpr);
+    const sCtx = genSparksCanvas.getContext('2d');
+    if (!sCtx) return;
+
+    const spinnerEl = generarBtn.querySelector('.viz-gen-btn__spinner');
+    const tick = () => {
+      if (!state.busy) {
+        stopButtonSparks();
+        return;
+      }
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sCtx.clearRect(0, 0, w, h);
+
+      let ox = 28;
+      let oy = h * 0.5;
+      if (spinnerEl) {
+        const bRect = generarBtn.getBoundingClientRect();
+        const spRect = spinnerEl.getBoundingClientRect();
+        if (spRect.width > 0) {
+          ox = spRect.left - bRect.left + spRect.width * 0.5;
+          oy = spRect.top - bRect.top + spRect.height * 0.5;
+        }
+      }
+
+      // Electric MIG arc flash around spinner
+      const pulse = 0.55 + Math.random() * 0.45;
+      const glow = sCtx.createRadialGradient(ox, oy, 1, ox, oy, 22);
+      glow.addColorStop(0, `rgba(255, 241, 230, ${(0.55 * pulse).toFixed(2)})`);
+      glow.addColorStop(0.38, `rgba(56, 189, 248, ${(0.28 * pulse).toFixed(2)})`);
+      glow.addColorStop(0.7, `rgba(255, 90, 31, ${(0.22 * pulse).toFixed(2)})`);
+      glow.addColorStop(1, 'rgba(255, 90, 31, 0)');
+      sCtx.fillStyle = glow;
+      sCtx.beginPath();
+      sCtx.arc(ox, oy, 22, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // Emit 2-3 MIG sparks per frame
+      const emitCount = 2 + (Math.random() > 0.5 ? 1 : 0);
+      for (let i = 0; i < emitCount && sparkParticles.length < 42; i++) {
+        const angle = -Math.PI * 0.45 + Math.random() * (Math.PI * 1.1);
+        const speed = 1.6 + Math.random() * 3.8;
+        const maxLife = 12 + Math.floor(Math.random() * 16);
+        sparkParticles.push({
+          x: ox,
+          y: oy,
+          px: ox,
+          py: oy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.5,
+          gravity: 0.22 + Math.random() * 0.1,
+          restitution: 0.45,
+          life: maxLife,
+          maxLife,
+          hot: Math.random() < 0.35,
+        });
+      }
+
+      const alive = [];
+      for (const p of sparkParticles) {
+        if (stepSparkParticle(p, h - 2)) {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          sCtx.strokeStyle = p.hot
+            ? `rgba(255, 241, 230, ${alpha.toFixed(2)})`
+            : `rgba(255, 90, 31, ${alpha.toFixed(2)})`;
+          sCtx.lineWidth = p.hot ? 1.6 : 1.1;
+          sCtx.beginPath();
+          sCtx.moveTo(p.px, p.py);
+          sCtx.lineTo(p.x, p.y);
+          sCtx.stroke();
+          alive.push(p);
+        }
+      }
+      sparkParticles = alive;
+      sparkRaf = requestAnimationFrame(tick);
+    };
+
+    sparkRaf = requestAnimationFrame(tick);
   };
 
   const sendLeadIfNeeded = () => {
@@ -719,6 +829,7 @@ export function initVisualizer(ctx = {}) {
     state.busy = true;
     clearError();
     syncControls();
+    startButtonSparks();
     setStatus('Generando tu imagen preliminar… puede tardar hasta 30 segundos.');
 
     const controller = new AbortController();
@@ -798,6 +909,7 @@ export function initVisualizer(ctx = {}) {
     } finally {
       clearTimeout(timer);
       state.busy = false;
+      stopButtonSparks();
       syncControls();
     }
   });
@@ -832,6 +944,7 @@ export function initVisualizer(ctx = {}) {
   syncControls();
 
   return () => {
+    stopButtonSparks();
     for (const off of listeners) off();
     if (state.originalUrl) URL.revokeObjectURL(state.originalUrl);
     if (state.resultUrl) URL.revokeObjectURL(state.resultUrl);
