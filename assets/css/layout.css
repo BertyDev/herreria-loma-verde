@@ -17,7 +17,7 @@ body.is-locked {
   z-index: var(--z-nav);
   border-bottom: var(--stroke-hairline) solid transparent;
   background-color: transparent;
-  transition: background-color 0.25s ease, border-color 0.25s ease;
+  transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 
 .site-nav.is-scrolled {
@@ -73,7 +73,7 @@ body.is-locked {
   color: var(--text-secondary);
   padding-block: 0.5rem;
   position: relative;
-  transition: color 0.15s ease;
+  transition: color 150ms var(--ease-out);
 }
 
 .site-nav__link::after {
@@ -86,21 +86,29 @@ body.is-locked {
   background: var(--accent-forge);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s ease;
+  transition: transform 200ms var(--ease-out);
 }
 
-.site-nav__link:hover,
 .site-nav__link:focus-visible,
 .site-nav__link.is-active,
 .site-nav__link[aria-current="location"] {
   color: var(--text-primary);
 }
 
-.site-nav__link:hover::after,
 .site-nav__link:focus-visible::after,
 .site-nav__link.is-active::after,
 .site-nav__link[aria-current="location"]::after {
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__link:hover {
+    color: var(--text-primary);
+  }
+
+  .site-nav__link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .site-nav__right {
@@ -145,6 +153,11 @@ body.is-locked {
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
   color: var(--text-primary);
+  transition: transform 140ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.nav-toggle:active {
+  transform: scale(0.96);
 }
 
 @media (min-width: 820px) {
@@ -268,7 +281,7 @@ body.is-locked {
   pointer-events: none;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
 }
 
 .gate-overlay.is-open {
@@ -294,6 +307,7 @@ body.is-locked {
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
+  touch-action: pan-y;
   will-change: transform;
 }
 
@@ -341,6 +355,11 @@ body.is-locked {
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   background: var(--bg-canvas);
+  transition: transform 140ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.gate-close:active {
+  transform: scale(0.96);
 }
 
 .gate-drawer__nav {
@@ -364,6 +383,17 @@ body.is-locked {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  transition: transform 140ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+}
+
+.gate-drawer__link:active {
+  transform: scale(0.98);
+}
+
+.gate-drawer__link.is-active,
+.gate-drawer__link[aria-current="location"] {
+  border-color: var(--accent-forge);
+  color: var(--text-primary);
 }
 
 .gate-drawer__link span {
@@ -394,6 +424,15 @@ body.is-locked {
   max-height: 92svh;
   border: var(--stroke-beam) solid var(--border-strong);
   overflow: hidden;
+  transform-origin: center;
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 240ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.gate-overlay.is-open .gate-panel--lightbox {
+  transform: scale(1);
+  opacity: 1;
 }
 
 .lightbox__body {
@@ -469,6 +508,11 @@ body.is-locked {
   gap: 0.4rem;
   font-family: var(--font-mono);
   font-size: var(--text-label);
+  transition: transform 140ms var(--ease-out), border-color 180ms var(--ease-out);
+}
+
+.lightbox__btn:active {
+  transform: scale(0.96);
 }
 
 /* Botón Flotante WhatsApp (post-Hero) */
@@ -484,7 +528,7 @@ body.is-locked {
   visibility: hidden;
   pointer-events: none;
   transform: translateY(14px);
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), visibility 220ms var(--ease-out);
 }
 
 .wa-fab.is-visible {
@@ -518,13 +562,19 @@ body.is-locked {
   justify-content: center;
   pointer-events: auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+  transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.wa-fab__btn:hover {
-  background: var(--accent-whatsapp);
-  color: var(--bg-canvas);
-  transform: translateY(-2px);
+.wa-fab__btn:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-fab__btn:hover {
+    background: var(--accent-whatsapp);
+    color: var(--bg-canvas);
+    transform: translateY(-2px);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -622,10 +672,13 @@ body.is-locked {
   text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--text-secondary);
+  transition: color 150ms var(--ease-out);
 }
 
-.footer__links a:hover {
-  color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+  .footer__links a:hover {
+    color: var(--text-primary);
+  }
 }
 
 .footer__bottom {
@@ -644,10 +697,35 @@ body.is-locked {
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 4px;
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  transition: color 150ms var(--ease-out), text-decoration-color 150ms var(--ease-out);
 }
 
-.footer__bottom a:hover {
-  color: var(--accent-forge);
-  text-decoration-color: var(--accent-forge);
+@media (hover: hover) and (pointer: fine) {
+  .footer__bottom a:hover {
+    color: var(--accent-forge);
+    text-decoration-color: var(--accent-forge);
+  }
+}
+
+/* Apple §14: degradación limpia de materiales y contraste aumentado */
+@media (prefers-reduced-transparency: reduce) {
+  .site-nav.is-scrolled {
+    background-color: var(--bg-canvas);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .gate-overlay__backdrop {
+    background: rgba(7, 9, 12, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .site-nav.is-scrolled,
+  .gate-panel,
+  .gate-panel--lightbox {
+    border-color: var(--text-secondary);
+  }
 }

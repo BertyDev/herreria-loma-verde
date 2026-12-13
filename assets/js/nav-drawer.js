@@ -48,6 +48,7 @@ export function initNavDrawer(ctx = {}) {
 
   const openDrawer = () => {
     if (isOpen) return;
+    const wasHidden = overlay.hidden;
     isOpen = true;
     overlay.hidden = false;
     setScrollLock(true);
@@ -59,21 +60,17 @@ export function initNavDrawer(ctx = {}) {
       if (!isOpen) return;
       overlay.classList.add('is-open');
       if (ctx.gsap && !ctx.reducedMotion && panel) {
-        const state = { deg: -260 };
         ctx.gsap.killTweensOf(panel);
-        ctx.gsap.fromTo(
-          panel,
-          { xPercent: 100 },
-          {
-            xPercent: 0,
-            duration: 0.65,
-            ease: 'power4.out',
-            onUpdate() {
-              const p = this.progress();
-              setWheelAngle(Math.round(state.deg * (1 - p)));
-            },
+        if (wasHidden) ctx.gsap.set(panel, { xPercent: 100 });
+        ctx.gsap.to(panel, {
+          xPercent: 0,
+          duration: 0.4,
+          ease: 'power4.out',
+          onUpdate() {
+            const p = this.progress();
+            setWheelAngle(Math.round(-220 * (1 - p)));
           },
-        );
+        });
       } else {
         setWheelAngle(0);
       }
@@ -102,15 +99,81 @@ export function initNavDrawer(ctx = {}) {
       ctx.gsap.killTweensOf(panel);
       ctx.gsap.to(panel, {
         xPercent: 100,
-        duration: 0.35,
-        ease: 'power3.in',
+        duration: 0.26,
+        ease: 'power3.out',
         onUpdate() {
-          setWheelAngle(Math.round(220 * this.progress()));
+          setWheelAngle(Math.round(180 * this.progress()));
         },
         onComplete: finalize,
       });
     } else {
       finalize();
+    }
+  };
+
+  // Momentum swipe-to-dismiss on mobile drawer (1:1 tracking + velocity threshold > 0.11 px/ms)
+  let swipe = null;
+
+  const onPanelPointerDown = (e) => {
+    if (!isOpen || swipe || !panel) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    swipe = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: performance.now(),
+      dx: 0,
+      locked: false,
+    };
+  };
+
+  const onPanelPointerMove = (e) => {
+    if (!swipe || e.pointerId !== swipe.id || !panel) return;
+    const rawX = e.clientX - swipe.startX;
+    const rawY = e.clientY - swipe.startY;
+    if (!swipe.locked) {
+      if (Math.abs(rawX) < 10 && Math.abs(rawY) < 10) return;
+      if (Math.abs(rawY) > Math.abs(rawX)) {
+        swipe = null;
+        return;
+      }
+      swipe.locked = true;
+      ctx.gsap?.killTweensOf(panel);
+      try { panel.setPointerCapture?.(e.pointerId); } catch {}
+    }
+    const width = panel.offsetWidth || 320;
+    // Rubber-band resistance if dragged left past 0
+    const dx = rawX < 0 ? (rawX * width * 0.25) / (width + 0.25 * Math.abs(rawX)) : rawX;
+    swipe.dx = dx;
+    const pct = (dx / width) * 100;
+    if (ctx.gsap) {
+      ctx.gsap.set(panel, { xPercent: pct });
+    } else {
+      panel.style.transform = `translateX(${dx}px)`;
+    }
+    setWheelAngle(Math.round(pct * 1.8));
+  };
+
+  const onPanelPointerUp = (e) => {
+    if (!swipe || e.pointerId !== swipe.id || !panel) return;
+    const { dx, startTime, locked } = swipe;
+    swipe = null;
+    if (!locked) return;
+    const elapsed = Math.max(1, performance.now() - startTime);
+    const velocity = dx / elapsed;
+    const width = panel.offsetWidth || 320;
+    if (dx > width * 0.32 || velocity > 0.11) {
+      closeDrawer();
+    } else if (ctx.gsap && !ctx.reducedMotion) {
+      ctx.gsap.to(panel, {
+        xPercent: 0,
+        duration: 0.25,
+        ease: 'power3.out',
+        onUpdate() { setWheelAngle(0); },
+      });
+    } else {
+      panel.style.transform = '';
+      setWheelAngle(0);
     }
   };
 
@@ -159,7 +222,7 @@ export function initNavDrawer(ctx = {}) {
     ...nav.querySelectorAll('.site-nav__link[href^="#"]'),
     ...overlay.querySelectorAll('.gate-drawer__link[href^="#"]'),
   ];
-  const spyIds = ['servicios', 'obras', 'proceso', 'opiniones', 'preguntas', 'presupuesto'];
+  const spyIds = ['servicios', 'obras', 'visualizador', 'proceso', 'opiniones', 'preguntas', 'presupuesto'];
   const spyTargets = spyIds.map((id) => document.getElementById(id)).filter(Boolean);
   let spyObserver = null;
 
@@ -218,6 +281,10 @@ export function initNavDrawer(ctx = {}) {
   toggle.addEventListener('click', onToggleClick);
   closeBtn?.addEventListener('click', onCloseClick);
   overlay.addEventListener('click', onOverlayClick);
+  panel?.addEventListener('pointerdown', onPanelPointerDown);
+  window.addEventListener('pointermove', onPanelPointerMove, { passive: true });
+  window.addEventListener('pointerup', onPanelPointerUp);
+  window.addEventListener('pointercancel', onPanelPointerUp);
 
   return () => {
     if (openRafId) cancelAnimationFrame(openRafId);
@@ -228,6 +295,10 @@ export function initNavDrawer(ctx = {}) {
     toggle.removeEventListener('click', onToggleClick);
     closeBtn?.removeEventListener('click', onCloseClick);
     overlay.removeEventListener('click', onOverlayClick);
+    panel?.removeEventListener('pointerdown', onPanelPointerDown);
+    window.removeEventListener('pointermove', onPanelPointerMove);
+    window.removeEventListener('pointerup', onPanelPointerUp);
+    window.removeEventListener('pointercancel', onPanelPointerUp);
     setScrollLock(false);
   };
 }

@@ -45,6 +45,7 @@ html {
   font-size: 100%;
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
   caret-color: var(--accent-forge);
@@ -93,6 +94,12 @@ svg,
 canvas {
   display: block;
   max-width: 100%;
+}
+
+a,
+button,
+label {
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -268,10 +275,14 @@ blockquote {
   text-transform: uppercase;
   border: var(--stroke-hairline) solid transparent;
   transition:
-    background-color 0.18s ease,
-    border-color var(--dur-cool) ease-out,
-    box-shadow var(--dur-cool) ease-out,
-    transform 0.15s ease;
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .btn--sm {
@@ -287,24 +298,22 @@ blockquote {
   color: var(--bg-canvas);
 }
 
-.btn--forge:hover {
-  background-color: var(--accent-forge-hover);
-  border-color: var(--accent-forge-hot);
-  box-shadow: 0 0 20px var(--accent-forge-glow);
-}
-
-.btn--forge:active {
-  transform: translateY(1px);
-}
-
 .btn--ghost {
   background-color: rgba(21, 25, 32, 0.85);
   border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
-.btn--ghost:hover {
-  background-color: var(--bg-surface-elevated);
+@media (hover: hover) and (pointer: fine) {
+  .btn--forge:hover:not(:disabled) {
+    background-color: var(--accent-forge-hover);
+    border-color: var(--accent-forge-hot);
+    box-shadow: 0 0 20px var(--accent-forge-glow);
+  }
+
+  .btn--ghost:hover:not(:disabled) {
+    background-color: var(--bg-surface-elevated);
+  }
 }
 
 .btn__icon {

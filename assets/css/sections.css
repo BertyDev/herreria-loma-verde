@@ -390,7 +390,7 @@
     linear-gradient(135deg, rgba(255, 90, 31, 0.06), transparent 55%),
     var(--bg-canvas);
   color: var(--text-primary);
-  transition: color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 @media (min-width: 768px) {
@@ -401,11 +401,18 @@
   }
 }
 
-.service-card:hover .service-card__icon,
 .service-card:focus-within .service-card__icon {
   border-color: var(--accent-forge);
   color: var(--accent-forge-hot);
   box-shadow: 0 0 16px var(--accent-forge-glow);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover .service-card__icon {
+    border-color: var(--accent-forge);
+    color: var(--accent-forge-hot);
+    box-shadow: 0 0 16px var(--accent-forge-glow);
+  }
 }
 
 .service-card__code {
@@ -448,12 +455,18 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 150ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.service-card__cta:hover {
-  color: var(--accent-forge-hover);
-  transform: translateX(3px);
+.service-card__cta:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card__cta:hover {
+    color: var(--accent-forge-hover);
+    transform: translateX(3px);
+  }
 }
 
 .rivet {
@@ -801,14 +814,25 @@ html.js-gsap .works-showcase.is-ready .work-card.is-active {
   font-size: 1.1rem;
   line-height: var(--leading-none);
   cursor: pointer;
-  transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
+  transition: border-color 180ms var(--ease-out), color 180ms var(--ease-out), background-color 180ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
-.works-showcase__arrow:hover,
+.works-showcase__arrow:active {
+  transform: scale(0.95);
+}
+
 .works-showcase__arrow:focus-visible {
   border-color: var(--accent-forge);
   color: var(--accent-forge);
   background: var(--bg-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .works-showcase__arrow:hover {
+    border-color: var(--accent-forge);
+    color: var(--accent-forge);
+    background: var(--bg-surface);
+  }
 }
 
 .works-showcase__panel .btn {
@@ -2087,4 +2111,19 @@ textarea.field__input {
   .viz-result-actions .btn {
     width: auto;
   }
+}
+
+/* Tactile press feedback en chips y swatches */
+.chip,
+.swatch-btn {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.chip:active:not(:disabled),
+.swatch-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }

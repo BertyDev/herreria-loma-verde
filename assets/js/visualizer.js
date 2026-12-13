@@ -253,6 +253,8 @@ export function initVisualizer(ctx = {}) {
   const resultadoBox = document.getElementById('viz-resultado');
   const viewToggle = document.getElementById('viz-view-toggle');
   const compareEl = document.getElementById('viz-compare');
+  const compareOriginalPane = compareEl?.querySelector('.viz-compare__pane--original');
+  const compareLine = document.getElementById('viz-compare-line');
   const compareHandle = document.getElementById('viz-compare-handle');
   const tagLeft = document.getElementById('viz-tag-left');
   const tagRight = document.getElementById('viz-tag-right');
@@ -289,7 +291,7 @@ export function initVisualizer(ctx = {}) {
     rect: null,
     rectDrag: null,
     compareSplit: 50,
-    compareDragging: false,
+    comparePointerId: null,
     sliderEligible: true,
     compareView: 'slider',
   };
@@ -598,11 +600,15 @@ export function initVisualizer(ctx = {}) {
   on(telefonoInput, 'input', handleContactChange);
   on(consentInput, 'change', handleContactChange);
 
-  // Before/After Comparator (matching Obra Destacada)
+  // Before/After Comparator (direct property updates, no parent CSS var recalc)
   const setCompareSplit = (pct) => {
     if (!compareEl || !compareHandle) return;
     state.compareSplit = clampSplit(pct);
-    compareEl.style.setProperty('--split', `${state.compareSplit}%`);
+    if (compareOriginalPane) {
+      compareOriginalPane.style.clipPath = `inset(0 ${100 - state.compareSplit}% 0 0)`;
+    }
+    if (compareLine) compareLine.style.left = `${state.compareSplit}%`;
+    compareHandle.style.left = `${state.compareSplit}%`;
     compareHandle.setAttribute('aria-valuenow', String(state.compareSplit));
     compareHandle.setAttribute(
       'aria-valuetext',
@@ -623,6 +629,7 @@ export function initVisualizer(ctx = {}) {
       setCompareSplit(state.compareSplit);
     } else {
       compareEl.style.removeProperty('aspect-ratio');
+      compareOriginalPane?.style.removeProperty('clip-path');
     }
     if (viewToggle) {
       viewToggle.hidden = !state.sliderEligible;
@@ -648,21 +655,21 @@ export function initVisualizer(ctx = {}) {
     };
 
     on(compareEl, 'pointerdown', (e) => {
-      if (state.compareView !== 'slider') return;
+      if (state.compareView !== 'slider' || state.comparePointerId !== null) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      state.compareDragging = true;
+      state.comparePointerId = e.pointerId;
       try { compareHandle.setPointerCapture?.(e.pointerId); } catch {}
       splitFromClientX(e.clientX);
     });
 
     on(window, 'pointermove', (e) => {
-      if (!state.compareDragging) return;
+      if (state.comparePointerId === null || e.pointerId !== state.comparePointerId) return;
       splitFromClientX(e.clientX);
     }, { passive: true });
 
     const stopCompareDrag = (e) => {
-      if (!state.compareDragging) return;
-      state.compareDragging = false;
+      if (state.comparePointerId === null || e.pointerId !== state.comparePointerId) return;
+      state.comparePointerId = null;
       try { compareHandle.releasePointerCapture?.(e.pointerId); } catch {}
     };
 

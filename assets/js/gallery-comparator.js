@@ -24,15 +24,19 @@ export function initGalleryComparator(ctx = {}) {
 
   // 1. Blueprint vs. Finished Work Comparator
   if (comparator && handle) {
+    const blueprintPane = comparator.querySelector('.comparator__blueprint');
+    const lineEl = comparator.querySelector('.comparator__line');
     const tagLeft = document.getElementById('comparator-tag-left');
     const tagRight = document.getElementById('comparator-tag-right');
     let currentSplit = 48;
-    let dragging = false;
+    let activePointerId = null;
     let sweepTween = null;
 
     const setSplit = (pct) => {
       currentSplit = clampSplit(pct);
-      comparator.style.setProperty('--split', `${currentSplit}%`);
+      if (blueprintPane) blueprintPane.style.clipPath = `inset(0 ${100 - currentSplit}% 0 0)`;
+      if (lineEl) lineEl.style.left = `${currentSplit}%`;
+      handle.style.left = `${currentSplit}%`;
       handle.setAttribute('aria-valuenow', String(currentSplit));
       handle.setAttribute(
         'aria-valuetext',
@@ -57,21 +61,22 @@ export function initGalleryComparator(ctx = {}) {
     };
 
     const onPointerDown = (e) => {
+      if (activePointerId !== null) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       stopSweep();
-      dragging = true;
+      activePointerId = e.pointerId;
       try { handle.setPointerCapture?.(e.pointerId); } catch {}
       splitFromClientX(e.clientX);
     };
 
     const onPointerMove = (e) => {
-      if (!dragging) return;
+      if (activePointerId === null || e.pointerId !== activePointerId) return;
       splitFromClientX(e.clientX);
     };
 
     const onPointerUp = (e) => {
-      if (!dragging) return;
-      dragging = false;
+      if (activePointerId === null || e.pointerId !== activePointerId) return;
+      activePointerId = null;
       try { handle.releasePointerCapture?.(e.pointerId); } catch {}
     };
 
@@ -493,6 +498,7 @@ export function initGalleryComparator(ctx = {}) {
       const openLightbox = (cardEl) => {
         const idx = visibleItems.findIndex((it) => it.el === cardEl);
         if (idx === -1) return;
+        const wasHidden = lightbox.hidden;
         triggerEl = cardEl;
         open = true;
         renderItem(idx);
@@ -506,19 +512,16 @@ export function initGalleryComparator(ctx = {}) {
           lightbox.classList.add('is-open');
           if (ctx.gsap && !ctx.reducedMotion && panel) {
             ctx.gsap.killTweensOf(panel);
-            ctx.gsap.fromTo(
-              panel,
-              { xPercent: 18, opacity: 0.2 },
-              {
-                xPercent: 0,
-                opacity: 1,
-                duration: 0.55,
-                ease: 'power4.out',
-                onUpdate() {
-                  setWheels(Math.round(-240 * (1 - this.progress())));
-                },
+            if (wasHidden) ctx.gsap.set(panel, { scale: 0.96, opacity: 0 });
+            ctx.gsap.to(panel, {
+              scale: 1,
+              opacity: 1,
+              duration: 0.28,
+              ease: 'power3.out',
+              onUpdate() {
+                setWheels(Math.round(-180 * (1 - this.progress())));
               },
-            );
+            });
           } else {
             setWheels(0);
           }
@@ -546,12 +549,12 @@ export function initGalleryComparator(ctx = {}) {
         if (ctx.gsap && !ctx.reducedMotion && panel) {
           ctx.gsap.killTweensOf(panel);
           ctx.gsap.to(panel, {
-            xPercent: 16,
+            scale: 0.96,
             opacity: 0,
-            duration: 0.28,
-            ease: 'power3.in',
+            duration: 0.2,
+            ease: 'power3.out',
             onUpdate() {
-              setWheels(Math.round(180 * this.progress()));
+              setWheels(Math.round(140 * this.progress()));
             },
             onComplete: () => {
               ctx.gsap.set(panel, { clearProps: 'transform,opacity' });
